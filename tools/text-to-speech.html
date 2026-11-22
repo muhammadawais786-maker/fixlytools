@@ -170,7 +170,15 @@
             <select id="tts-voice" class="nt-field"></select>
           </div>
         </div>
-        <p id="tts-no-voice" class="nt-hide nt-note">No voice for this language is installed in this browser. Easy fixes: (1) open this page in Microsoft Edge, which includes free online voices for Urdu, Arabic, Hindi and many more; or (2) on Windows go to Settings, Time and language, Speech, Add voices; on Android open Settings, Text-to-speech output and install the language.</p>
+        <div id="tts-no-voice" class="nt-hide nt-note tts-getvoice">
+          <span id="tts-gv-text">No voice for this language on this device.</span>
+          <span class="tts-gv-btns">
+            <a id="tts-gv-win" class="tts-gv-btn" href="ms-settings:speech" rel="noopener">Download voice (Windows)</a>
+            <a id="tts-gv-and" class="tts-gv-btn" href="intent:#Intent;action=com.android.settings.TTS_SETTINGS;end" rel="noopener" style="display:none">Download voice (Android)</a>
+            <a id="tts-gv-edge" class="tts-gv-btn" href="microsoft-edge:https://fixlytools.com/tools/text-to-speech" rel="noopener">Open in Edge (free voices)</a>
+          </span>
+          <span id="tts-gv-help" class="tts-gv-help">Windows: Add voices, then choose the language and install it, then restart the browser. Android: Settings, Text-to-speech output, install the language.</span>
+        </div>
 
         <div class="nt-grid nt-grid-3">
           <div>

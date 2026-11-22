@@ -213,7 +213,7 @@ body .sc-key.k-del { font-size: 30px; line-height: 1; }
 /* Laptop / desktop window: the whole calculator fits the window height, no scrolling needed */
 @media (min-width: 641px) {
   body.sc-page .sc-crumb, body.sc-page .sc-ad-top { display: none; }
-  body.sc-page main.sc-main { max-width: 1180px; padding: 12px 16px; }
+  body.sc-page main.sc-main { max-width: 56rem; padding: 12px 16px; }
   body.sc-page .sc-card { display: flex; flex-direction: column; padding: 12px; }
   body.sc-page .sc-wrap { order: 1; }
   body.sc-page .sc-intro { order: 2; padding-top: 28px; }

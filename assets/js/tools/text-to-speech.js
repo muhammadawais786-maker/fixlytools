@@ -124,7 +124,12 @@ if (typeof document !== 'undefined') {
         const def = list.find((v) => v.default);
         if (def) voiceEl.value = def.voiceURI;
       }
-      $('tts-no-voice').classList.toggle('nt-hide', list.length > 0 || !voices.length);
+      $('tts-no-voice').classList.toggle('nt-hide', list.length > 0 || !voices.length || filter === 'all');
+      const win = /Windows/i.test(navigator.userAgent);
+      $('tts-gv-win').style.display = win ? '' : 'none';
+      $('tts-gv-edge').style.display = win ? '' : 'none';
+      $('tts-gv-and').style.display = /Android/i.test(navigator.userAgent) ? '' : 'none';
+      $('tts-gv-text').textContent = 'No ' + (COMMON[filter] || filter).split(' - ')[0] + ' voice is installed on this device.';
     }
 
     loadVoices();

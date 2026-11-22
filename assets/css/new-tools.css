@@ -128,3 +128,10 @@ textarea.nt-field { font-weight: 500; line-height: 1.6; resize: vertical; }
 
 .tr-cols .nt-row{flex-wrap:nowrap !important;height:34px;min-height:34px;margin-bottom:6px;overflow:hidden}
 @media (max-width:640px){.tr-ptxt{display:none}#tr-paste{padding:5px 9px !important}}
+
+/* Text to Speech: small "get voice" helper */
+.tts-getvoice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tts-gv-btns { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.tts-gv-btn { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 9999px; background: #2563eb; color: #fff !important; font-weight: 600; font-size: 12px; text-decoration: none; }
+.tts-gv-btn:hover { background: #1d4ed8; }
+.tts-gv-help { flex-basis: 100%; font-size: 12px; opacity: .85; }

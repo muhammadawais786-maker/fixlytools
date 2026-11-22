@@ -390,8 +390,7 @@ function initServiceWorker() {
     if (t) setTimeout(() => t.scrollIntoView({ block: 'center' }), 150);
   }
   // 2. tool pages: smart Back
-  const back = document.querySelector('a[data-ft-back]');
-  if (back) {
+  document.querySelectorAll('a[data-ft-back]').forEach((back) => {
     const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
     const base = back.getAttribute('href').split('#')[0];
     back.setAttribute('href', base + '#card-' + slug);
@@ -403,7 +402,7 @@ function initServiceWorker() {
         }
       } catch (err) { /* normal link */ }
     });
-  }
+  });
   // 3. feedback link in the footer
   const f = document.querySelector('footer .flex-wrap');
   if (f && !f.querySelector('[data-feedback]')) {
