@@ -3,7 +3,7 @@
 const WMI_MAX_PIXELS = 16000000;
 const WMI_MAX_SIDE = 8000;
 const WMI_MAX_IMAGES = 50;
-const WMI_PREVIEW_SIDE = 640;
+const WMI_PREVIEW_SIDE = 2200;
 const WMI_MAX_TILES = 1500;
 const WMI_FONT = 'Arial, Helvetica, sans-serif';
 
@@ -33,8 +33,11 @@ function wmiRotatedBounds(w, h, deg) {
 
 // Where the watermark centres go. pos: tl tc tr ml mc mr bl bc br, or 'tiled'.
 // Returns [{ cx, cy }]. The watermark (ww x wh before turning) is rotated by deg around each centre.
-function wmiPlacements(W, H, ww, wh, deg, pos, margin) {
+function wmiPlacements(W, H, ww, wh, deg, pos, margin, fx, fy) {
   const b = wmiRotatedBounds(ww, wh, deg);
+  if (pos === 'custom') {
+    return [{ cx: wmiClamp(isFinite(fx) ? fx : 0.5, 0, 1) * W, cy: wmiClamp(isFinite(fy) ? fy : 0.5, 0, 1) * H }];
+  }
   if (pos === 'tiled') {
     let stepX = ww * 1.5, stepY = wh * 2;
     const R = Math.hypot(W, H) / 2 + Math.max(ww, wh);
@@ -136,7 +139,7 @@ function wmiDraw(ctx, W, H, o, logo) {
   }
   const margin = W * wmiClamp(o.marginPct, 0, 30) / 100;
   const rot = o.rotation * Math.PI / 180;
-  for (const p of wmiPlacements(W, H, ww, wh, o.rotation, o.position, margin)) {
+  for (const p of wmiPlacements(W, H, ww, wh, o.rotation, o.position, margin, o.fx, o.fy)) {
     ctx.save();
     ctx.translate(p.cx, p.cy);
     ctx.rotate(rot);
@@ -255,6 +258,7 @@ if (typeof document !== 'undefined') {
     let previewToken = 0;
     let frame = 0;
     let busy = false;
+    const customPos = { x: 0.5, y: 0.5 };   // watermark centre as a fraction of the picture (used by "Custom")
 
     function options() {
       return {
@@ -265,6 +269,7 @@ if (typeof document !== 'undefined') {
         opacity: parseFloat(opacityRange.value) / 100,
         rotation: parseFloat(rotationRange.value),
         position: positionSelect.value,
+        fx: customPos.x, fy: customPos.y,
         marginPct: parseFloat(marginRange.value),
         logoPct: parseFloat(logoRange.value),
         shadow: shadowBox.checked
@@ -294,7 +299,7 @@ if (typeof document !== 'undefined') {
       const o = options();
       const drawn = wmiDraw(ctx, preview.width, preview.height, o, logo);
       if (!drawn) previewNote.textContent = o.mode === 'logo' ? 'Choose a logo image to see the watermark.' : 'Type some text to see the watermark.';
-      else previewNote.textContent = 'Preview of the first image. All images get the same relative size and position.';
+      else previewNote.textContent = 'Tip: touch or click the picture and drag to place the watermark anywhere. All images get the same relative position.';
     }
 
     function schedulePreview() {
@@ -383,6 +388,29 @@ if (typeof document !== 'undefined') {
         showToast('This logo could not be read. Try a PNG or JPG file.', 'error');
       }
     });
+
+    // Drag the watermark with a finger or the mouse: click/touch the picture and move.
+    let dragging = false;
+    function moveTo(e) {
+      const r = preview.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      customPos.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      customPos.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      if (positionSelect.value !== 'custom') positionSelect.value = 'custom';
+      schedulePreview();
+    }
+    preview.addEventListener('pointerdown', (e) => {
+      if (e.button != null && e.button > 0) return;
+      dragging = true;
+      try { preview.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+      e.preventDefault();
+      moveTo(e);
+    });
+    preview.addEventListener('pointermove', (e) => { if (dragging) { e.preventDefault(); moveTo(e); } });
+    const endDrag = () => { dragging = false; };
+    preview.addEventListener('pointerup', endDrag);
+    preview.addEventListener('pointercancel', endDrag);
+    preview.addEventListener('lostpointercapture', endDrag);
 
     [modeSelect, textInput, sizeRange, colorInput, shadowBox, logoRange, opacityRange, rotationRange, positionSelect, marginRange, formatSelect, qualityRange].forEach(el => {
       el.addEventListener('input', schedulePreview);

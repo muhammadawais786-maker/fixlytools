@@ -1,7 +1,6 @@
 /* Shared layout for the image editing tools.
    Laptop: preview on the left (stays in view), controls on the right.
    Phone: preview pinned at the top (about 36% of the screen), controls scroll below it. */
-.edit-page .max-w-4xl { max-width: 72rem; }
 
 .edit-layout, .memegen-layout, .blurimg-layout, .photoed-layout {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start;
@@ -47,9 +46,9 @@
 }
 
 /* Rotate Image: use the full width on a laptop */
-@media (min-width: 1200px) {
-  .roi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .roi-options { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 60rem; }
+@media (min-width: 1024px) {
+  .roi-grid:has(.roi-card:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .roi-grid:has(.roi-card:only-child) .roi-view { height: calc(100vh - 430px); height: calc(100dvh - 430px); min-height: 240px; }
 }
 .roi-view { height: min(230px, 32vh); }
 @media (min-width: 900px) { .roi-view { height: 260px; } }
@@ -84,17 +83,19 @@
   .has-dock canvas { max-height: 36dvh !important; }
 }
 
-/* laptop: preview left, icon rail + panel right */
+/* laptop: picture on top (full width of the page), tools bar underneath and always visible at the bottom of the screen */
 @media (min-width: 1024px) {
-  .has-dock { grid-template-columns: minmax(0, 1fr) 420px !important; }
-  .has-dock > :last-child { position: sticky; top: 76px; align-self: start; }
-  .dock-wrap { flex-direction: row-reverse; gap: 8px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; padding: 8px; }
+  .has-dock { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .has-dock .edit-stage, .has-dock .memegen-stage, .has-dock .blurimg-stage, .has-dock .photoed-stage { position: static !important; }
+  .has-dock canvas, .has-dock .cri-stage img, .has-dock .rsz-preview img { max-height: calc(100vh - 420px) !important; max-height: calc(100dvh - 420px) !important; min-height: 200px; }
+  .has-dock > :last-child { position: sticky; bottom: 0; top: auto; z-index: 30; align-self: end; }
+  .dock-wrap { flex-direction: column; gap: 0; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; padding: 4px 8px 0; box-shadow: 0 -6px 18px -10px rgba(15, 23, 42, .25); }
   .dark .dock-wrap { border-color: #334155; background: #1e293b; }
-  .dock-panel { flex: 1 1 auto; min-width: 0; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); padding: 6px 8px; }
-  .dock-bar { position: static; flex-direction: column; overflow: visible; border-top: 0; border-right: 1px solid #e2e8f0; background: transparent;
-    padding: 0 8px 0 0; margin: 0; width: 76px; flex: 0 0 76px; }
-  .dark .dock-bar { border-right-color: #334155; }
-  .dock-btn { flex: 0 0 auto; min-width: 0; width: 100%; }
+  .dock-panel { max-height: 180px; min-height: 0; padding: 10px 6px 6px; }
+  .dock-sec.on { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .dock-bar { position: static; flex-direction: row; justify-content: center; overflow-x: auto; border-top: 1px solid #e2e8f0; border-right: 0; background: transparent; padding: 6px 4px; margin: 0; width: auto; }
+  .dark .dock-bar { border-top-color: #334155; }
+  .dock-btn { flex: 0 1 96px; min-width: 70px; }
 }
 
 /* dock: pages added in phase 2 */
@@ -113,4 +114,4 @@
 .roi-options:has(.dock-wrap) { display: block; max-width: none; position: sticky; bottom: 0; z-index: 30; margin-top: 12px; }
 .roi-options .dock-wrap { max-width: 640px; margin: 0 auto; background: #fff; }
 .dark .roi-options .dock-wrap { background: #1e293b; }
-@media (min-width: 1024px) { .roi-options .dock-wrap { border: 1px solid #e2e8f0; } .roi-options .dock-panel { max-height: 360px; } }
+@media (min-width: 1024px) { .roi-options .dock-wrap { border: 1px solid #e2e8f0; max-width: none; } .roi-options .dock-panel { max-height: 180px; } }

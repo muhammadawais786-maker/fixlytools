@@ -67,11 +67,21 @@ if (typeof document !== 'undefined') {
       } catch (e) { return code; }
     }
 
+    // Common languages are always listed (even when this device has no voice for them yet),
+    // so people can see Urdu, Arabic, Hindi and the rest and get a clear hint if a voice is missing.
+    const COMMON = {
+      en: 'English', ur: 'Urdu - اردو', ar: 'Arabic - العربية', hi: 'Hindi - हिन्दी', bn: 'Bengali - বাংলা', pa: 'Punjabi - ਪੰਜਾਬੀ',
+      fa: 'Persian - فارسی', tr: 'Turkish', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', ru: 'Russian',
+      zh: 'Chinese', ja: 'Japanese', ko: 'Korean', id: 'Indonesian', ms: 'Malay', th: 'Thai', vi: 'Vietnamese', nl: 'Dutch', pl: 'Polish',
+      uk: 'Ukrainian', el: 'Greek', he: 'Hebrew', sv: 'Swedish', da: 'Danish', fi: 'Finnish', no: 'Norwegian', cs: 'Czech', ro: 'Romanian',
+      hu: 'Hungarian', ta: 'Tamil', te: 'Telugu', ml: 'Malayalam', mr: 'Marathi', gu: 'Gujarati', ne: 'Nepali', si: 'Sinhala', sw: 'Swahili', fil: 'Filipino'
+    };
+
     function loadVoices() {
       voices = synth.getVoices();
-      if (!voices.length) return;
       const prevLang = langEl.value;
       const langs = new Map();
+      Object.keys(COMMON).forEach((c) => langs.set(c, COMMON[c]));
       voices.forEach((v) => {
         const base = v.lang.split(/[-_]/)[0].toLowerCase();
         if (!langs.has(base)) langs.set(base, langName(v.lang));
@@ -81,10 +91,11 @@ if (typeof document !== 'undefined') {
       all.value = 'all';
       all.textContent = 'All languages';
       langEl.appendChild(all);
+      const have = (code) => voices.some((v) => v.lang.split(/[-_]/)[0].toLowerCase() === code);
       Array.from(langs.entries()).sort((a, b) => a[1].localeCompare(b[1])).forEach(([code, name]) => {
         const o = document.createElement('option');
         o.value = code;
-        o.textContent = name;
+        o.textContent = voices.length && !have(code) ? name + ' (no voice on this device)' : name;
         langEl.appendChild(o);
       });
       if (prevLang && langs.has(prevLang)) {
@@ -113,7 +124,7 @@ if (typeof document !== 'undefined') {
         const def = list.find((v) => v.default);
         if (def) voiceEl.value = def.voiceURI;
       }
-      $('tts-no-voice').classList.toggle('nt-hide', list.length > 0);
+      $('tts-no-voice').classList.toggle('nt-hide', list.length > 0 || !voices.length);
     }
 
     loadVoices();
@@ -122,6 +133,7 @@ if (typeof document !== 'undefined') {
     // some browsers fill the list a moment after load
     setTimeout(loadVoices, 400);
     setTimeout(loadVoices, 1500);
+    setTimeout(loadVoices, 3500);
     langEl.addEventListener('change', fillVoices);
 
     function showRange(el, outId, suffix) { $(outId).textContent = Number(el.value).toFixed(1) + suffix; }

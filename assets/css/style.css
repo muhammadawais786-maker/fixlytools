@@ -95,8 +95,8 @@ textarea::-webkit-resizer { background: transparent; }
 /* ---- Navigation: back bar, favorites star, pills ---- */
 .ft-backbar{max-width:56rem;margin:0 auto;padding:.75rem 1rem 0;width:100%}
 @media (min-width:640px){.ft-backbar{padding-left:1.5rem;padding-right:1.5rem}}
-.wide-page .ft-backbar,.wide-page .max-w-4xl{max-width:72rem}
-.edit-page .ft-backbar{max-width:72rem}
+/* every tool page uses the same laptop width (56rem) as Speech to Text */
+@media (min-width:1024px){main.max-w-5xl{max-width:56rem}}
 .ft-back{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:9999px;font-size:.8rem;font-weight:600;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;text-decoration:none}
 .ft-back:hover{background:#dbeafe}
 .dark .ft-back{color:#93c5fd;background:#1e293b;border-color:#334155}

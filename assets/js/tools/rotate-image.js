@@ -3,7 +3,7 @@
 const ROI_MAX_PIXELS = 16000000;   // keeps one canvas within what phones can handle
 const ROI_MAX_SIDE = 8000;
 const ROI_MAX_IMAGES = 50;
-const ROI_PREVIEW = 220;
+const ROI_PREVIEW = 900;
 
 // ---------- pure helpers ----------
 

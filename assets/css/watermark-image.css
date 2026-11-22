@@ -39,3 +39,6 @@ textarea.wmi-field { resize: vertical; min-height: 64px; font-family: inherit; }
 .dark .wmi-btn:hover { background: #475569; }
 .wmi-full { grid-column: 1 / -1; }
 .wmi-flush { margin: 0; }
+
+.wmi-preview canvas { cursor: grab; touch-action: none; }
+.wmi-preview canvas:active { cursor: grabbing; }
