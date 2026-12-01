@@ -92,14 +92,14 @@ function scpdfZip(files) { // files: [{name, data:Uint8Array}]
 }
 function scpdfImageName(firstName, index, total, ext) {
   const base = String(firstName || '').replace(/\.[^/.]+$/, '');
-  const stem = (!base || /^camera-\d+$/.test(base)) ? 'fixlytools-scan' : `fixlytools-${base}-scan`;
+  const stem = (!base || /^camera-\d+$/.test(base)) ? 'scan-fixlytools' : `${base}-scan-fixlytools`;
   return total > 1 ? `${stem}-${index + 1}.${ext}` : `${stem}.${ext}`;
 }
 
 function scpdfOutputName(firstName) {
   const base = String(firstName || '').replace(/\.[^/.]+$/, '');
-  if (!base || /^camera-\d+$/.test(base)) return 'fixlytools-scan.pdf';
-  return `fixlytools-${base}-scan.pdf`;
+  if (!base || /^camera-\d+$/.test(base)) return 'scan-fixlytools.pdf';
+  return `${base}-scan-fixlytools.pdf`;
 }
 
 // ---------- pure image filters (work on RGBA data of an ImageData) ----------
@@ -948,7 +948,7 @@ if (typeof document !== 'undefined') {
             for (let i = 0; i < result.length; i++) {
               files.push({ name: scpdfImageName(result[i].name, i, result.length, ext), data: new Uint8Array(await result[i].blob.arrayBuffer()) });
             }
-            downloadBlob(scpdfZip(files), 'fixlytools-scans.zip');
+            downloadBlob(scpdfZip(files), 'scans-fixlytools.zip');
           }
           showToast(result.length > 1 ? 'Your enhanced images are ready (ZIP).' : 'Your enhanced image is ready.', 'success');
         }

@@ -526,7 +526,7 @@ if (typeof document !== 'undefined') {
         }
         await sgApplySignature(PDFLib, doc, pngBytes, sigState, items);
         const out = await doc.save();
-        downloadBlob(new Blob([out], { type: 'application/pdf' }), 'fixlytools-' + baseName(fileName) + '-signed.pdf');
+        downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(fileName) + '-signed-fixlytools.pdf');
         showToast('Signed ' + items.length + ' page' + (items.length === 1 ? '' : 's') + '.', 'success');
       } catch (err) {
         console.error(err);

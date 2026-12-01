@@ -103,7 +103,7 @@ function criToImage(screenPx, displayWidth, naturalWidth) {
 
 function criOutputName(original, w, h, ext) {
   const base = String(original || 'image').replace(/\.[^/.]+$/, '') || 'image';
-  return `fixlytools-${base}-cropped-${w}x${h}.${ext}`;
+  return `${base}-cropped-${w}x${h}-fixlytools.${ext}`;
 }
 
 if (typeof module !== 'undefined') {

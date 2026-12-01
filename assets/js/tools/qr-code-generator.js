@@ -108,7 +108,7 @@ if (typeof document !== 'undefined') {
       }
       const a = document.createElement('a');
       a.href = url;
-      a.download = `fixlytools-qr-${Date.now()}.png`;
+      a.download = `qr-code-${Date.now()}-fixlytools.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

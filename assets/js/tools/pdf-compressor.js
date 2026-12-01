@@ -8,6 +8,11 @@ const PC_LEVELS = {
   strong:  { dpi: 110, quality: 0.58 },
   extreme: { dpi: 80,  quality: 0.45 }
 };
+// Custom slider: 1 (smallest) ... 100 (best quality) -> resolution and JPEG quality
+function pcLevelFromSlider(v) {
+  const t = Math.min(100, Math.max(1, Number(v) || 50)) / 100;
+  return { dpi: Math.round(50 + t * 150), quality: Math.round((0.25 + t * 0.6) * 100) / 100 };
+}
 const PC_MAX_SIDE = 4000;   // pixels, keeps one page canvas small enough for phones
 
 function pcScaleFor(dpi, widthPt, heightPt) {
@@ -25,6 +30,34 @@ function pcLoadPdfJs() {
     sc.onerror = () => reject(new Error('pdfjs failed to load'));
     document.head.appendChild(sc);
   });
+}
+
+// Estimates the compressed size by rendering a few sample pages (first, middle, last) at the given level.
+async function pcEstimate(arrayBuffer, level) {
+  await pcLoadPdfJs();
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const src = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)) }).promise;
+  const n = src.numPages;
+  const picks = Array.from(new Set([1, Math.ceil(n / 2), n]));
+  let total = 0;
+  for (const i of picks) {
+    const page = await src.getPage(i);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: pcScaleFor(level.dpi, base.width, base.height) });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.floor(viewport.width));
+    canvas.height = Math.max(1, Math.floor(viewport.height));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    const blob = await canvasToBlob(canvas, 'image/jpeg', level.quality);
+    total += blob ? blob.size : 0;
+    canvas.width = canvas.height = 0;
+    page.cleanup();
+  }
+  await src.destroy();
+  return Math.round((total / picks.length) * n * 1.02);
 }
 
 // Re-builds the PDF with every page as a JPEG. onProgress(done, total) is called after each page.
@@ -57,7 +90,7 @@ async function pcRasterCompress(arrayBuffer, level, onProgress) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { PC_LEVELS, pcScaleFor };
+  module.exports = { PC_LEVELS, pcScaleFor, pcLevelFromSlider };
 }
 
 if (typeof document !== 'undefined') {
@@ -77,6 +110,38 @@ if (typeof document !== 'undefined') {
     let currentFile = null;
     let resultBlob = null;
 
+    // ---- custom size slider ----
+    const customPanel = document.getElementById('custom-panel');
+    const customSlider = document.getElementById('custom-slider');
+    const customEst = document.getElementById('custom-est');
+    const customMin = document.getElementById('custom-min');
+    let estTimer = null;
+    let estRun = 0;
+    function currentLevel() {
+      return levelSelect.value === 'custom' ? pcLevelFromSlider(customSlider.value) : PC_LEVELS[levelSelect.value];
+    }
+    async function updateEstimate() {
+      if (levelSelect.value !== 'custom' || !currentFile) return;
+      const my = ++estRun;
+      customEst.textContent = 'Estimating size...';
+      try {
+        const buf = await currentFile.arrayBuffer();
+        const bytes = await pcEstimate(buf, pcLevelFromSlider(customSlider.value));
+        if (my !== estRun) return;
+        const note = bytes >= currentFile.size ? ' (not smaller than the original: move the slider left)' : '';
+        customEst.textContent = 'Estimated size: about ' + formatBytes(bytes) + ' (original ' + formatBytes(currentFile.size) + ')' + note;
+      } catch (err) {
+        if (my === estRun) customEst.textContent = 'Could not estimate. The result will be shown after compressing.';
+      }
+    }
+    function scheduleEstimate() { clearTimeout(estTimer); estTimer = setTimeout(updateEstimate, 450); }
+    levelSelect.addEventListener('change', () => {
+      customPanel.classList.toggle('hidden', levelSelect.value !== 'custom');
+      if (levelSelect.value === 'custom') scheduleEstimate();
+    });
+    customSlider.addEventListener('input', () => { customEst.textContent = 'Move the slider and wait a moment...'; scheduleEstimate(); });
+    customMin.addEventListener('click', () => { customSlider.value = 1; scheduleEstimate(); });
+
     function handleFiles(files) {
       const file = files.find(isPdfFile);
       if (!file) {
@@ -91,6 +156,7 @@ if (typeof document !== 'undefined') {
       resultCard.classList.add('hidden');
       downloadBtn.classList.add('hidden');
       compressBtn.classList.remove('hidden');
+      if (levelSelect.value === 'custom') scheduleEstimate();
     }
 
     setupDropzone(dropzone, fileInput, handleFiles);
@@ -109,7 +175,7 @@ if (typeof document !== 'undefined') {
         const arrayBuffer = await currentFile.arrayBuffer();
         const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);   // fails (as it should) for password-protected files
         let optimizedBytes;
-        const level = PC_LEVELS[levelSelect.value];
+        const level = currentLevel();
         if (level) {
           optimizedBytes = await pcRasterCompress(arrayBuffer, level, (done, total) => {
             compressBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Compressing page ${done} of ${total}...`;
@@ -147,7 +213,7 @@ if (typeof document !== 'undefined') {
 
     downloadBtn.addEventListener('click', () => {
       if (!resultBlob) return;
-      downloadBlob(resultBlob, `fixlytools-optimized-${baseName(currentFile.name)}.pdf`);
+      downloadBlob(resultBlob, `${baseName(currentFile.name)}-compressed-fixlytools.pdf`);
       showToast('PDF downloaded!', 'success');
     });
 

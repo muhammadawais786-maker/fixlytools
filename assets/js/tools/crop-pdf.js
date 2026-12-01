@@ -310,7 +310,7 @@ if (typeof document !== 'undefined') {
         });
 
         const bytes = await work.save();
-        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'fixlytools-' + baseName(currentFile.name) + '-cropped.pdf');
+        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(currentFile.name) + '-cropped-fixlytools.pdf');
         showToast('Cropped ' + plans.length + ' page' + (plans.length === 1 ? '' : 's') + '. Your original file was not changed.', 'success');
       } catch (err) {
         console.error(err);

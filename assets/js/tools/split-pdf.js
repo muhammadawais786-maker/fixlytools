@@ -92,7 +92,7 @@ if (typeof document !== 'undefined') {
         const copiedPages = await newPdf.copyPages(pdfDoc, indices);
         copiedPages.forEach(p => newPdf.addPage(p));
         const pdfBytes = await newPdf.save();
-        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), `fixlytools-${baseName(currentFile.name)}-pages.pdf`);
+        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), `${baseName(currentFile.name)}-pages-fixlytools.pdf`);
         showToast(`Successfully extracted ${indices.length} page${indices.length === 1 ? '' : 's'}!`, 'success');
       } catch (err) {
         console.error(err);

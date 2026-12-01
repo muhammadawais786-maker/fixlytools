@@ -342,7 +342,7 @@ if (typeof document !== 'undefined') {
         const blob = await canvasToBlob(out, type, 0.92);
         if (!blob) { showToast('Could not create the image. Try a smaller picture.', 'error'); return; }
         const ext = blob.type === 'image/jpeg' ? 'jpg' : 'png';
-        downloadBlob(blob, 'fixlytools-' + baseName(currentFile.name) + '-meme.' + ext);
+        downloadBlob(blob, baseName(currentFile.name) + '-meme-fixlytools.' + ext);
         showToast('Meme downloaded. Your original image was not changed.', 'success');
       } catch (err) {
         console.error(err);

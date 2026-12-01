@@ -115,7 +115,7 @@ if (typeof document !== 'undefined') {
       }
       // some browsers silently fall back to PNG when a format is unsupported: name the file correctly
       const ext = blob.type === 'image/jpeg' ? 'jpg' : blob.type === 'image/webp' ? 'webp' : 'png';
-      downloadBlob(blob, `fixlytools-${baseName(currentFile.name)}-${targetWidth}x${targetHeight}.${ext}`);
+      downloadBlob(blob, `${baseName(currentFile.name)}-${targetWidth}x${targetHeight}-fixlytools.${ext}`);
       showToast('Resized image downloaded successfully!', 'success');
     });
 

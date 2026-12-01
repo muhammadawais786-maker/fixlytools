@@ -138,7 +138,7 @@ if (typeof document !== 'undefined') {
         const pages = await out.copyPages(pdfDoc, plan.keep);
         pages.forEach(p => out.addPage(p));
         const bytes = await out.save();
-        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'fixlytools-' + baseName(currentFile.name) + '-removed.pdf');
+        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(currentFile.name) + '-removed-fixlytools.pdf');
         showToast('Removed ' + plan.remove.length + ' page' + (plan.remove.length === 1 ? '' : 's') + '. Your original file was not changed.', 'success');
       } catch (err) {
         console.error(err);

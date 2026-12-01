@@ -176,7 +176,7 @@ if (typeof document !== 'undefined') {
 
     downloadBtn.addEventListener('click', () => {
       if (!result) return;
-      downloadBlob(result.blob, baseName(currentFile.name) + '-' + targetKb + 'kb.' + result.ext);
+      downloadBlob(result.blob, baseName(currentFile.name) + '-' + targetKb + 'kb-fixlytools.' + result.ext);
       showToast('Image downloaded successfully!', 'success');
     });
 

@@ -227,7 +227,7 @@ if (typeof document !== 'undefined') {
     ['input', 'change'].forEach((ev) => {
       [textEl, $('bc-width'), $('bc-height'), $('bc-showtext'), $('bc-fg'), $('bc-bg')].forEach((el) => el.addEventListener(ev, render));
     });
-    $('bc-svg').addEventListener('click', () => { if (last) ntDownload(last.svg, 'barcode.svg', 'image/svg+xml'); });
+    $('bc-svg').addEventListener('click', () => { if (last) ntDownload(last.svg, 'barcode-fixlytools.svg', 'image/svg+xml'); });
     $('bc-png').addEventListener('click', () => {
       if (!last) return;
       const c = document.createElement('canvas');
@@ -237,7 +237,7 @@ if (typeof document !== 'undefined') {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'barcode.png';
+        a.download = 'barcode-fixlytools.png';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

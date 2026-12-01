@@ -116,7 +116,7 @@ if (typeof document !== 'undefined') {
 
     downloadBtn.addEventListener('click', () => {
       if (!result) return;
-      downloadBlob(result.blob, `fixlytools-compressed-${baseName(currentFile.name)}.${result.ext}`);
+      downloadBlob(result.blob, `${baseName(currentFile.name)}-compressed-fixlytools.${result.ext}`);
       showToast('Image downloaded successfully!', 'success');
     });
 

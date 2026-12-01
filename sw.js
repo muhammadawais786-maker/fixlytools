@@ -1,6 +1,6 @@
 // Fixlytools service worker: makes the site installable and usable offline.
 // Change CACHE_VERSION whenever you deploy a new version of the site.
-const CACHE_VERSION = 'fixlytools-v35';
+const CACHE_VERSION = 'fixlytools-v39';
 const CDN_HOSTS = ['cdnjs.cloudflare.com'];
 
 const PRECACHE = [
@@ -69,17 +69,10 @@ self.addEventListener('activate', event => {
   })());
 });
 
-// Online: always show the newest version. Offline (or slow network): fall back to the saved copy.
+// Pages: online = newest version (waits at most 2.5 s); offline = the saved copy at once (no waiting).
 async function networkFirst(request, fallbackUrl) {
   const cache = await caches.open(CACHE_VERSION);
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
-    const res = await fetch(request, { signal: controller.signal });
-    clearTimeout(timer);
-    await putIfGood(cache, request, res);
-    return res;
-  } catch (e) {
+  async function saved() {
     const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
     if (fallbackUrl) {
@@ -88,6 +81,30 @@ async function networkFirst(request, fallbackUrl) {
     }
     return new Response('You are offline.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
   }
+  if (self.navigator && self.navigator.onLine === false) return saved();
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    const res = await fetch(request, { signal: controller.signal });
+    clearTimeout(timer);
+    await putIfGood(cache, request, res);
+    return res;
+  } catch (e) {
+    return saved();
+  }
+}
+
+// Site files (CSS, JS, images): use the saved copy at once and refresh it quietly in the background.
+// A new release changes CACHE_VERSION, which re-downloads everything.
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(CACHE_VERSION);
+  const cached = await cache.match(request);
+  const refresh = (self.navigator && self.navigator.onLine === false)
+    ? Promise.resolve(null)
+    : fetch(request).then(res => putIfGood(cache, request, res).then(() => res)).catch(() => null);
+  if (cached) return cached;
+  const res = await refresh;
+  return res || new Response('', { status: 504 });
 }
 
 // CDN files rarely change: use the saved copy at once and refresh it quietly.
@@ -107,7 +124,11 @@ self.addEventListener('fetch', event => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname === '/sw.js') return;
-    event.respondWith(networkFirst(request, request.mode === 'navigate' ? '/' : null));
+    if (request.mode === 'navigate' || request.destination === 'document') {
+      event.respondWith(networkFirst(request, '/'));
+    } else {
+      event.respondWith(staleWhileRevalidate(request));
+    }
   } else if (CDN_HOSTS.includes(url.hostname)) {
     event.respondWith(cacheFirst(request));
   }

@@ -220,7 +220,7 @@ if (typeof document !== 'undefined') {
           page.cleanup();
           if (!blob) throw new Error('Image encoding failed');
 
-          const name = `${stem}-page-${String(idx + 1).padStart(digits, '0')}.${ext}`;
+          const name = `${stem}-page-${String(idx + 1).padStart(digits, '0')}-fixlytools.${ext}`;
           const url = URL.createObjectURL(blob);
           outputs.push({ name, blob, url });
 
@@ -257,7 +257,7 @@ if (typeof document !== 'undefined') {
         const files = [];
         for (const o of outputs) files.push({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) });
         const zip = pjBuildZip(files);
-        downloadBlob(new Blob([zip], { type: 'application/zip' }), `fixlytools-${baseName(currentFile.name)}-images.zip`);
+        downloadBlob(new Blob([zip], { type: 'application/zip' }), `${baseName(currentFile.name)}-images-fixlytools.zip`);
       } catch (err) {
         showToast('Could not create the ZIP file.', 'error');
       } finally {

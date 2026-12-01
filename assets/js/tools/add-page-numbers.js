@@ -219,7 +219,7 @@ if (typeof document !== 'undefined') {
         }
 
         const bytes = await work.save();
-        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'fixlytools-' + baseName(currentFile.name) + '-numbered.pdf');
+        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(currentFile.name) + '-numbered-fixlytools.pdf');
         showToast('Numbered ' + plan.items.length + ' page' + (plan.items.length === 1 ? '' : 's') + '. Your original file was not changed.', 'success');
       } catch (err) {
         console.error(err);

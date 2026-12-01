@@ -43,7 +43,7 @@ function roiExt(type) {
 
 function roiOutputName(original, ext) {
   const base = String(original || 'image').replace(/\.[^/.]+$/, '') || 'image';
-  return `fixlytools-${base}-rotated.${ext}`;
+  return `${base}-rotated-fixlytools.${ext}`;
 }
 
 // Makes a file name unique inside one ZIP: a.jpg, a-2.jpg, a-3.jpg ...
@@ -323,7 +323,7 @@ if (typeof document !== 'undefined') {
         else {
           const zipFiles = [];
           for (const f of files) zipFiles.push({ name: f.name, data: new Uint8Array(await f.blob.arrayBuffer()) });
-          downloadBlob(new Blob([roiBuildZip(zipFiles)], { type: 'application/zip' }), 'fixlytools-rotated-images.zip');
+          downloadBlob(new Blob([roiBuildZip(zipFiles)], { type: 'application/zip' }), 'rotated-images-fixlytools.zip');
         }
         showToast(files.length === 1 ? 'Image downloaded.' : `${files.length} images downloaded as a ZIP file.`, 'success');
         if (reducedCount) showToast(`${reducedCount} very large image${reducedCount === 1 ? ' was' : 's were'} slightly reduced to fit browser limits.`, 'info');

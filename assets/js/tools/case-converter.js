@@ -113,7 +113,7 @@ if (typeof document !== 'undefined') {
     $('cc-copy').addEventListener('click', () => ntCopyWithToast(ta.value, 'Text copied.'));
     $('cc-download').addEventListener('click', () => {
       if (!ta.value) { showToast('There is no text to download.', 'warning'); return; }
-      ntDownload(ta.value, 'fixlytools-text.txt', 'text/plain');
+      ntDownload(ta.value, 'text-fixlytools.txt', 'text/plain');
     });
     $('cc-clear').addEventListener('click', () => { if (ta.value) history.push(ta.value); ta.value = ''; updateStats(); });
     ta.addEventListener('input', updateStats);

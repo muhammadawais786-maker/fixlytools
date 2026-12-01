@@ -46,7 +46,7 @@ if (typeof document !== 'undefined') {
       fileList.innerHTML = queue.map(item => {
         let action;
         if (item.blob) {
-          const name = `${baseName(item.file.name)}.${getExt(item.format)}`;
+          const name = `${baseName(item.file.name)}-converted-fixlytools.${getExt(item.format)}`;
           action = `<a href="${item.url}" download="${escapeHtml(name)}"
             class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-700 flex items-center gap-1.5">
             <i class="fa-solid fa-download"></i> Save</a>`;

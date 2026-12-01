@@ -111,7 +111,7 @@ if (typeof document !== 'undefined') {
           copiedPages.forEach(page => mergedPdf.addPage(page));
         }
         const mergedPdfBytes = await mergedPdf.save();
-        downloadBlob(new Blob([mergedPdfBytes], { type: 'application/pdf' }), `fixlytools-merged-${Date.now()}.pdf`);
+        downloadBlob(new Blob([mergedPdfBytes], { type: 'application/pdf' }), `merged-${Date.now()}-fixlytools.pdf`);
         showToast('PDF files merged and downloaded successfully!', 'success');
       } catch (err) {
         console.error(err);

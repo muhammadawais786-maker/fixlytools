@@ -168,7 +168,7 @@ if (typeof document !== 'undefined') {
         }
 
         const pdfBytes = await pdfDoc.save();
-        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), `fixlytools-images-${Date.now()}.pdf`);
+        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), `images-${Date.now()}-fixlytools.pdf`);
         showToast('Images converted to PDF successfully!', 'success');
       } catch (err) {
         console.error(err);

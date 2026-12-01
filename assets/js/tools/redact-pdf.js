@@ -464,7 +464,7 @@ if (typeof document !== 'undefined') {
         }
         const out = await rdBuildRedactedPdf(PDFLib, srcDoc, redacted, totalPages);
         const outBytes = await out.save();
-        downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'fixlytools-' + baseName(fileName) + '-redacted.pdf');
+        downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), baseName(fileName) + '-redacted-fixlytools.pdf');
 
         const c = rdCountBoxes(boxes);
         resultEl.textContent = 'Done: ' + c.boxes + ' box' + (c.boxes === 1 ? '' : 'es') + ' on ' + c.pages + ' page' + (c.pages === 1 ? '' : 's') +

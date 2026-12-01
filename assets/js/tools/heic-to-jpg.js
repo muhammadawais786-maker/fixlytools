@@ -83,7 +83,7 @@ if (typeof document !== 'undefined') {
     downloadBtn.addEventListener('click', () => {
       if (!convertedBlob) return;
       const ext = formatSelect.value === 'image/jpeg' ? 'jpg' : 'png';
-      downloadBlob(convertedBlob, `fixlytools-${baseName(currentFile.name)}.${ext}`);
+      downloadBlob(convertedBlob, `${baseName(currentFile.name)}-converted-fixlytools.${ext}`);
     });
 
     resetBtn.addEventListener('click', () => {

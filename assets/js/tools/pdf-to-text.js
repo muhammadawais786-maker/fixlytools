@@ -270,7 +270,7 @@ function pmdConvert(pagesLines, pageNumbers, opts) {
 
 function pmdOutputName(originalName, format) {
   const base = String(originalName || 'document').replace(/\.[^/.]+$/, '') || 'document';
-  return format === 'md' ? `fixlytools-${base}-markdown.md` : `fixlytools-${base}-text.txt`;
+  return format === 'md' ? `${base}-markdown-fixlytools.md` : `${base}-text-fixlytools.txt`;
 }
 
 if (typeof module !== 'undefined') {

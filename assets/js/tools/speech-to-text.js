@@ -117,7 +117,7 @@ if (typeof document !== 'undefined') {
     $('stt-copy').addEventListener('click', () => ntCopyWithToast(out.value, 'Text copied.'));
     $('stt-download').addEventListener('click', () => {
       if (!out.value.trim()) { showToast('There is no text to download yet.', 'warning'); return; }
-      ntDownload(out.value, 'fixlytools-speech.txt', 'text/plain');
+      ntDownload(out.value, 'speech-fixlytools.txt', 'text/plain');
     });
     $('stt-clear').addEventListener('click', () => { stop(); out.value = ''; finalText = ''; interimEl.textContent = ''; status.textContent = 'Ready.'; });
     window.addEventListener('pagehide', () => { listening = false; if (rec) { try { rec.abort(); } catch (e) { /* ignore */ } } });

@@ -116,7 +116,7 @@ if (typeof document !== 'undefined') {
 
     downloadBtn.addEventListener('click', () => {
       if (!jsonInput.value.trim()) return;
-      downloadBlob(new Blob([jsonInput.value], { type: 'application/json' }), `fixlytools-${Date.now()}.json`);
+      downloadBlob(new Blob([jsonInput.value], { type: 'application/json' }), `formatted-fixlytools.json`);
     });
 
     clearBtn.addEventListener('click', () => {

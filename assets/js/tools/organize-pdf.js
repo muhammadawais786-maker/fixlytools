@@ -441,7 +441,7 @@ if (typeof document !== 'undefined') {
         }
         const out = await ogBuildPdf(PDFLib, srcDoc, plan);
         const outBytes = await out.save();
-        downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'fixlytools-' + baseName(fileName) + '-organized.pdf');
+        downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), baseName(fileName) + '-organized-fixlytools.pdf');
         showToast('Saved a new PDF with ' + plan.length + ' page' + (plan.length === 1 ? '' : 's') + '.', 'success');
       } catch (err) {
         console.error(err);

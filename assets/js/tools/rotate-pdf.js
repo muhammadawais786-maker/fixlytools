@@ -195,7 +195,7 @@ if (typeof document !== 'undefined') {
           page.setRotation(PDFLib.degrees(next));
         });
         const bytes = await work.save();
-        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'fixlytools-' + baseName(currentFile.name) + '-rotated.pdf');
+        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(currentFile.name) + '-rotated-fixlytools.pdf');
         showToast('Rotated ' + changed + ' page' + (changed === 1 ? '' : 's') + '. Your original file was not changed.', 'success');
       } catch (err) {
         console.error(err);

@@ -97,7 +97,7 @@ function wmiExt(type) {
 
 function wmiOutputName(original, ext) {
   const base = String(original || 'image').replace(/\.[^/.]+$/, '') || 'image';
-  return `fixlytools-${base}-watermarked.${ext}`;
+  return `${base}-watermarked-fixlytools.${ext}`;
 }
 
 function wmiUniqueName(name, used) {
@@ -459,7 +459,7 @@ if (typeof document !== 'undefined') {
         else {
           const zipFiles = [];
           for (const f of files) zipFiles.push({ name: f.name, data: new Uint8Array(await f.blob.arrayBuffer()) });
-          downloadBlob(new Blob([wmiBuildZip(zipFiles)], { type: 'application/zip' }), 'fixlytools-watermarked-images.zip');
+          downloadBlob(new Blob([wmiBuildZip(zipFiles)], { type: 'application/zip' }), 'watermarked-images-fixlytools.zip');
         }
         showToast(files.length === 1 ? 'Image downloaded.' : `${files.length} images downloaded as a ZIP file.`, 'success');
         if (reduced) showToast(`${reduced} very large image${reduced === 1 ? ' was' : 's were'} slightly reduced to fit browser limits.`, 'info');
