@@ -255,7 +255,7 @@ if (typeof document !== 'undefined') {
     // working copy of the picture (EXIF orientation already applied by the browser), used for previews and edge detection
     function makeBase(img) {
       const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-      const s = Math.min(1, 1100 / Math.max(iw, ih));
+      const s = Math.min(1, 1600 / Math.max(iw, ih));
       const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(iw * s));
       c.height = Math.max(1, Math.round(ih * s));
@@ -315,9 +315,12 @@ if (typeof document !== 'undefined') {
     }
 
     function paintThumb(canvas, page) {
-      const r = renderPage(page, 420);
-      canvas.width = r.width; canvas.height = r.height;
-      ctx2d(canvas).drawImage(r, 0, 0);
+      // render at a larger size and shrink, so the thumbnail looks like the saved page
+      const r = renderPage(page, 900);
+      const k = Math.min(1, 560 / Math.max(r.width, r.height));
+      canvas.width = Math.max(1, Math.round(r.width * k)); canvas.height = Math.max(1, Math.round(r.height * k));
+      const cx = ctx2d(canvas); cx.imageSmoothingQuality = 'high';
+      cx.drawImage(r, 0, 0, canvas.width, canvas.height);
       r.width = r.height = 0;
     }
 
@@ -463,8 +466,10 @@ if (typeof document !== 'undefined') {
     const HANDLE_HIT = 30;
 
     function fillFilterStrip(page) {
-      const small = warpedBase(page, 120);
+      // look previews are made from a mid-size copy and shrunk smoothly, so they match the saved page (a tiny copy made text look blobby)
+      const small = warpedBase(page, 420);
       edFilters.textContent = '';
+      const jobs = [];
       SE_FILTERS.forEach((f) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -472,21 +477,38 @@ if (typeof document !== 'undefined') {
         b.dataset.filter = f.id;
         b.setAttribute('aria-label', 'Look: ' + f.label);
         const c = document.createElement('canvas');
-        const copy = { data: new Uint8ClampedArray(small.data), width: small.width, height: small.height };
-        seApplyFilter(copy, f.id);
-        c.width = copy.width; c.height = copy.height;
-        ctx2d(c).putImageData(new ImageData(copy.data, copy.width, copy.height), 0, 0);
         const span = document.createElement('span');
         span.textContent = f.label;
         b.appendChild(c); b.appendChild(span);
         edFilters.appendChild(b);
+        jobs.push(() => {
+          const copy = { data: new Uint8ClampedArray(small.data), width: small.width, height: small.height };
+          seApplyFilter(copy, f.id);
+          const full = document.createElement('canvas');
+          full.width = copy.width; full.height = copy.height;
+          ctx2d(full).putImageData(new ImageData(copy.data, copy.width, copy.height), 0, 0);
+          const k = Math.min(1, 200 / Math.max(copy.width, copy.height));
+          c.width = Math.max(1, Math.round(copy.width * k)); c.height = Math.max(1, Math.round(copy.height * k));
+          const cx = ctx2d(c); cx.imageSmoothingQuality = 'high';
+          cx.drawImage(full, 0, 0, c.width, c.height);
+          full.width = full.height = 0;
+        });
       });
+      // one look per tick, so the screen stays responsive
+      const mine = edFilters;
+      let i = 0;
+      (function next() {
+        if (i >= jobs.length || edFilters !== mine || !mine.isConnected) return;
+        jobs[i++]();
+        setTimeout(next, 0);
+      })();
     }
 
     let sharpTimer = null, paintToken = 0;
     function stageTarget() {
       const dpr = Math.min(3, window.devicePixelRatio || 1);
-      return Math.max(600, Math.min(2200, Math.round(Math.max(edStage.clientWidth, 320) * dpr * 1.1)));
+      const z = (ed && !ed.cropMode && ed.zoom > 1) ? Math.min(ed.zoom, 3) : 1;
+      return Math.max(600, Math.min(z > 1 ? 3200 : 2200, Math.round(Math.max(edStage.clientWidth, 320) * dpr * 1.1 * z)));
     }
     function paintEditor(sharpOnly) {
       if (!ed) return;
@@ -512,8 +534,9 @@ if (typeof document !== 'undefined') {
       };
       clearTimeout(sharpTimer);
       const token = ++paintToken;
-      if (!sharpOnly) draw(900);                     // quick draft while sliders move
-      sharpTimer = setTimeout(() => { if (ed && token === paintToken && !ed.cropMode) draw(stageTarget()); }, sharpOnly ? 0 : 180);
+      // filters work on pixels, so a small preview looks heavier than the saved page: keep the draft large too
+      if (sharpOnly === 'draft') draw(Math.min(stageTarget(), 1500));
+      sharpTimer = setTimeout(() => { if (ed && token === paintToken && !ed.cropMode) draw(stageTarget()); }, sharpOnly === 'draft' ? 180 : 0);
     }
 
     function drawCropOverlay() {
@@ -536,6 +559,8 @@ if (typeof document !== 'undefined') {
 
     function setCropMode(on) {
       ed.cropMode = on;
+      if (on) resetZoom();
+      edStage.classList.toggle('scn-zoomable', !on);
       edCropTools.classList.toggle('hidden', !on);
       edLooks.classList.toggle('hidden', on);
       edCropBtn.innerHTML = on ? '<i class="fa-solid fa-check"></i> Apply crop' : '<i class="fa-solid fa-crop-simple"></i> Crop';
@@ -547,7 +572,8 @@ if (typeof document !== 'undefined') {
 
     function openEditor(idx) {
       const page = pages[idx];
-      ed = { page, cropMode: false, corners: null, drag: -1, hi: null, compare: false };
+      ed = { page, cropMode: false, corners: null, drag: -1, hi: null, compare: false, zoom: 1, px: 0, py: 0 };
+      applyZoom();
       loadHi(page).then((hi) => { if (ed && ed.page === page) { ed.hi = hi; paintEditor(); } });
       edTitle.textContent = `Page ${idx + 1}`;
       edBright.value = String(page.brightness);
@@ -564,7 +590,7 @@ if (typeof document !== 'undefined') {
         const loaded = await loadSource(page);
         if (!loaded.full) return null;
         const src = loaded.src, iw = src.naturalWidth || src.width, ih = src.naturalHeight || src.height;
-        const k = Math.min(1, 2200 / Math.max(iw, ih));
+        const k = Math.min(1, 3200 / Math.max(iw, ih));
         const c = document.createElement('canvas');
         c.width = Math.max(1, Math.round(iw * k)); c.height = Math.max(1, Math.round(ih * k));
         ctx2d(c, true).drawImage(src, 0, 0, c.width, c.height);
@@ -579,7 +605,8 @@ if (typeof document !== 'undefined') {
       clearTimeout(sharpTimer); paintToken++;
       if (ed.hi) { ed.hi._id = null; ed.hi.width = ed.hi.height = 0; }
       edLoupe.classList.add('hidden');
-      ed = null;
+      clearTimeout(zoomTimer);
+      ed = null; applyZoom();
       editor.classList.add('hidden');
       document.body.classList.remove('scn-noscroll');
       render();
@@ -643,7 +670,7 @@ if (typeof document !== 'undefined') {
       ed.page.brightness = parseInt(edBright.value, 10) || 0;
       ed.page.contrast = parseInt(edContrast.value, 10) || 0;
       clearTimeout(sliderTimer);
-      sliderTimer = setTimeout(paintEditor, 40);
+      sliderTimer = setTimeout(() => paintEditor('draft'), 40);
     }
     edBright.addEventListener('input', onSlider);
     edContrast.addEventListener('input', onSlider);
@@ -706,6 +733,84 @@ if (typeof document !== 'undefined') {
     edOverlay.addEventListener('pointerup', endDrag);
     edOverlay.addEventListener('pointercancel', endDrag);
 
+
+    // ----- zoom in the editor: two fingers (pinch), double tap, mouse wheel; drag to move when zoomed -----
+    const ZOOM_MAX = 5;
+    let zoomTimer = null;
+    function applyZoom() {
+      if (!ed) { edCanvas.style.transform = ''; return; }
+      const z = ed.zoom || 1;
+      edCanvas.style.transformOrigin = 'center center';
+      edCanvas.style.transform = z > 1 ? `translate(${ed.px}px, ${ed.py}px) scale(${z})` : '';
+      edStage.classList.toggle('scn-zoomed', z > 1);
+    }
+    function resetZoom() { if (!ed) return; ed.zoom = 1; ed.px = 0; ed.py = 0; applyZoom(); }
+    function clampPan() {
+      const mx = edCanvas.offsetWidth * (ed.zoom - 1) / 2 + 24, my = edCanvas.offsetHeight * (ed.zoom - 1) / 2 + 24;
+      ed.px = Math.max(-mx, Math.min(mx, ed.px)); ed.py = Math.max(-my, Math.min(my, ed.py));
+    }
+    function zoomAt(fx, fy, z1) {
+      // fx, fy: focus point relative to the canvas centre (screen pixels)
+      const z0 = ed.zoom;
+      z1 = Math.max(1, Math.min(ZOOM_MAX, z1));
+      ed.px = fx - (fx - ed.px) * (z1 / z0);
+      ed.py = fy - (fy - ed.py) * (z1 / z0);
+      ed.zoom = z1;
+      if (z1 === 1) { ed.px = 0; ed.py = 0; }
+      clampPan(); applyZoom();
+      clearTimeout(zoomTimer);
+      zoomTimer = setTimeout(() => { if (ed && !ed.cropMode) paintEditor(); }, 220);   // redraw sharper for the new zoom
+    }
+    const zPtr = new Map();
+    let zLast = null, lastTap = 0, tapX = 0, tapY = 0, moved = 0;
+    function stageCenter() { const r = edStage.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    edStage.addEventListener('pointerdown', (e) => {
+      if (!ed || ed.cropMode) return;
+      zPtr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { edStage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      zLast = null; moved = 0;
+    });
+    edStage.addEventListener('pointermove', (e) => {
+      if (!ed || ed.cropMode || !zPtr.has(e.pointerId)) return;
+      const prev = zPtr.get(e.pointerId);
+      const cur = { x: e.clientX, y: e.clientY };
+      const c = stageCenter();
+      if (zPtr.size === 2) {
+        const other = [...zPtr.entries()].find(([id]) => id !== e.pointerId)[1];
+        const d0 = Math.hypot(prev.x - other.x, prev.y - other.y), d1 = Math.hypot(cur.x - other.x, cur.y - other.y);
+        const m0 = { x: (prev.x + other.x) / 2, y: (prev.y + other.y) / 2 }, m1 = { x: (cur.x + other.x) / 2, y: (cur.y + other.y) / 2 };
+        if (d0 > 8) {
+          zoomAt(m1.x - c.x, m1.y - c.y, ed.zoom * (d1 / d0));
+          ed.px += m1.x - m0.x; ed.py += m1.y - m0.y; clampPan(); applyZoom();
+        }
+        moved += 10;
+      } else if (zPtr.size === 1 && ed.zoom > 1) {
+        ed.px += cur.x - prev.x; ed.py += cur.y - prev.y; clampPan(); applyZoom();
+        moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y);
+      } else moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y);
+      zPtr.set(e.pointerId, cur);
+    });
+    function zEnd(e) {
+      if (!zPtr.has(e.pointerId)) return;
+      const wasOne = zPtr.size === 1;
+      zPtr.delete(e.pointerId);
+      if (ed && !ed.cropMode && wasOne && e.type === 'pointerup' && moved < 12) {
+        const now = Date.now(), c = stageCenter();
+        if (now - lastTap < 320 && Math.hypot(e.clientX - tapX, e.clientY - tapY) < 40) {
+          lastTap = 0;
+          if (ed.zoom > 1.05) zoomAt(0, 0, 1); else zoomAt(e.clientX - c.x, e.clientY - c.y, 2.6);
+        } else { lastTap = now; tapX = e.clientX; tapY = e.clientY; }
+      }
+    }
+    edStage.addEventListener('pointerup', zEnd);
+    edStage.addEventListener('pointercancel', zEnd);
+    edStage.addEventListener('wheel', (e) => {
+      if (!ed || ed.cropMode) return;
+      e.preventDefault();
+      const c = stageCenter();
+      zoomAt(e.clientX - c.x, e.clientY - c.y, ed.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+    }, { passive: false });
+
     // ----- live camera -----
     // live page frame: runs the edge finder on a small copy of the video a few times a second
     let liveTimer = null, liveBusy = false, liveQuad = null;
@@ -752,7 +857,7 @@ if (typeof document !== 'undefined') {
       cameraPanel.classList.add('hidden');
       document.body.classList.remove('scn-cam-open');
     }
-    function updateCamCount() { camCount.textContent = pages.length ? `${pages.length} page${pages.length === 1 ? '' : 's'}` : ''; }
+    function updateCamCount() { const n = pages.length + (typeof pendingShots === 'number' ? pendingShots : 0); camCount.textContent = n ? `${n} page${n === 1 ? '' : 's'}` : ''; }
 
     // best effort camera tuning: continuous focus, torch, full-size stills (support differs per phone and browser)
     async function tuneCamera() {
@@ -835,25 +940,36 @@ if (typeof document !== 'undefined') {
       } catch (err) { /* focus point not supported here: continuous focus still runs */ }
     });
 
-    let snapping = false;
-    snapBtn.addEventListener('click', async () => {
-      if (snapping) return;
+    // Capture is instant: the live frame is copied at once and the page count updates straight away.
+    // The slow work (saving the picture, finding the page edges) runs one page at a time in the background.
+    let pendingShots = 0, shotQueue = Promise.resolve();
+    snapBtn.addEventListener('click', () => {
       if (!stream || !video.videoWidth) { showToast('The camera is not ready yet. Wait a moment and try again.', 'warning'); return; }
-      snapping = true;
-      try {
-        camFlash.classList.remove('go'); void camFlash.offsetWidth; camFlash.classList.add('go');
-        // instant capture: copy the current live frame at once (no waiting for the camera's slow photo mode)
-        const c = document.createElement('canvas');
-        c.width = video.videoWidth; c.height = video.videoHeight;
-        ctx2d(c).drawImage(video, 0, 0, c.width, c.height);
-        const blob = await canvasToBlob(c, 'image/jpeg', 0.95);
-        c.width = c.height = 0;
-        if (!blob) { showToast('Could not capture the picture.', 'error'); return; }
-        cameraCount++;
-        await addFiles([new File([blob], `camera-${cameraCount}.jpg`, { type: blob.type || 'image/jpeg' })]);
-        updateCamCount();
-        cameraStatus.textContent = `Captured. ${pages.length} page${pages.length === 1 ? '' : 's'} so far. Take the next page, or press Done.`;
-      } finally { snapping = false; }
+      if (pendingShots >= 4) { showToast('Still processing the last pages. One moment.', 'info'); return; }
+      camFlash.classList.remove('go'); void camFlash.offsetWidth; camFlash.classList.add('go');
+      const k = Math.min(1, 3000 / Math.max(video.videoWidth, video.videoHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(video.videoWidth * k)); c.height = Math.max(1, Math.round(video.videoHeight * k));
+      ctx2d(c).drawImage(video, 0, 0, c.width, c.height);
+      pendingShots++;
+      cameraCount++;
+      const n = cameraCount;
+      camCount.textContent = `${pages.length + pendingShots} page${pages.length + pendingShots === 1 ? '' : 's'}`;
+      cameraStatus.textContent = `Captured. ${pages.length + pendingShots} page${pages.length + pendingShots === 1 ? '' : 's'} so far. Take the next page, or press Done.`;
+      shotQueue = shotQueue.then(async () => {
+        try {
+          await new Promise((r) => setTimeout(r, 30));   // let the screen repaint first
+          const blob = await canvasToBlob(c, 'image/jpeg', 0.92);
+          c.width = c.height = 0;
+          if (!blob) { showToast('Could not capture the picture.', 'error'); return; }
+          await addFiles([new File([blob], `camera-${n}.jpg`, { type: blob.type || 'image/jpeg' })]);
+        } catch (err) {
+          showToast('Could not capture the picture.', 'error');
+        } finally {
+          pendingShots--;
+          updateCamCount();
+        }
+      });
     });
 
     // ----- build the PDF, one page at a time -----

@@ -132,3 +132,10 @@ body.scn-cam-open { overflow: hidden; }
 @media (min-width: 900px) {
   .scn-camera { inset: 3vh 18vw; border-radius: 20px; box-shadow: 0 0 0 100vmax rgba(15,23,42,.7); }
 }
+
+/* editor zoom: pinch, double tap or wheel; the picture is moved with the finger when zoomed */
+.scn-stage.scn-zoomable { overflow: hidden; touch-action: none; cursor: zoom-in; }
+.scn-stage.scn-zoomed { cursor: grab; }
+.scn-ed-canvas { will-change: transform; }
+.scn-zoomhint { font-size: 12px; color: #64748b; text-align: center; margin: 6px 0 0; }
+.dark .scn-zoomhint { color: #94a3b8; }
