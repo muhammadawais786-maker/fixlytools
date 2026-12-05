@@ -414,3 +414,51 @@ function initServiceWorker() {
     f.appendChild(m);
   }
 })();
+
+
+// Install-app button: Chrome/Edge/Android fire "beforeinstallprompt" (we show our own button), iPhone Safari needs a short how-to.
+(function () {
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('fixlytools_install_hidden') === '1'; } catch (e) { /* ignore */ }
+  if (dismissed) return;
+  let deferred = null, box = null;
+  function build(text, withBtn) {
+    if (box) return;
+    box = document.createElement('div');
+    box.setAttribute('role', 'dialog');
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:420px;margin:0 auto;background:#1e3a8a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.35';
+    const t = document.createElement('div'); t.style.flex = '1'; t.textContent = text;
+    box.appendChild(t);
+    if (withBtn) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Install';
+      b.style.cssText = 'background:#fff;color:#1e3a8a;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer';
+      b.addEventListener('click', async () => {
+        if (!deferred) return;
+        deferred.prompt();
+        try { await deferred.userChoice; } catch (e) { /* ignore */ }
+        deferred = null; close(false);
+      });
+      box.appendChild(b);
+    }
+    const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+    x.style.cssText = 'background:transparent;color:#fff;border:0;font-size:24px;line-height:1;cursor:pointer;padding:0 4px';
+    x.addEventListener('click', () => close(true));
+    box.appendChild(x);
+    document.body.appendChild(box);
+  }
+  function close(remember) {
+    if (box) { box.remove(); box = null; }
+    if (remember) { try { localStorage.setItem('fixlytools_install_hidden', '1'); } catch (e) { /* ignore */ } }
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferred = e;
+    setTimeout(() => build('Install Fixlytools as an app: faster to open and works offline.', true), 2500);
+  });
+  window.addEventListener('appinstalled', () => close(false));
+  const ua = navigator.userAgent || '';
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  if (iOS && safari) setTimeout(() => build('To install: tap the Share button, then "Add to Home Screen".', false), 4000);
+})();

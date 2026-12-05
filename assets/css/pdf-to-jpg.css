@@ -10,3 +10,15 @@
 .dark .pj-card { background: #1e293b; border-color: #334155; }
 .dark .pj-card img { background: #0f172a; }
 .dark .pj-meta { color: #cbd5e1; }
+
+/* Download all as ZIP button: own colours so it is visible in light and dark mode */
+#zip-btn { background: #1e3a8a; color: #fff; border: 0; cursor: pointer; }
+#zip-btn:hover { background: #1d4ed8; }
+#zip-btn:disabled { opacity: .6; cursor: wait; }
+.dark #zip-btn { background: #fff; color: #0f172a; }
+.dark #zip-btn:hover { background: #e2e8f0; }
+.pj-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#all-btn { background: #16a34a; color: #fff; border: 0; cursor: pointer; padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+#all-btn:hover { background: #15803d; }
+#all-btn:disabled { opacity: .7; cursor: wait; }
+#zip-btn { padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; }

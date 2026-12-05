@@ -33,8 +33,23 @@ if (typeof document !== 'undefined') {
 
     function needsSpace(s) { return s && !/\s$/.test(s); }
 
-    function build() {
-      out.value = finalText;
+    // words appear in the box while the person is still speaking (final text + the words being heard now)
+    function build(interim) {
+      out.value = finalText + (interim ? (needsSpace(finalText) && finalText ? ' ' : '') + interim : '');
+    }
+
+    // the microphone closes by itself after 3 seconds without speech
+    const SILENCE_MS = 3000;
+    let lastVoice = 0, silenceTimer = null;
+    function armSilence() {
+      clearInterval(silenceTimer);
+      lastVoice = Date.now();
+      silenceTimer = setInterval(() => {
+        if (listening && Date.now() - lastVoice > SILENCE_MS) {
+          status.textContent = 'Stopped after 3 seconds of silence. Press Start Listening to continue.';
+          stop();
+        }
+      }, 400);
     }
 
     function start() {
@@ -51,7 +66,8 @@ if (typeof document !== 'undefined') {
         startBtn.disabled = true;
         stopBtn.disabled = false;
         langEl.disabled = true;
-        status.textContent = 'Listening... speak now.';
+        status.textContent = 'Listening... speak now. It stops by itself after 3 seconds of silence.';
+        armSilence();
         $('stt-dot').classList.remove('nt-hide');
       };
       rec.onresult = (e) => {
@@ -66,8 +82,9 @@ if (typeof document !== 'undefined') {
             interim += piece;
           }
         }
-        build();
-        interimEl.textContent = interim;
+        lastVoice = Date.now();
+        build(interim);
+        interimEl.textContent = '';
         out.scrollTop = out.scrollHeight;
       };
       rec.onerror = (e) => {
@@ -83,8 +100,11 @@ if (typeof document !== 'undefined') {
         listening = false;
         resetButtons();
       };
+      rec.onsoundstart = () => { lastVoice = Date.now(); };
+      rec.onspeechstart = () => { lastVoice = Date.now(); };
       rec.onend = () => {
         interimEl.textContent = '';
+        build('');
         if (listening && restarts < 30) {
           // the browser stops after a long silence; continue until the user presses Stop
           restarts++;
@@ -102,11 +122,13 @@ if (typeof document !== 'undefined') {
       stopBtn.disabled = true;
       langEl.disabled = !SR;
       $('stt-dot').classList.add('nt-hide');
-      if (!/blocked|found|reached|error|supported|Could not/.test(status.textContent)) status.textContent = out.value ? 'Stopped. You can edit the text below.' : 'Ready.';
+      if (!/blocked|found|reached|error|supported|Could not|silence/.test(status.textContent)) status.textContent = out.value ? 'Stopped. You can edit the text below.' : 'Ready.';
     }
 
     function stop() {
       listening = false;
+      clearInterval(silenceTimer);
+      finalText = out.value;
       if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } }
       resetButtons();
     }

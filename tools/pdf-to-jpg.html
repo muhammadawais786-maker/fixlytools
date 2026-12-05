@@ -220,10 +220,12 @@
         <div id="results" class="hidden">
           <div class="flex items-center justify-between gap-3 mb-3 flex-wrap">
             <h2 id="result-count" class="text-base font-bold text-slate-900 dark:text-white"></h2>
-            <button id="zip-btn" class="hidden px-4 py-2 bg-slate-900 hover:bg-slate-700 dark:bg-white dark:text-slate-900 text-white rounded-xl text-sm font-bold transition">
-              <i class="fa-solid fa-file-zipper"></i> Download all as ZIP
-            </button>
+            <div class="pj-actions">
+              <button id="all-btn" type="button" class="hidden"><i class="fa-solid fa-download"></i> Save all images</button>
+              <button id="zip-btn" type="button" class="hidden"><i class="fa-solid fa-file-zipper"></i> Download all as ZIP</button>
+            </div>
           </div>
+          <p id="all-hint" class="hidden text-xs text-slate-500 dark:text-slate-400 mb-3">"Save all images" downloads every page one by one into your Downloads folder. If your browser asks to allow multiple downloads, choose Allow. For many pages, the ZIP is easier.</p>
           <div id="result-grid" class="pj-grid"></div>
         </div>
       </div>

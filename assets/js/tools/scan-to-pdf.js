@@ -842,24 +842,12 @@ if (typeof document !== 'undefined') {
       snapping = true;
       try {
         camFlash.classList.remove('go'); void camFlash.offsetWidth; camFlash.classList.add('go');
-        let blob = null;
-        // full-resolution still when the browser supports it, otherwise a frame from the live video
-        if (imgCap && imgCap.takePhoto) {
-          try {
-            const pc = await imgCap.getPhotoCapabilities();
-            const opts = {};
-            if (pc && pc.imageWidth && pc.imageWidth.max) opts.imageWidth = pc.imageWidth.max;
-            if (pc && pc.imageHeight && pc.imageHeight.max) opts.imageHeight = pc.imageHeight.max;
-            blob = await imgCap.takePhoto(opts);
-          } catch (e) { blob = null; }
-        }
-        if (!blob || !blob.size) {
-          const c = document.createElement('canvas');
-          c.width = video.videoWidth; c.height = video.videoHeight;
-          ctx2d(c).drawImage(video, 0, 0, c.width, c.height);
-          blob = await canvasToBlob(c, 'image/jpeg', 0.95);
-          c.width = c.height = 0;
-        }
+        // instant capture: copy the current live frame at once (no waiting for the camera's slow photo mode)
+        const c = document.createElement('canvas');
+        c.width = video.videoWidth; c.height = video.videoHeight;
+        ctx2d(c).drawImage(video, 0, 0, c.width, c.height);
+        const blob = await canvasToBlob(c, 'image/jpeg', 0.95);
+        c.width = c.height = 0;
         if (!blob) { showToast('Could not capture the picture.', 'error'); return; }
         cameraCount++;
         await addFiles([new File([blob], `camera-${cameraCount}.jpg`, { type: blob.type || 'image/jpeg' })]);

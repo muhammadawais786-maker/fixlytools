@@ -205,4 +205,58 @@
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(out.value); u.lang = dst.value; speechSynthesis.speak(u);
   });
+
+  // ----- speak instead of typing: words appear in the left box while talking and are translated live -----
+  (function () {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = $('tr-mic'), txt = $('tr-mictxt');
+    if (!btn) return;
+    if (!SR) { btn.style.display = 'none'; return; }
+    const BCP = { en: 'en-US', ur: 'ur-PK', ar: 'ar-SA', hi: 'hi-IN', fa: 'fa-IR', pa: 'pa-IN', bn: 'bn-BD', ta: 'ta-IN', te: 'te-IN', mr: 'mr-IN', gu: 'gu-IN', ne: 'ne-NP', tr: 'tr-TR', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', pt: 'pt-PT', ru: 'ru-RU', uk: 'uk-UA', pl: 'pl-PL', nl: 'nl-NL', sv: 'sv-SE', el: 'el-GR', he: 'he-IL', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', id: 'id-ID', ms: 'ms-MY', th: 'th-TH', vi: 'vi-VN', sw: 'sw-KE', ro: 'ro-RO', cs: 'cs-CZ', hu: 'hu-HU', da: 'da-DK', fi: 'fi-FI' };
+    let rec = null, on = false, base = '', fin = '', lastVoice = 0, tick = null;
+    function setUi(v) {
+      on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false');
+      btn.classList.toggle('nt-btn-red', v); btn.classList.toggle('nt-btn-green', !v);
+      txt.textContent = v ? ' Stop' : ' Speak';
+      src.disabled = v;
+    }
+    function stopMic(msg) {
+      clearInterval(tick);
+      if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } }
+      setUi(false);
+      if (msg) status.textContent = msg;
+    }
+    btn.addEventListener('click', () => {
+      if (on) { stopMic('Microphone stopped.'); return; }
+      if (!dst.value) { showToast('First choose the language you want to translate into (To).', 'warning'); return; }
+      if (src.value === 'auto') { showToast('Choose the language you will speak in the From box, then press Speak.', 'warning'); src.focus(); return; }
+      base = inp.value && !/\s$/.test(inp.value) ? inp.value + ' ' : inp.value; fin = '';
+      rec = new SR();
+      rec.lang = BCP[src.value] || src.value;
+      rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+      rec.onstart = () => { setUi(true); status.textContent = 'Listening... speak now. It stops by itself after 3 seconds of silence.'; lastVoice = Date.now(); clearInterval(tick); tick = setInterval(() => { if (Date.now() - lastVoice > 3000) stopMic('Stopped after 3 seconds of silence. Press Speak to continue.'); }, 400); };
+      rec.onresult = (e) => {
+        lastVoice = Date.now();
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const r = e.results[i];
+          if (r.isFinal) fin += (fin ? ' ' : '') + r[0].transcript.trim(); else interim += r[0].transcript;
+        }
+        inp.value = (base + fin + (interim ? (fin ? ' ' : '') + interim : '')).slice(0, MAX_TOTAL);
+        setDir(); updateStats(); schedule(450);
+      };
+      rec.onsoundstart = rec.onspeechstart = () => { lastVoice = Date.now(); };
+      rec.onerror = (e) => {
+        const map = { 'not-allowed': 'Microphone access was blocked. Allow the microphone for this site in your browser settings.', 'service-not-allowed': 'The browser blocked speech recognition for this page.', 'audio-capture': 'No microphone was found.', 'network': 'The speech service could not be reached. Check your internet connection.', 'language-not-supported': 'This language is not supported for speaking in your browser.' };
+        if (e.error === 'no-speech' || e.error === 'aborted') return;
+        stopMic(map[e.error] || ('Speech recognition error: ' + e.error));
+      };
+      rec.onend = () => {
+        if (on) { try { rec.start(); } catch (err) { stopMic(''); } return; }
+        setUi(false);
+      };
+      try { rec.start(); } catch (err) { status.textContent = 'Could not start the microphone.'; }
+    });
+    window.addEventListener('pagehide', () => { on = false; if (rec) { try { rec.abort(); } catch (e) { /* ignore */ } } });
+  })();
 })();

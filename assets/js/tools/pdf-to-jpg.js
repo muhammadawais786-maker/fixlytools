@@ -134,6 +134,8 @@ if (typeof document !== 'undefined') {
     const results = document.getElementById('results');
     const grid = document.getElementById('result-grid');
     const zipBtn = document.getElementById('zip-btn');
+    const allBtn = document.getElementById('all-btn');
+    const $ = (id) => document.getElementById(id);
     const resultCount = document.getElementById('result-count');
 
     let pdf = null;
@@ -240,6 +242,8 @@ if (typeof document !== 'undefined') {
         }
         resultCount.textContent = `${done} image${done === 1 ? '' : 's'} ready`;
         zipBtn.classList.toggle('hidden', done < 2);
+        allBtn.classList.toggle('hidden', done < 2);
+        $('all-hint').classList.toggle('hidden', done < 2);
         showToast(`Converted ${done} page${done === 1 ? '' : 's'}!`, 'success');
       } catch (err) {
         console.error(err);
@@ -247,6 +251,23 @@ if (typeof document !== 'undefined') {
       } finally {
         progress.classList.add('hidden');
         convertBtn.disabled = false;
+      }
+    });
+
+    allBtn.addEventListener('click', async () => {
+      if (!outputs.length || allBtn.disabled) return;
+      if (outputs.length > 40 && !confirm('This will start ' + outputs.length + ' downloads. The ZIP is easier for this many pages. Continue with separate images?')) return;
+      allBtn.disabled = true;
+      try {
+        for (let i = 0; i < outputs.length; i++) {
+          allBtn.innerHTML = '<i class="fa-solid fa-download"></i> Saving ' + (i + 1) + ' / ' + outputs.length + '...';
+          downloadBlob(outputs[i].blob, outputs[i].name);
+          await new Promise((r) => setTimeout(r, 600));
+        }
+        showToast('All images were sent to your Downloads folder.', 'success');
+      } finally {
+        allBtn.innerHTML = '<i class="fa-solid fa-download"></i> Save all images';
+        allBtn.disabled = false;
       }
     });
 
