@@ -4,6 +4,10 @@
 // Workers AI pairs that do not include English are translated in two steps (source -> English -> target), which is more accurate. Nothing is stored or logged.
 
 const MODEL = '@cf/meta/m2m100-1.2b';
+// Arabic and Urdu: the small m2m100 model is weak, so a large language model translates these pairs directly (no English middle step).
+const LLM = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const LLM_LANGS = ['ar', 'ur'];
+const NAMES = { ar: 'Arabic', ur: 'Urdu', en: 'English', hi: 'Hindi', fa: 'Persian', ps: 'Pashto', pa: 'Punjabi', bn: 'Bengali', tr: 'Turkish', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', pt: 'Portuguese', ru: 'Russian', zh: 'Chinese', ja: 'Japanese', ko: 'Korean', id: 'Indonesian', ms: 'Malay', nl: 'Dutch', pl: 'Polish', uk: 'Ukrainian', sv: 'Swedish', el: 'Greek', he: 'Hebrew', th: 'Thai', vi: 'Vietnamese', sw: 'Swahili', ta: 'Tamil', te: 'Telugu', mr: 'Marathi', gu: 'Gujarati', ne: 'Nepali' };
 const MAX_CHARS = 2000;
 const LANG = /^[a-z]{2,3}$/;
 
@@ -18,6 +22,23 @@ async function ai(env, text, source, target) {
   const out = await env.AI.run(MODEL, { text: text, source_lang: source, target_lang: target });
   const t = out && (out.translated_text || (out.response && out.response.translated_text) || out.translation);
   return t && typeof t === 'string' ? t : '';
+}
+
+async function llm(env, text, source, target) {
+  const from = NAMES[source] || source, to = NAMES[target] || target;
+  const sys = 'You are a professional human translator. Translate the user text from ' + from + ' to ' + to + '. ' +
+    'Reply with the translation only: no quotes, no notes, no explanation, no transliteration. Keep line breaks, numbers, names and punctuation. ' +
+    'Use natural, grammatically correct, standard language like an educated native speaker. ' +
+    (target === 'ar' ? 'Write Modern Standard Arabic with correct spelling; use the standard Arabic forms of greetings and religious phrases (for example: السلام عليكم، كيف حالك؟). ' : '') +
+    (target === 'ur' ? 'Write natural, polite Urdu in Urdu script, not Hindi. ' : '');
+  const out = await env.AI.run(LLM, {
+    messages: [{ role: 'system', content: sys }, { role: 'user', content: text }],
+    temperature: 0, max_tokens: 1800
+  });
+  let t = out && (out.response || (out.result && out.result.response));
+  if (typeof t !== 'string') return '';
+  t = t.trim().replace(/^["'«“]+|["'»”]+$/g, '').trim();
+  return t;
 }
 
 async function google(text, source, target, key) {
@@ -56,12 +77,18 @@ async function translate(request, env) {
       } catch (e) { /* fall back to Workers AI */ }
     }
     if (!env.AI) return json({ error: 'upstream' }, 502);
-    let t, engine = 'cloudflare';
-    if (source !== 'en' && target !== 'en') {
+    let t = '', engine = 'cloudflare';
+    if (LLM_LANGS.indexOf(source) >= 0 || LLM_LANGS.indexOf(target) >= 0) {
+      try { t = await llm(env, text, source, target); engine = 'cloudflare-llm'; } catch (e) { t = ''; }
+    }
+    if (t) {
+      // done by the language model
+    } else if (source !== 'en' && target !== 'en') {
+      engine = 'cloudflare-pivot';
       const mid = await ai(env, text, source, 'en');
       t = await ai(env, mid, 'en', target);
-      engine = 'cloudflare-pivot';
     } else {
+      engine = 'cloudflare';
       t = await ai(env, text, source, target);
     }
     if (!t) return json({ error: 'empty' }, 502);
