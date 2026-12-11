@@ -201,6 +201,12 @@
         <p id="progress-text" class="cmp-progress" aria-live="polite"></p>
 
         <div id="result" class="hidden space-y-4" aria-live="polite">
+          <div id="result-actions" class="cmp-actions">
+            <button type="button" id="dl-html" class="cmp-act"><i class="fa-solid fa-file-code"></i> Download report (HTML)</button>
+            <button type="button" id="dl-print" class="cmp-act"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
+            <button type="button" id="dl-txt" class="cmp-act"><i class="fa-solid fa-file-lines"></i> Download as text</button>
+            <button type="button" id="dl-copy" class="cmp-act"><i class="fa-solid fa-copy"></i> Copy changes</button>
+          </div>
           <div id="result-stats" class="cmp-stats"></div>
           <ul id="result-notes" class="cmp-notes"></ul>
           <div id="diff-output" class="cmp-diff"></div>
@@ -223,6 +229,7 @@
         <li><strong>Choose the second PDF (B):</strong> Pick the newer or edited version. You can also drop both files on the first box at once.</li>
         <li><strong>Set your options:</strong> Compare by lines or by words, and decide whether spacing and letter case should be ignored.</li>
         <li><strong>Click Compare PDFs:</strong> Read the result. Green rows were added in B, red rows were removed from A, and the numbers on the left show the page in each file.</li>
+        <li><strong>Save the result:</strong> Use Download report (HTML), Print / Save as PDF, Download as text or Copy changes to keep or share the list of differences.</li>
         </ol>
       </div>
 

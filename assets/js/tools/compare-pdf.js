@@ -187,10 +187,65 @@ function cmpdfPageList(pages) {
   return pages.length ? pages.join(', ') : 'none';
 }
 
+
+// ----- saving the result: plain text, standalone HTML report -----
+function cmpdfReportText(rep) {
+  const L = [];
+  L.push('PDF comparison report (Fixlytools)');
+  L.push('First PDF (A): ' + rep.nameA);
+  L.push('Second PDF (B): ' + rep.nameB);
+  L.push('Compared by: ' + rep.unit);
+  L.push('');
+  L.push('Summary: +' + rep.sum.added + ' ' + rep.unit + ' added, -' + rep.sum.removed + ' ' + rep.unit + ' removed, ' + rep.sum.same + ' unchanged, ' + rep.sum.match + '% text match');
+  if (rep.sum.identical) {
+    L.push('No text differences were found with the chosen options.');
+  } else {
+    L.push('Pages with differences: first PDF - ' + cmpdfPageList(rep.sum.pagesA) + '; second PDF - ' + cmpdfPageList(rep.sum.pagesB));
+    L.push('');
+    L.push('Changes (- removed from A, + added in B, unmarked lines are unchanged context):');
+    for (const r of rep.rows) {
+      if (r.type === 'skip') { L.push('   ... ' + r.count + ' unchanged ' + rep.unit + ' ...'); continue; }
+      if (r.type === 'eq') { L.push('  [A p.' + r.pa + ' / B p.' + r.pb + '] ' + r.text); continue; }
+      const sign = r.type === 'add' ? '+' : '-';
+      const where = r.type === 'add' ? 'B p.' + r.pb : 'A p.' + r.pa;
+      L.push(sign + ' [' + where + '] ' + r.text);
+    }
+  }
+  L.push('');
+  L.push('Only the text is compared. Layout, fonts, colours and images are not checked.');
+  return L.join('\n');
+}
+
+function cmpdfEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function cmpdfReportHtml(rep) {
+  const rows = rep.rows.map((r) => {
+    if (r.type === 'skip') return '<tr class="skip"><td></td><td></td><td></td><td>... ' + r.count + ' unchanged ' + rep.unit + ' ...</td></tr>';
+    const sign = r.type === 'add' ? '+' : (r.type === 'del' ? '-' : '');
+    return '<tr class="' + r.type + '"><td>' + (r.pa == null ? '' : r.pa) + '</td><td>' + (r.pb == null ? '' : r.pb) + '</td><td>' + sign + '</td><td dir="auto">' + cmpdfEsc(r.text) + '</td></tr>';
+  }).join('');
+  const body = rep.sum.identical
+    ? '<p class="ok">No text differences were found with the chosen options.</p>'
+    : '<p>Pages with differences: first PDF - ' + cmpdfPageList(rep.sum.pagesA) + '; second PDF - ' + cmpdfPageList(rep.sum.pagesB) + '.</p>' +
+      '<table><thead><tr><th>A page</th><th>B page</th><th></th><th>Text</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF comparison report</title><style>' +
+    'body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#0f172a;line-height:1.5}h1{font-size:22px;margin:0 0 4px}.meta{color:#475569;font-size:14px;margin-bottom:14px}' +
+    '.chips span{display:inline-block;padding:4px 10px;border-radius:999px;background:#e2e8f0;font-size:13px;font-weight:700;margin:0 6px 6px 0}.chips .a{background:#dcfce7;color:#166534}.chips .d{background:#fee2e2;color:#991b1b}' +
+    'table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #e2e8f0;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1f5f9}' +
+    'td:nth-child(1),td:nth-child(2){width:56px;color:#64748b;text-align:center}td:nth-child(3){width:24px;font-weight:700;text-align:center}' +
+    'tr.add td{background:#f0fdf4}tr.del td{background:#fef2f2}tr.skip td{color:#64748b;font-style:italic;background:#f8fafc}.ok{color:#166534;font-weight:700}' +
+    'footer{margin-top:18px;color:#64748b;font-size:12px}@media print{body{margin:10mm}tr{page-break-inside:avoid}}' +
+    '</style></head><body><h1>PDF comparison report</h1><div class="meta">First PDF (A): ' + cmpdfEsc(rep.nameA) + '<br>Second PDF (B): ' + cmpdfEsc(rep.nameB) + '<br>Compared by: ' + rep.unit + '</div>' +
+    '<div class="chips"><span class="a">+' + rep.sum.added + ' ' + rep.unit + ' added</span><span class="d">-' + rep.sum.removed + ' ' + rep.unit + ' removed</span><span>' + rep.sum.same + ' unchanged</span><span>' + rep.sum.match + '% text match</span></div>' +
+    body + '<footer>Made with Fixlytools (fixlytools.com). Only the text is compared; layout, fonts, colours and images are not checked.</footer></body></html>';
+}
+
 if (typeof module !== 'undefined') {
   module.exports = {
     cmpdfNormalizeItem, cmpdfItemsToLines, cmpdfNormalize, cmpdfBuildLines, cmpdfBuildWords,
-    cmpdfDiff, cmpdfSummary, cmpdfCollapse, cmpdfRows, cmpdfPageList
+    cmpdfDiff, cmpdfSummary, cmpdfCollapse, cmpdfRows, cmpdfPageList, cmpdfReportText, cmpdfReportHtml
   };
 }
 
@@ -307,6 +362,37 @@ if (typeof document !== 'undefined') {
       clearResult();
     });
 
+    let lastRows = [], lastReport = null;
+    function stem(f) { return String(f).replace(/\.[^.]+$/, '').replace(/[^\w\u0600-\u06FF-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'pdf'; }
+    function reportName(ext) { return 'compare-' + stem(lastReport.nameA) + '-vs-' + stem(lastReport.nameB) + '-fixlytools.' + ext; }
+    document.getElementById('dl-html').addEventListener('click', () => {
+      if (!lastReport) return;
+      downloadBlob(new Blob([cmpdfReportHtml(lastReport)], { type: 'text/html;charset=utf-8' }), reportName('html'));
+    });
+    document.getElementById('dl-txt').addEventListener('click', () => {
+      if (!lastReport) return;
+      downloadBlob(new Blob(['\ufeff' + cmpdfReportText(lastReport)], { type: 'text/plain;charset=utf-8' }), reportName('txt'));
+    });
+    document.getElementById('dl-copy').addEventListener('click', async () => {
+      if (!lastReport) return;
+      const txt = cmpdfReportText(lastReport);
+      try { await navigator.clipboard.writeText(txt); showToast('Changes copied.', 'success'); return; } catch (e) { /* fall back below */ }
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); showToast(ok ? 'Changes copied.' : 'Could not copy. Use Download as text instead.', ok ? 'success' : 'error');
+    });
+    document.getElementById('dl-print').addEventListener('click', () => {
+      if (!lastReport) return;
+      const f = document.createElement('iframe');
+      f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      f.srcdoc = cmpdfReportHtml(lastReport);
+      f.onload = () => {
+        try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { showToast('Printing is not available here. Use Download report (HTML) instead.', 'error'); }
+        setTimeout(() => f.remove(), 60000);
+      };
+      document.body.appendChild(f);
+    });
+
     function currentOptions() {
       return { ignoreWhitespace: ignoreSpaceBox.checked, ignoreCase: ignoreCaseBox.checked };
     }
@@ -347,12 +433,14 @@ if (typeof document !== 'undefined') {
       ].join('');
 
       let html = '';
+      lastRows = [];
       if (sum.identical) {
         html = '<p class="cmp-ok">No text differences were found with the current options.</p>';
       } else {
         notes.unshift(`Differences are on pages: first PDF - ${cmpdfPageList(sum.pagesA)}; second PDF - ${cmpdfPageList(sum.pagesB)}.`);
         const ops = onlyDiffBox.checked ? cmpdfCollapse(result.ops, wordMode ? 8 : 1) : result.ops;
         const rows = cmpdfRows(ops, wordMode);
+        lastRows = rows;
         const shownRows = rows.slice(0, CMPDF_MAX_ROWS);
         html += '<div class="cmp-head" aria-hidden="true"><span>A</span><span>B</span><span></span><span>Text (A = first PDF, B = second PDF, page numbers)</span></div>';
         html += shownRows.map(r => {
@@ -363,6 +451,7 @@ if (typeof document !== 'undefined') {
         }).join('');
         if (rows.length > CMPDF_MAX_ROWS) html += `<p class="cmp-note">Only the first ${CMPDF_MAX_ROWS} rows are shown (${rows.length} in total).</p>`;
       }
+      lastReport = { nameA: slots.a.file.name, nameB: slots.b.file.name, unit, sum, rows: lastRows };
       diffOutput.innerHTML = html;
       notesBox.innerHTML = notes.map(n => `<li>${escapeHtml(n)}</li>`).join('');
       resultBox.classList.remove('hidden');

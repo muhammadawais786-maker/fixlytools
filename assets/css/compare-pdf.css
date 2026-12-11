@@ -53,3 +53,9 @@
 .dark .cmp-del { background: #3b0a17; color: #fecdd3; }
 .dark .cmp-skip { background: #1e293b; color: #94a3b8; }
 .dark .cmp-ok { background: #052e22; color: #a7f3d0; }
+
+.cmp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmp-act { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; font-weight: 700; font-size: 13px; cursor: pointer; }
+.cmp-act:hover { background: #e0e7ff; }
+.dark .cmp-act { background: #1e293b; border-color: #475569; color: #c7d2fe; }
+.dark .cmp-act:hover { background: #334155; }
