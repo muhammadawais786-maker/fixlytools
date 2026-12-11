@@ -13,7 +13,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting && !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); }).observe(hero);
   document.addEventListener('visibilitychange', function () { vis = !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); });
   raf = requestAnimationFrame(drift);
-  if (reduce || window.innerWidth < 1600) return;
+  if (reduce || window.innerWidth < 1440) return;
 
   var W = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var $ = function (b, c) { return b.querySelector(c); };
