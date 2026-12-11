@@ -165,3 +165,34 @@ html.dark { background-color: #0f172a; }
 .kb-chips a:hover { background: #dbeafe; border-color: #60a5fa; }
 .dark .kb-chips a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 .dark .kb-chips a:hover { background: #1e3a8a; }
+
+/* Home hero: light grid under the mouse + live tool demo cards at the sides */
+.hero-sec { --mx: 50%; --my: 40%; }
+.hero-grid, .hero-spot { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero-grid { background-image: linear-gradient(rgba(37,99,235,.20) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.20) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(280px circle at var(--mx) var(--my), #000, transparent); mask-image: radial-gradient(280px circle at var(--mx) var(--my), #000, transparent); }
+.hero-spot { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(37,99,235,.14), transparent); }
+.dark .hero-grid { background-image: linear-gradient(rgba(96,165,250,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,.22) 1px, transparent 1px); }
+.dark .hero-spot { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(59,130,246,.18), transparent); }
+.hero-sec > .max-w-5xl { position: relative; z-index: 2; }
+.hdemo { display: none; position: absolute; z-index: 1; top: 50%; margin-top: -150px; width: 270px; border-radius: 20px; background: #fff; border: 1px solid #dbe6f6; box-shadow: 0 14px 40px rgba(37,99,235,.16); padding: 16px; color: #0f172a; text-decoration: none; transition: box-shadow .2s, transform .2s; }
+.hdemo:hover { transform: translateY(-3px); box-shadow: 0 18px 46px rgba(37,99,235,.28); }
+.hdemo.l { left: max(16px, calc((100vw - 1500px) / 2 + 16px)); } .hdemo.r { right: max(16px, calc((100vw - 1500px) / 2 + 16px)); }
+.dark .hdemo { background: #1e293b; border-color: #334155; color: #f1f5f9; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+@media (min-width: 1600px) { .hdemo { display: block; } }
+.hdemo .hd { font-weight: 800; font-size: 13px; color: #475569; display: flex; align-items: center; gap: 6px; }
+.dark .hdemo .hd { color: #cbd5e1; }
+.hdemo .hd i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+.hdemo .bd { height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; transition: opacity .3s; overflow: hidden; }
+.hdemo .go { display: block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #2563eb; text-align: right; }
+.dark .hdemo .go { color: #93c5fd; }
+.hdemo .big { font-size: 38px; font-weight: 900; color: #2563eb; } .hdemo .big.ok { color: #16a34a; }
+.hdemo .mut { font-size: 12px; color: #64748b; } .dark .hdemo .mut { color: #94a3b8; }
+.hdemo .t1 { font-size: 17px; font-weight: 800; min-height: 24px; } .hdemo .t2 { font-size: 21px; font-weight: 800; color: #2563eb; min-height: 30px; direction: rtl; }
+.hdemo .bar { width: 190px; height: 7px; border-radius: 4px; background: rgba(100,116,139,.25); overflow: hidden; } .hdemo .bar i { display: block; height: 100%; width: 100%; background: #2563eb; }
+.hdemo .qr { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; width: 130px; height: 130px; } .hdemo .qr s { background: #0f172a; border-radius: 1px; opacity: 0; transition: opacity .25s; } .hdemo .qr s.on { opacity: 1; } .dark .hdemo .qr s { background: #e2e8f0; }
+.hdemo .pg { width: 56px; height: 72px; border-radius: 6px; background: #f1f5f9; border: 1px solid #cbd5e1; display: inline-block; margin: 0 3px; font-size: 11px; font-weight: 800; line-height: 72px; color: #475569; transition: transform .4s, opacity .4s; } .dark .hdemo .pg { background: #334155; border-color: #475569; color: #e2e8f0; }
+.hdemo .row { display: flex; align-items: center; justify-content: center; }
+.hdemo .chip { display: inline-block; padding: 3px 9px; border-radius: 8px; background: rgba(37,99,235,.12); color: #2563eb; font-weight: 800; font-size: 13px; } .dark .hdemo .chip { color: #93c5fd; }
+.hdemo .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; text-align: left; line-height: 1.5; white-space: pre; }
+.hdemo .sw { width: 70px; height: 70px; border-radius: 18px; transition: background .5s; }
+@media (prefers-reduced-motion: reduce) { .hdemo { transition: none; } }
