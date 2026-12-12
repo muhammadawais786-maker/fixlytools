@@ -13,7 +13,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting && !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); }).observe(hero);
   document.addEventListener('visibilitychange', function () { vis = !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); });
   raf = requestAnimationFrame(drift);
-  if (reduce || window.innerWidth < 1440) return;
+  if (reduce || window.innerWidth < 1280 || !document.getElementById('pill-row') || !document.getElementById('tool-search') || !/^\/(index\.html)?$/.test(location.pathname)) return;
 
   var W = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var $ = function (b, c) { return b.querySelector(c); };
@@ -29,7 +29,7 @@
   function pages(label, mode) { return async function (b) {
     var html = '<div class="mut">' + label + '</div><div class="row">'; for (var i = 1; i <= 3; i++) html += '<span class="pg" style="opacity:' + (mode === 'out' ? 0 : 1) + '">' + (mode === 'img' ? 'PDF' : 'P' + i) + '</span>'; html += '</div><div class="big" style="font-size:24px"></div>'; b.innerHTML = html;
     var pg = b.querySelectorAll('.pg'), big = $(b, '.big');
-    for (var k = 0; k < pg.length; k++) { await W(350); if (mode === 'out') pg[k].style.opacity = 1; else if (mode === 'img') { pg[k].textContent = 'JPG'; pg[k].style.background = '#dbeafe'; } else pg[k].style.transform = 'translateY(-6px)'; }
+    for (var k = 0; k < pg.length; k++) { await W(350); if (mode === 'out') pg[k].style.opacity = 1; else if (mode === 'img') { pg[k].textContent = 'JPG'; pg[k].style.background = 'rgba(37,99,235,.28)'; } else pg[k].style.transform = 'translateY(-6px)'; }
     await W(400); big.textContent = mode === 'merge' ? '✔ 1 PDF' : mode === 'img' ? '✔ 3 images' : '✔ Done'; big.className = 'big ok'; await W(900); }; }
   function counter(lines, resultFn) { return async function (b) {
     b.innerHTML = '<div class="t1" style="font-size:15px"></div><div class="big" style="font-size:30px"></div>'; var x = $(b, '.t1'), y = $(b, '.big');
@@ -77,11 +77,26 @@
     ['Unit Converter', 'unit-converter', fixed('5 km', '= ? miles', 'Hundreds of units', '3.11 mi')]
   ];
 
-  function column(list, cls) {
+  var cards = [];
+  function place() {
+    var h1 = hero.querySelector('.hero-h1'), pr = document.getElementById('pill-row'); if (!h1 || !pr || !cards.length) return;
+    var hr = hero.getBoundingClientRect(), nat = cards[0].offsetHeight || 270, kids = pr.children;
+    var pl = kids.length ? kids[0].getBoundingClientRect().left : 0, prr = kids.length ? kids[kids.length - 1].getBoundingClientRect().right : 0;
+    var minTop = h1.getBoundingClientRect().bottom - hr.top + 14, prTop = pr.getBoundingClientRect().top - hr.top;
+    var s = Math.min(1, window.innerWidth >= 1700 ? 1 : window.innerWidth >= 1440 ? .7 : .62);
+    function fit(sc) { var w = 270 * sc, side = (cards[0].getBoundingClientRect().left) + w; return side + 24 <= pl && (window.innerWidth - (cards[1] ? window.innerWidth - cards[1].getBoundingClientRect().right : 14) - w) >= 0; }
+    var clear = cards[0].getBoundingClientRect().left + 270 * s + 24 <= pl;
+    var limit = clear ? hr.height - 26 : prTop - 10, avail = limit - minTop;
+    s = Math.max(.5, Math.min(s, avail / nat));
+    cards.forEach(function (c) { c.style.transform = 'scale(' + s.toFixed(3) + ')'; c.style.top = Math.round(minTop) + 'px'; });
+  }
+  window.addEventListener('resize', place);
+  function column(list, cls, delay) {
     var a = document.createElement('a'); a.className = 'hdemo ' + cls; a.setAttribute('aria-label', 'Try a tool');
     a.innerHTML = '<div class="hd"><i></i><span class="tt"></span></div><div class="bd"></div><span class="go">Try it free →</span>';
-    hero.appendChild(a); var tt = $(a, '.tt'), bd = $(a, '.bd'), idx = cls === 'l' ? 0 : 0, tok = { c: false };
+    hero.appendChild(a); cards.push(a); var tt = $(a, '.tt'), bd = $(a, '.bd'), idx = cls === 'l' ? 0 : 0, tok = { c: false };
     (async function loop() {
+      if (delay) await W(delay);
       for (;;) {
         if (!vis) { await W(500); continue; }
         var d = list[idx % list.length]; idx++; a.href = '/tools/' + d[1]; tt.textContent = d[0]; bd.style.opacity = 1;
@@ -90,5 +105,5 @@
       }
     })();
   }
-  column(left, 'l'); setTimeout(function () { column(right, 'r'); }, 1800);
+  column(left, 'l', 0); column(right, 'r', 1800); place(); setTimeout(place, 600); window.addEventListener('load', place);
 })();
