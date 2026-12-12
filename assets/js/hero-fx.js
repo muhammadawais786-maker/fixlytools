@@ -13,7 +13,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting && !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); }).observe(hero);
   document.addEventListener('visibilitychange', function () { vis = !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); });
   raf = requestAnimationFrame(drift);
-  if (reduce || window.innerWidth < 1280 || !document.getElementById('pill-row') || !document.getElementById('tool-search') || !/^\/(index\.html)?$/.test(location.pathname)) return;
+  if (reduce || window.innerWidth < 1000 || !document.getElementById('pill-row') || !document.getElementById('tool-search') || !/^\/(index\.html)?$/.test(location.pathname)) return;
 
   var W = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var $ = function (b, c) { return b.querySelector(c); };
@@ -80,15 +80,15 @@
   var cards = [];
   function place() {
     var h1 = hero.querySelector('.hero-h1'), pr = document.getElementById('pill-row'); if (!h1 || !pr || !cards.length) return;
-    var hr = hero.getBoundingClientRect(), nat = cards[0].offsetHeight || 270, kids = pr.children;
-    var pl = kids.length ? kids[0].getBoundingClientRect().left : 0, prr = kids.length ? kids[kids.length - 1].getBoundingClientRect().right : 0;
-    var minTop = h1.getBoundingClientRect().bottom - hr.top + 14, prTop = pr.getBoundingClientRect().top - hr.top;
-    var s = Math.min(1, window.innerWidth >= 1700 ? 1 : window.innerWidth >= 1440 ? .7 : .62);
-    function fit(sc) { var w = 270 * sc, side = (cards[0].getBoundingClientRect().left) + w; return side + 24 <= pl && (window.innerWidth - (cards[1] ? window.innerWidth - cards[1].getBoundingClientRect().right : 14) - w) >= 0; }
-    var clear = cards[0].getBoundingClientRect().left + 270 * s + 24 <= pl;
-    var limit = clear ? hr.height - 26 : prTop - 10, avail = limit - minTop;
-    s = Math.max(.5, Math.min(s, avail / nat));
-    cards.forEach(function (c) { c.style.transform = 'scale(' + s.toFixed(3) + ')'; c.style.top = Math.round(minTop) + 'px'; });
+    var hr = hero.getBoundingClientRect(), nat = 270, kids = pr.children, minL = 1e9, maxR = 0, i;
+    for (i = 0; i < kids.length; i++) { var kr = kids[i].getBoundingClientRect(); if (kr.left < minL) minL = kr.left; if (kr.right > maxR) maxR = kr.right; }
+    var ht = h1.querySelector('span'), tr = h1.getBoundingClientRect();
+    var gap = Math.min(minL - hr.left, hr.right - maxR) - 14 - 12;
+    var s = Math.min(1, gap / 270);
+    var minTop = tr.bottom - hr.top + 14, avail = hr.height - 26 - minTop;
+    s = Math.min(s, avail / nat);
+    var show = s >= .45;
+    cards.forEach(function (c) { c.style.display = show ? 'block' : 'none'; if (show) { c.style.transform = 'scale(' + s.toFixed(3) + ')'; c.style.top = Math.round(minTop) + 'px'; } });
   }
   window.addEventListener('resize', place);
   function column(list, cls, delay) {
