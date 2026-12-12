@@ -9,11 +9,11 @@
   var moved = false, vis = true, raf = 0;
   hero.addEventListener('pointermove', function (e) { moved = true; var r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   hero.addEventListener('pointerleave', function () { moved = false; });
-  function drift(t) { raf = 0; if (!vis) return; if (!moved) { var W = hero.clientWidth, H = hero.clientHeight; hero.style.setProperty('--mx', (W / 2 + Math.cos(t / 1800) * W * .32) + 'px'); hero.style.setProperty('--my', (H / 2 + Math.sin(t / 1300) * H * .25) + 'px'); } if (!reduce) raf = requestAnimationFrame(drift); }
+  function drift(t) { raf = 0; if (!vis) return; if (!moved) { var W = hero.clientWidth, H = hero.clientHeight; hero.style.setProperty('--mx', (W / 2 + Math.cos(t / 1800) * W * .32) + 'px'); hero.style.setProperty('--my', (H / 2 + Math.sin(t / 1300) * H * .25) + 'px'); } raf = requestAnimationFrame(drift); }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting && !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); }).observe(hero);
   document.addEventListener('visibilitychange', function () { vis = !document.hidden; if (vis && !raf) raf = requestAnimationFrame(drift); });
   raf = requestAnimationFrame(drift);
-  if (reduce || window.innerWidth < 1000 || !document.getElementById('pill-row') || !document.getElementById('tool-search') || !/^\/(index\.html)?$/.test(location.pathname)) return;
+  if (window.innerWidth < 1000 || !document.getElementById('pill-row') || !document.getElementById('tool-search') || !/^\/(index\.html)?$/.test(location.pathname)) return;
 
   var W = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var $ = function (b, c) { return b.querySelector(c); };
