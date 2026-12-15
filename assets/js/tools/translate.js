@@ -84,13 +84,13 @@
     return parts;
   }
 
-  let lastEngine = 'cloudflare';
+  let lastEngine = 'cloudflare', lastModel = '', lastNote = '';
   async function viaCloudflare(text, s, t) {
     const r = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, source: s, target: t }) });
     if (!r.ok) throw new Error('cf ' + r.status);
     const d = await r.json();
     if (!d.translation) throw new Error('cf empty');
-    lastEngine = d.engine || 'cloudflare';
+    lastEngine = d.engine || 'cloudflare'; lastModel = d.model || ''; lastNote = d.note || '';
     return d.translation;
   }
   async function viaMyMemory(text, s, t) {
@@ -171,7 +171,8 @@
         label = engine !== 'cf' ? 'Translated with MyMemory (backup service)'
           : lastEngine === 'google' ? 'Translated with Google Cloud Translation'
           : lastEngine === 'cloudflare-pivot' ? 'Translated with Cloudflare Workers AI (through English for better accuracy)'
-          : 'Translated with Cloudflare Workers AI';
+          : lastEngine === 'cloudflare-llm' ? 'Translated with Cloudflare AI (' + lastModel + ')'
+          : 'Translated with Cloudflare Workers AI (basic model)' + (lastNote ? ' - AI model problem: ' + lastNote : '');
       }
       if (my !== seq) return;
       out.value = result; used.textContent = label; setDir();
