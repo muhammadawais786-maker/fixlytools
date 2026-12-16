@@ -199,3 +199,17 @@ html.dark { background-color: #0f172a; }
 .hdemo .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; text-align: left; line-height: 1.5; white-space: pre; }
 .hdemo .sw { width: 70px; height: 70px; border-radius: 18px; transition: background .5s; }
 @media (prefers-reduced-motion: reduce) { .hdemo { transition: none; } }
+
+/* Tool pages: click-to-play video tutorial (loads YouTube only after a click) */
+.tv-card { margin-top: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 1.25rem; }
+.dark .tv-card { background: #1e293b; border-color: #334155; }
+.tv-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-bottom: .75rem; }
+.dark .tv-title { color: #fff; }
+.tv-box { position: relative; width: 100%; max-width: 720px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 1rem; overflow: hidden; background: #0f172a; }
+.tv-box a, .tv-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.tv-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tv-btn { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: #ff0000; box-shadow: 0 4px 16px rgba(0,0,0,.4); transition: transform .15s; }
+.tv-btn::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
+.tv-play:hover .tv-btn, .tv-play:focus-visible .tv-btn { transform: scale(1.1); }
+.tv-note { text-align: center; font-size: .8rem; color: #64748b; margin-top: .6rem; }
+.dark .tv-note { color: #94a3b8; }
