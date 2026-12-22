@@ -1,5 +1,6 @@
 /* Fixlytools service worker: offline support. Pages: network first (always fresh, cache as backup). Assets: cached copy first, refreshed in the background. */
-const CACHE_VERSION = 'fixlytools-v58';
+const CACHE_VERSION = 'fixlytools-v60';
+const MODEL_CACHE = 'ftmodels-v1'; // big AI files: kept across releases so users download them only once
 const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -22,6 +23,13 @@ function networkFirst(request) {
   }).catch(() => caches.match(request).then((hit) => hit || caches.match('/') || Response.error()));
 }
 
+function cacheFirstModel(request) {
+  return caches.open(MODEL_CACHE).then((c) => c.match(request).then((hit) => hit || fetch(request).then((resp) => {
+    if (resp && resp.ok) c.put(request, resp.clone()).catch(() => {});
+    return resp;
+  })));
+}
+
 function staleWhileRevalidate(request) {
   return caches.match(request).then((hit) => {
     const fresh = fetch(request).then((resp) => {
@@ -41,6 +49,7 @@ self.addEventListener('fetch', (event) => {
   if (!sameOrigin && url.hostname !== 'cdnjs.cloudflare.com') return;
   if (sameOrigin && url.pathname.indexOf('/api/') === 0) return;
   if (req.headers.has('range')) return;
+  if (sameOrigin && (url.pathname.indexOf('/assets/models/') === 0 || url.pathname.indexOf('/assets/vendor/ort/') === 0)) { event.respondWith(cacheFirstModel(req)); return; }
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0) {
     event.respondWith(networkFirst(req));
   } else {

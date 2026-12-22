@@ -20,22 +20,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 1. Theme Management (Dark / Light Mode)
 function initTheme() {
-  const themeToggleButtons = document.querySelectorAll('.theme-toggle');
-  const storedTheme = localStorage.getItem('fixlytools_theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // Three modes: light (default for new visitors), dark, and system (follows the device setting).
+  const KEY = 'fixlytools_theme';
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const ORDER = ['light', 'dark', 'system'];
+  const LABEL = { light: 'Light', dark: 'Dark', system: 'System' };
+  const ICON = { light: 'fa-sun', dark: 'fa-moon', system: 'fa-circle-half-stroke' };
+  const read = () => { try { const t = localStorage.getItem(KEY); return ORDER.indexOf(t) >= 0 ? t : 'light'; } catch (e) { return 'light'; } };
+  let mode = read();
 
-  if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
+  function apply() {
+    const dark = mode === 'dark' || (mode === 'system' && mq.matches);
+    document.documentElement.classList.toggle('dark', dark);
+    const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.innerHTML = '<i class="fa-solid ' + ICON[mode] + (mode === 'light' ? ' text-amber-500' : mode === 'dark' ? ' text-blue-300' : '') + '"></i><span class="theme-label">' + LABEL[mode] + '</span>';
+      btn.setAttribute('title', 'Theme: ' + LABEL[mode] + ' (click for ' + LABEL[next] + ')');
+      btn.setAttribute('aria-label', 'Theme: ' + LABEL[mode] + '. Click to switch to ' + LABEL[next]);
+    });
   }
 
-  themeToggleButtons.forEach(btn => {
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('fixlytools_theme', isDark ? 'dark' : 'light');
+      mode = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+      try { localStorage.setItem(KEY, mode); } catch (e) { /* storage unavailable */ }
+      apply();
     });
   });
+  const onChange = () => { if (mode === 'system') apply(); };
+  if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  apply();
 }
 
 // 2. Mobile Menu Navigation
