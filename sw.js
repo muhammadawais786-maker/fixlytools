@@ -1,5 +1,5 @@
 /* Fixlytools service worker: offline support. Pages: network first (always fresh, cache as backup). Assets: cached copy first, refreshed in the background. */
-const CACHE_VERSION = 'fixlytools-v60';
+const CACHE_VERSION = 'fixlytools-v62';
 const MODEL_CACHE = 'ftmodels-v1'; // big AI files: kept across releases so users download them only once
 const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/manifest.json'];
 
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (event) => {
   if (!sameOrigin && url.hostname !== 'cdnjs.cloudflare.com') return;
   if (sameOrigin && url.pathname.indexOf('/api/') === 0) return;
   if (req.headers.has('range')) return;
-  if (sameOrigin && (url.pathname.indexOf('/assets/models/') === 0 || url.pathname.indexOf('/assets/vendor/ort/') === 0)) { event.respondWith(cacheFirstModel(req)); return; }
+  if (sameOrigin && (url.pathname.indexOf('/assets/models/') === 0 || url.pathname.indexOf('/assets/vendor/') === 0)) { event.respondWith(cacheFirstModel(req)); return; }
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0) {
     event.respondWith(networkFirst(req));
   } else {

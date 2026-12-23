@@ -28,6 +28,49 @@ function pmdParsePages(str, maxPages) {
   return { indices: Array.from(indices).sort((a, b) => a - b), invalid };
 }
 
+
+// ---- OCR for scanned pages (Tesseract.js, runs in the browser, files are self-hosted) ----
+const PMD_OCR_DIR = '/assets/vendor/tesseract/';
+let pmdOcrWorker = null;
+function pmdLoadScript(src) {
+  return new Promise((res, rej) => {
+    const el = document.createElement('script');
+    el.src = src; el.onload = res; el.onerror = () => rej(new Error('Could not load the OCR engine.'));
+    document.head.appendChild(el);
+  });
+}
+async function pmdGetOcr() {
+  if (pmdOcrWorker) return pmdOcrWorker;
+  if (!window.Tesseract) await pmdLoadScript(PMD_OCR_DIR + 'tesseract.min.js');
+  const w = await Tesseract.createWorker('eng', 1, {
+    workerPath: PMD_OCR_DIR + 'worker.min.js', corePath: PMD_OCR_DIR, langPath: PMD_OCR_DIR + 'lang', workerBlobURL: false, gzip: true
+  });
+  await w.setParameters({ tessedit_pageseg_mode: '3', preserve_interword_spaces: '1' });
+  pmdOcrWorker = w;
+  return w;
+}
+async function pmdOcrPage(page) {
+  const SCALE = 2;
+  const vp = page.getViewport({ scale: SCALE });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  const worker = await pmdGetOcr();
+  const res = await worker.recognize(canvas);
+  const out = [];
+  const lines = (res.data.lines) || (res.data.blocks ? res.data.blocks.flatMap(b => b.paragraphs.flatMap(p => p.lines)) : []);
+  for (const l of lines) {
+    const text = (l.text || '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const h = (l.bbox.y1 - l.bbox.y0) / SCALE;
+    out.push({ text, x: l.bbox.x0 / SCALE, y: (canvas.height - l.bbox.y1) / SCALE, size: Math.max(4, Math.round(h * 0.75 * 2) / 2) });
+  }
+  canvas.width = canvas.height = 1;
+  return out;
+}
+
 // pdf.js text item -> plain object (null for items without text)
 function pmdNormalizeItem(raw) {
   if (!raw || typeof raw.str !== 'string' || raw.str.length === 0 || !Array.isArray(raw.transform)) return null;
@@ -344,7 +387,7 @@ if (typeof document !== 'undefined') {
       const result = pmdConvert(sel.indices.map(i => pagesLines[i]), sel.indices.map(i => i + 1), currentOptions());
       output.value = result.text;
       if (!result.text) {
-        statsBox.textContent = 'No selectable text was found on the chosen pages. This PDF may be a scan or an image.';
+        statsBox.textContent = 'No text was found on the chosen pages.';
         setOutputEnabled(false);
         return;
       }
@@ -369,12 +412,22 @@ if (typeof document !== 'undefined') {
         const data = new Uint8Array(await file.arrayBuffer());
         pdf = await pdfjsLib.getDocument({ data }).promise;
         const lines = [];
+        let ocrPages = 0, ocrFailed = false;
         for (let p = 1; p <= pdf.numPages; p++) {
           if (token !== loadToken) return;
           progress.textContent = `Reading page ${p} of ${pdf.numPages}...`;
           const page = await pdf.getPage(p);
           const content = await page.getTextContent();
-          lines.push(pmdItemsToLines(content.items.map(pmdNormalizeItem).filter(Boolean)));
+          let pageLines = pmdItemsToLines(content.items.map(pmdNormalizeItem).filter(Boolean));
+          if (!pageLines.length) {
+            // no selectable text: probably a scan, read it with OCR
+            try {
+              progress.textContent = `Page ${p} of ${pdf.numPages} is a scan. Reading it with OCR (first time loads about 6 MB)...`;
+              pageLines = await pmdOcrPage(page);
+              ocrPages++;
+            } catch (ocrErr) { console.error(ocrErr); ocrFailed = true; }
+          }
+          lines.push(pageLines);
           page.cleanup();
           if (p % 3 === 0) await new Promise(r => setTimeout(r, 0));
         }
@@ -385,7 +438,9 @@ if (typeof document !== 'undefined') {
         progress.textContent = '';
         outputWrap.classList.remove('hidden');
         refresh();
-        if (!lines.some(l => l.length)) showToast('No selectable text found. This PDF may be a scan or an image.', 'warning');
+        if (ocrPages) showToast(`${ocrPages} scanned page${ocrPages === 1 ? '' : 's'} read with OCR. Please check the text for small mistakes.`, 'success');
+        if (ocrFailed) showToast('Some scanned pages could not be read with OCR. Check your connection and try again.', 'warning');
+        else if (!lines.some(l => l.length)) showToast('No text was found in this PDF.', 'warning');
       } catch (err) {
         console.error(err);
         if (token !== loadToken) return;

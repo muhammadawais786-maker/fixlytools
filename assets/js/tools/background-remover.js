@@ -1,4 +1,5 @@
 // Fixlytools - Background Remover (runs fully in the browser with ONNX Runtime Web + ISNet)
+// v2: HD output, edge refinement, zoom + lens, restore/erase/magic brush/magic wand, crop.
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -8,17 +9,23 @@
   ];
   var MODEL_TOTAL = 44436071;
   var ORT_DIR = '/assets/vendor/ort/';
-  var NET = 1024;                       // model input size
-  var MAX_SIDE = (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 2200 : 3000;
-  var MAX_UNDO = 4;
+  var NET = 1024;
+  var touchy = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  var MAX_SIDE = (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 2400 : (touchy ? 3200 : 4096);
+  var MAX_UNDO = 4, MAX_ZOOM = 8, LENS = 132;
 
-  var dz = $('dropzone'), fileInput = $('file-input'), work = $('work'), stageWrap = $('bgr-stage');
-  var view = $('bgr-view'), vctx = view.getContext('2d');
+  var dz = $('dropzone'), fileInput = $('file-input'), work = $('work'), stage = $('bgr-stage');
+  var scroll = $('bgr-scroll'), cwrap = $('bgr-cwrap'), view = $('bgr-view'), vctx = view.getContext('2d');
+  var lens = $('bgr-lens'), lctx = lens.getContext('2d'), cropEl = $('bgr-crop');
   var prog = $('bgr-prog'), progBar = $('bgr-bar'), progText = $('bgr-ptext'), progSub = $('bgr-psub');
-  var errBox = $('bgr-err'), ring = $('bgr-ring'), tools = $('bgr-tools');
+  var errBox = $('bgr-err'), ring = $('bgr-ring'), tools = $('bgr-tools'), info = $('bgr-info');
+
   var origC, cutC, maskC, W = 0, H = 0, fileName = 'image';
-  var bg = 'transparent', brush = 'none', brushSize = 40, showOrig = false;
+  var bg = 'transparent', tool = 'hand', brushSize = 44, sens = 30, magicMode = 'remove', showOrig = false;
+  var zoom = 1, baseW = 0, baseH = 0;
   var undo = [], session = null, ortReady = null, busy = false;
+  var crop = null; // {x,y,w,h} in image px
+  var checkerPat = null;
 
   /* ---------- helpers ---------- */
   function show(el, on) { el.classList.toggle('hidden', !on); }
@@ -31,8 +38,9 @@
   function showError(msg) { errBox.textContent = msg; show(errBox, true); show(prog, false); }
   function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function tick() { return new Promise(function (r) { setTimeout(r, 30); }); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
-  /* ---------- load ONNX runtime + model (once) ---------- */
+  /* ---------- ONNX runtime + model (loaded once) ---------- */
   function loadScript(src) {
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
@@ -43,9 +51,7 @@
   function loadOrt() {
     if (ortReady) return ortReady;
     ortReady = (window.ort ? Promise.resolve() : loadScript(ORT_DIR + 'ort.wasm.min.js')).then(function () {
-      ort.env.wasm.wasmPaths = ORT_DIR;
-      ort.env.wasm.numThreads = 1;
-      ort.env.wasm.proxy = false;
+      ort.env.wasm.wasmPaths = ORT_DIR; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false;
     });
     ortReady.catch(function () { ortReady = null; });
     return ortReady;
@@ -97,9 +103,7 @@
     x.drawImage(img, 0, 0, NET, NET);
     var d = x.getImageData(0, 0, NET, NET).data, n = NET * NET, f = new Float32Array(3 * n);
     for (var i = 0, p = 0; i < n; i++, p += 4) {
-      f[i] = (d[p] - 128) / 256;
-      f[n + i] = (d[p + 1] - 128) / 256;
-      f[2 * n + i] = (d[p + 2] - 128) / 256;
+      f[i] = (d[p] - 128) / 256; f[n + i] = (d[p + 1] - 128) / 256; f[2 * n + i] = (d[p + 2] - 128) / 256;
     }
     var t = new ort.Tensor('float32', f, [1, 3, NET, NET]);
     var feeds = {}; feeds[session.inputNames[0]] = t;
@@ -107,10 +111,68 @@
       var o = out[session.outputNames[0]].data, mn = Infinity, mx = -Infinity, k;
       for (k = 0; k < n; k++) { if (o[k] < mn) mn = o[k]; if (o[k] > mx) mx = o[k]; }
       var rg = (mx - mn) || 1, mc = mk(NET, NET), mctx = mc.getContext('2d'), id = mctx.createImageData(NET, NET), q = id.data;
-      for (k = 0; k < n; k++) { q[k * 4 + 3] = Math.round(((o[k] - mn) / rg) * 255); }
+      for (k = 0; k < n; k++) q[k * 4 + 3] = Math.round(((o[k] - mn) / rg) * 255);
       mctx.putImageData(id, 0, 0);
       return mc;
     });
+  }
+
+  /* ---------- edge refinement (fast guided filter) ---------- */
+  function box(src, w, h, r, dst) {
+    var tmp = new Float32Array(w * h), cs = new Float64Array(Math.max(w, h) + 1), x, y;
+    for (y = 0; y < h; y++) {
+      var o = y * w; cs[0] = 0;
+      for (x = 0; x < w; x++) cs[x + 1] = cs[x] + src[o + x];
+      for (x = 0; x < w; x++) { var a = x - r < 0 ? 0 : x - r, b = x + r + 1 > w ? w : x + r + 1; tmp[o + x] = (cs[b] - cs[a]) / (b - a); }
+    }
+    for (x = 0; x < w; x++) {
+      cs[0] = 0;
+      for (y = 0; y < h; y++) cs[y + 1] = cs[y] + tmp[y * w + x];
+      for (y = 0; y < h; y++) { var a2 = y - r < 0 ? 0 : y - r, b2 = y + r + 1 > h ? h : y + r + 1; dst[y * w + x] = (cs[b2] - cs[a2]) / (b2 - a2); }
+    }
+    return dst;
+  }
+  function refineMask() {
+    var s = Math.max(1, Math.ceil(Math.max(W, H) / 1000)), ws = Math.max(2, Math.ceil(W / s)), hs = Math.max(2, Math.ceil(H / s)), n = ws * hs, i;
+    var gc = mk(ws, hs), gx = gc.getContext('2d', { willReadFrequently: true }); gx.imageSmoothingQuality = 'high'; gx.drawImage(origC, 0, 0, ws, hs);
+    var mc = mk(ws, hs), mx = mc.getContext('2d', { willReadFrequently: true }); mx.imageSmoothingQuality = 'high'; mx.drawImage(maskC, 0, 0, ws, hs);
+    var gd = gx.getImageData(0, 0, ws, hs).data, md = mx.getImageData(0, 0, ws, hs).data;
+    var I = new Float32Array(n), P = new Float32Array(n);
+    for (i = 0; i < n; i++) { I[i] = (0.299 * gd[i * 4] + 0.587 * gd[i * 4 + 1] + 0.114 * gd[i * 4 + 2]) / 255; P[i] = md[i * 4 + 3] / 255; }
+    var r = 5, eps = 0.004;
+    var mI = box(I, ws, hs, r, new Float32Array(n)), mP = box(P, ws, hs, r, new Float32Array(n));
+    var II = new Float32Array(n), IP = new Float32Array(n);
+    for (i = 0; i < n; i++) { II[i] = I[i] * I[i]; IP[i] = I[i] * P[i]; }
+    var cII = box(II, ws, hs, r, new Float32Array(n)), cIP = box(IP, ws, hs, r, new Float32Array(n));
+    var A = II, B = IP; // reuse
+    for (i = 0; i < n; i++) {
+      var v = cII[i] - mI[i] * mI[i], cv = cIP[i] - mI[i] * mP[i], a = cv / (v + eps);
+      A[i] = a; B[i] = mP[i] - a * mI[i];
+    }
+    var mA = box(A, ws, hs, r, new Float32Array(n)), mB = box(B, ws, hs, r, new Float32Array(n));
+    I = P = mI = mP = II = IP = cII = cIP = null;
+    // full resolution
+    var ox = origC.getContext('2d').getImageData(0, 0, W, H).data;
+    var mkx = maskC.getContext('2d'), mimg = mkx.getImageData(0, 0, W, H), mm = mimg.data;
+    var x, y, p;
+    for (y = 0; y < H; y++) {
+      var fy = clamp((y + 0.5) / s - 0.5, 0, hs - 1), y0 = fy | 0, y1 = y0 + 1 < hs ? y0 + 1 : y0, wy = fy - y0;
+      for (x = 0; x < W; x++) {
+        var fx = clamp((x + 0.5) / s - 0.5, 0, ws - 1), x0 = fx | 0, x1 = x0 + 1 < ws ? x0 + 1 : x0, wx = fx - x0;
+        var i00 = y0 * ws + x0, i10 = y0 * ws + x1, i01 = y1 * ws + x0, i11 = y1 * ws + x1;
+        var w00 = (1 - wx) * (1 - wy), w10 = wx * (1 - wy), w01 = (1 - wx) * wy, w11 = wx * wy;
+        var aa = mA[i00] * w00 + mA[i10] * w10 + mA[i01] * w01 + mA[i11] * w11;
+        var bb = mB[i00] * w00 + mB[i10] * w10 + mB[i01] * w01 + mB[i11] * w11;
+        p = (y * W + x) * 4;
+        var lum = (0.299 * ox[p] + 0.587 * ox[p + 1] + 0.114 * ox[p + 2]) / 255;
+        var q = aa * lum + bb;
+        q = q < 0 ? 0 : (q > 1 ? 1 : q);
+        // contrast curve: solid subject, crisp edge
+        var t = (q - 0.06) / 0.88; t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        mm[p + 3] = Math.round(t * t * (3 - 2 * t) * 255);
+      }
+    }
+    mkx.putImageData(mimg, 0, 0);
   }
 
   /* ---------- compose ---------- */
@@ -138,15 +200,6 @@
     if (col) { vctx.fillStyle = col; vctx.fillRect(0, 0, w, h); }
     vctx.drawImage(cutC, 0, 0, w, h);
   }
-  function fitView() {
-    var maxW = Math.min(stageWrap.clientWidth || 600, 900), maxH = Math.max(260, Math.round(window.innerHeight * 0.68));
-    var s = Math.min(maxW / W, maxH / H, 1);
-    var cssW = Math.max(40, Math.round(W * s)), cssH = Math.max(40, Math.round(H * s));
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    view.style.width = cssW + 'px'; view.style.height = cssH + 'px';
-    view.width = Math.min(W, Math.round(cssW * dpr)); view.height = Math.min(H, Math.round(cssH * dpr));
-    paintView();
-  }
   function exportCanvas(solid) {
     var c = mk(W, H), x = c.getContext('2d');
     var col = bgColor() || (solid ? '#ffffff' : null);
@@ -154,8 +207,71 @@
     x.drawImage(cutC, 0, 0);
     return c;
   }
+  function updateInfo() { info.textContent = 'Output size: ' + W + ' × ' + H + ' px (full quality)'; }
 
-  /* ---------- brush ---------- */
+  /* ---------- view / zoom ---------- */
+  function layout() {
+    var cssW = Math.round(baseW * zoom), cssH = Math.round(baseH * zoom);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    view.style.width = cssW + 'px'; view.style.height = cssH + 'px';
+    var bw = Math.min(W, Math.round(cssW * dpr), 4096);
+    view.width = Math.max(1, bw); view.height = Math.max(1, Math.round(bw * H / W));
+    paintView(); placeCrop();
+    $('bgr-zval').textContent = Math.round(zoom * 100) + '%';
+    view.classList.toggle('zoomed', zoom > 1.01);
+  }
+  function fitBase() {
+    var avail = Math.max(120, (scroll.clientWidth || 600) - 16), maxH = Math.max(240, Math.round(window.innerHeight * 0.68));
+    var s = Math.min(avail / W, maxH / H, 1.5);
+    baseW = Math.max(40, W * s); baseH = Math.max(40, H * s);
+  }
+  function fitView() { fitBase(); zoom = 1; layout(); scroll.scrollLeft = 0; scroll.scrollTop = 0; }
+  function setZoom(z, cx, cy) {
+    z = clamp(z, 1, MAX_ZOOM);
+    if (Math.abs(z - zoom) < 0.001) return;
+    var r = view.getBoundingClientRect();
+    if (cx == null) { var sr = scroll.getBoundingClientRect(); cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2; }
+    var fx = clamp((cx - r.left) / r.width, 0, 1), fy = clamp((cy - r.top) / r.height, 0, 1);
+    zoom = z; layout();
+    var r2 = view.getBoundingClientRect();
+    scroll.scrollLeft += (r2.left + fx * r2.width) - cx;
+    scroll.scrollTop += (r2.top + fy * r2.height) - cy;
+  }
+  $('bgr-zin').addEventListener('click', function () { setZoom(zoom * 1.4); });
+  $('bgr-zout').addEventListener('click', function () { setZoom(zoom / 1.4); });
+  $('bgr-zfit').addEventListener('click', fitView);
+  scroll.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY);
+  }, { passive: false });
+
+  /* ---------- lens ---------- */
+  var lensRaf = 0, lensPt = null;
+  function drawLens() {
+    lensRaf = 0;
+    if (!lensPt || !cutC) return;
+    var k = lensPt.k, sw = (LENS / 3) * k; // 3x magnification of what you see
+    var sx = lensPt.x - sw / 2, sy = lensPt.y - sw / 2;
+    lctx.save();
+    lctx.clearRect(0, 0, LENS, LENS);
+    if (!checkerPat) {
+      var pc = mk(16, 16), px = pc.getContext('2d'); px.fillStyle = '#fff'; px.fillRect(0, 0, 16, 16); px.fillStyle = '#cbd5e1'; px.fillRect(0, 0, 8, 8); px.fillRect(8, 8, 8, 8);
+      checkerPat = lctx.createPattern(pc, 'repeat');
+    }
+    var col = bgColor();
+    lctx.fillStyle = col || checkerPat; lctx.fillRect(0, 0, LENS, LENS);
+    lctx.imageSmoothingEnabled = k > 0.34;
+    lctx.drawImage(showOrig ? origC : cutC, sx, sy, sw, sw, 0, 0, LENS, LENS);
+    // brush outline
+    var rr = (tool === 'wand' || tool === 'crop' || tool === 'hand') ? 4 : (brushSize / 2) * 3;
+    lctx.beginPath(); lctx.arc(LENS / 2, LENS / 2, Math.min(rr, LENS / 2 - 2), 0, Math.PI * 2);
+    lctx.lineWidth = 3; lctx.strokeStyle = '#0f172a'; lctx.stroke();
+    lctx.lineWidth = 1.5; lctx.strokeStyle = '#fff'; lctx.stroke();
+    lctx.restore();
+  }
+  function updateLens(p) { lensPt = p; show(lens, true); if (!lensRaf) lensRaf = requestAnimationFrame(drawLens); }
+
+  /* ---------- undo ---------- */
   function pushUndo() {
     var d = maskC.getContext('2d').getImageData(0, 0, W, H).data, a = new Uint8Array(W * H);
     for (var i = 0, j = 3; i < a.length; i++, j += 4) a[i] = d[j];
@@ -170,6 +286,9 @@
     recompose(); paintView();
     $('bgr-undo').disabled = undo.length === 0;
   }
+  $('bgr-undo').addEventListener('click', doUndo);
+
+  /* ---------- editing tools ---------- */
   function toImg(e) {
     var r = view.getBoundingClientRect();
     return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height, k: W / r.width };
@@ -177,60 +296,194 @@
   function dab(p, restore) {
     var rad = (brushSize / 2) * p.k, x = maskC.getContext('2d');
     var g = x.createRadialGradient(p.x, p.y, rad * 0.35, p.x, p.y, rad);
-    var c = restore ? '0,0,0' : '0,0,0';
-    g.addColorStop(0, 'rgba(' + c + ',1)'); g.addColorStop(1, 'rgba(' + c + ',0)');
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     x.save();
     x.globalCompositeOperation = restore ? 'source-over' : 'destination-out';
     x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, rad, 0, Math.PI * 2); x.fill();
     x.restore();
     recompose(p.x - rad - 1, p.y - rad - 1, rad * 2 + 2, rad * 2 + 2);
   }
-  function stroke(a, b, restore) {
-    var dx = b.x - a.x, dy = b.y - a.y, dist = Math.sqrt(dx * dx + dy * dy), step = Math.max(1, (brushSize * b.k) / 5), n = Math.max(1, Math.ceil(dist / step));
-    for (var i = 1; i <= n; i++) dab({ x: a.x + dx * i / n, y: a.y + dy * i / n, k: b.k }, restore);
+  var ref = null;
+  function sample(p) {
+    var x0 = clamp(Math.round(p.x) - 1, 0, W - 3), y0 = clamp(Math.round(p.y) - 1, 0, H - 3);
+    var d = origC.getContext('2d').getImageData(x0, y0, 3, 3).data, r = 0, g = 0, b = 0;
+    for (var i = 0; i < 36; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    return [r / 9, g / 9, b / 9];
+  }
+  function magicDab(p) {
+    var rad = Math.max(2, (brushSize / 2) * p.k), x0 = Math.max(0, Math.floor(p.x - rad)), y0 = Math.max(0, Math.floor(p.y - rad));
+    var x1 = Math.min(W, Math.ceil(p.x + rad)), y1 = Math.min(H, Math.ceil(p.y + rad)), w = x1 - x0, h = y1 - y0;
+    if (w <= 0 || h <= 0) return;
+    var od = origC.getContext('2d').getImageData(x0, y0, w, h).data, mx = maskC.getContext('2d'), mi = mx.getImageData(x0, y0, w, h), md = mi.data;
+    var tol = sens * 2, keep = magicMode === 'keep', yy, xx;
+    for (yy = 0; yy < h; yy++) for (xx = 0; xx < w; xx++) {
+      var dx = x0 + xx - p.x, dy = y0 + yy - p.y, t = Math.sqrt(dx * dx + dy * dy) / rad;
+      if (t >= 1) continue;
+      var wgt = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4, q = (yy * w + xx) * 4;
+      var dr = od[q] - ref[0], dg = od[q + 1] - ref[1], db = od[q + 2] - ref[2], dist = Math.sqrt(dr * dr + dg * dg + db * db);
+      var sim = dist <= tol ? 1 : (dist <= tol * 1.4 ? 1 - (dist - tol) / (tol * 0.4) : 0);
+      var e = wgt * sim; if (e <= 0) continue;
+      var a = md[q + 3];
+      md[q + 3] = keep ? Math.max(a, Math.round(255 * e)) : Math.round(a * (1 - e));
+    }
+    mx.putImageData(mi, x0, y0);
+    recompose(x0, y0, w, h);
+  }
+  function stroke(a, b, fn) {
+    var dx = b.x - a.x, dy = b.y - a.y, dist = Math.sqrt(dx * dx + dy * dy), step = Math.max(1, (brushSize * b.k) / (tool === 'magic' ? 3 : 5)), n = Math.max(1, Math.ceil(dist / step));
+    for (var i = 1; i <= n; i++) fn({ x: a.x + dx * i / n, y: a.y + dy * i / n, k: b.k });
     paintView();
   }
-  var drawing = false, last = null;
+  function wandFill(p) {
+    var sx = clamp(Math.round(p.x), 0, W - 1), sy = clamp(Math.round(p.y), 0, H - 1);
+    var od = origC.getContext('2d').getImageData(0, 0, W, H).data, mx = maskC.getContext('2d'), mi = mx.getImageData(0, 0, W, H), md = mi.data;
+    var si = (sy * W + sx) * 4, r0 = od[si], g0 = od[si + 1], b0 = od[si + 2], tol = sens * 2, tol2 = tol * tol, keep = magicMode === 'keep';
+    var vis = new Uint8Array(W * H), stack = new Int32Array(W * H), sp = 0, cnt = 0;
+    stack[sp++] = sy * W + sx; vis[sy * W + sx] = 1;
+    while (sp > 0) {
+      var idx = stack[--sp], x = idx % W, y = (idx - x) / W, q = idx * 4;
+      md[q + 3] = keep ? 255 : 0; cnt++;
+      var nb = [x > 0 ? idx - 1 : -1, x < W - 1 ? idx + 1 : -1, y > 0 ? idx - W : -1, y < H - 1 ? idx + W : -1];
+      for (var k = 0; k < 4; k++) {
+        var ni = nb[k]; if (ni < 0 || vis[ni]) continue;
+        var nq = ni * 4, dr = od[nq] - r0, dg = od[nq + 1] - g0, db = od[nq + 2] - b0;
+        if (dr * dr + dg * dg + db * db <= tol2) { vis[ni] = 1; stack[sp++] = ni; }
+      }
+    }
+    mx.putImageData(mi, 0, 0);
+    recompose(); paintView();
+    return cnt;
+  }
+
+  /* ---------- crop ---------- */
+  function placeCrop() {
+    if (!crop || tool !== 'crop') { show(cropEl, false); return; }
+    var k = view.clientWidth / W;
+    cropEl.style.left = crop.x * k + 'px'; cropEl.style.top = crop.y * k + 'px';
+    cropEl.style.width = crop.w * k + 'px'; cropEl.style.height = crop.h * k + 'px';
+    show(cropEl, true);
+  }
+  function setCrop(c) { crop = c; $('bgr-crop-ok').disabled = !c || c.w < 8 || c.h < 8; placeCrop(); }
+  function applyCrop() {
+    if (!crop || crop.w < 8 || crop.h < 8) return;
+    var rx = Math.round(crop.x), ry = Math.round(crop.y), rw = Math.max(1, Math.min(W - rx, Math.round(crop.w))), rh = Math.max(1, Math.min(H - ry, Math.round(crop.h)));
+    var no = mk(rw, rh), nm = mk(rw, rh);
+    no.getContext('2d').drawImage(origC, rx, ry, rw, rh, 0, 0, rw, rh);
+    nm.getContext('2d').drawImage(maskC, rx, ry, rw, rh, 0, 0, rw, rh);
+    origC = no; maskC = nm; cutC = mk(rw, rh); W = rw; H = rh;
+    recompose(); undo = []; $('bgr-undo').disabled = true; crop = null; $('bgr-crop-ok').disabled = true;
+    fitView(); updateInfo(); setTool('hand');
+  }
+  $('bgr-crop-ok').addEventListener('click', applyCrop);
+  $('bgr-crop-cancel').addEventListener('click', function () { setCrop(null); setTool('hand'); });
+  $('bgr-ratio').addEventListener('change', function () {
+    if (!crop) return;
+    var r = parseFloat(this.value);
+    if (r > 0) { var h = crop.w / r; if (h > H) { h = H; crop.w = h * r; } crop.h = h; crop.x = clamp(crop.x, 0, W - crop.w); crop.y = clamp(crop.y, 0, H - crop.h); setCrop(crop); }
+  });
+
+  /* ---------- pointer handling ---------- */
+  var drawing = false, last = null, pans = null, pointers = {}, pinch = null, cropMode = null;
+  function brushTool() { return tool === 'restore' || tool === 'erase' || tool === 'magic'; }
   function moveRing(e) {
-    if (brush === 'none') { ring.style.display = 'none'; return; }
-    var r = stageWrap.getBoundingClientRect();
+    if (!brushTool()) { ring.style.display = 'none'; return; }
+    var r = stage.getBoundingClientRect();
     ring.style.display = 'block';
     ring.style.width = ring.style.height = brushSize + 'px';
     ring.style.left = (e.clientX - r.left) + 'px'; ring.style.top = (e.clientY - r.top) + 'px';
   }
+  function lensOn() { return brushTool() || tool === 'wand'; }
+
   view.addEventListener('pointerdown', function (e) {
-    if (brush === 'none' || busy) return;
-    e.preventDefault(); view.setPointerCapture(e.pointerId);
-    pushUndo(); drawing = true; last = toImg(e);
-    dab(last, brush === 'restore'); paintView(); moveRing(e);
+    if (busy || !cutC) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2 && tool === 'hand') {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; pans = null; return;
+    }
+    e.preventDefault();
+    try { view.setPointerCapture(e.pointerId); } catch (x) {}
+    var p = toImg(e);
+    if (tool === 'hand') {
+      pans = { x: e.clientX, y: e.clientY, sl: scroll.scrollLeft, st: scroll.scrollTop };
+      view.classList.add('grabbing');
+    } else if (tool === 'restore' || tool === 'erase') {
+      pushUndo(); drawing = true; last = p; dab(p, tool === 'restore'); paintView(); moveRing(e); updateLens(p);
+    } else if (tool === 'magic') {
+      pushUndo(); drawing = true; last = p; ref = sample(p); magicDab(p); paintView(); moveRing(e); updateLens(p);
+    } else if (tool === 'wand') {
+      pushUndo(); setProg(50, 'Selecting area...', ''); var self = e;
+      setTimeout(function () { wandFill(p); show(prog, false); updateLens(p); }, 20);
+    } else if (tool === 'crop') {
+      var inside = crop && p.x >= crop.x && p.x <= crop.x + crop.w && p.y >= crop.y && p.y <= crop.y + crop.h;
+      if (inside) cropMode = { mv: true, ox: p.x - crop.x, oy: p.y - crop.y };
+      else { cropMode = { mv: false, sx: clamp(p.x, 0, W), sy: clamp(p.y, 0, H) }; setCrop({ x: cropMode.sx, y: cropMode.sy, w: 0, h: 0 }); }
+    }
   });
   view.addEventListener('pointermove', function (e) {
+    if (pointers[e.pointerId]) { pointers[e.pointerId].x = e.clientX; pointers[e.pointerId].y = e.clientY; }
+    if (pinch) {
+      var ids = Object.keys(pointers);
+      if (ids.length >= 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; setZoom(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1), (a.x + b.x) / 2, (a.y + b.y) / 2); }
+      return;
+    }
+    var p = toImg(e);
     moveRing(e);
-    if (!drawing) return;
-    var p = toImg(e); stroke(last, p, brush === 'restore'); last = p;
+    if (lensOn() && cutC) updateLens(p);
+    if (pans) { scroll.scrollLeft = pans.sl - (e.clientX - pans.x); scroll.scrollTop = pans.st - (e.clientY - pans.y); return; }
+    if (drawing) {
+      if (tool === 'magic') stroke(last, p, magicDab); else { var rs = tool === 'restore'; stroke(last, p, function (q) { dab(q, rs); }); }
+      last = p; return;
+    }
+    if (cropMode) {
+      var r = parseFloat($('bgr-ratio').value) || 0;
+      if (cropMode.mv) setCrop({ x: clamp(p.x - cropMode.ox, 0, W - crop.w), y: clamp(p.y - cropMode.oy, 0, H - crop.h), w: crop.w, h: crop.h });
+      else {
+        var ex = clamp(p.x, 0, W), ey = clamp(p.y, 0, H), w = Math.abs(ex - cropMode.sx), h = Math.abs(ey - cropMode.sy);
+        if (r > 0) { h = w / r; if (cropMode.sy + (ey < cropMode.sy ? -h : h) < 0 || cropMode.sy + h > H) { h = ey < cropMode.sy ? cropMode.sy : H - cropMode.sy; w = h * r; } }
+        setCrop({ x: ex < cropMode.sx ? cropMode.sx - w : cropMode.sx, y: ey < cropMode.sy ? cropMode.sy - h : cropMode.sy, w: w, h: h });
+      }
+    }
   });
-  function endDraw() { drawing = false; last = null; }
-  view.addEventListener('pointerup', endDraw);
-  view.addEventListener('pointercancel', endDraw);
-  view.addEventListener('pointerleave', function () { ring.style.display = 'none'; });
-
-  function setBrush(m) {
-    brush = m;
-    ['restore', 'erase'].forEach(function (k) { $('bgr-b-' + k).classList.toggle('on', m === k); });
-    view.classList.toggle('brush-on', m !== 'none');
-    show($('bgr-size-wrap'), m !== 'none');
-    if (m === 'none') ring.style.display = 'none';
+  function endPtr(e) {
+    delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinch = null;
+    drawing = false; last = null; pans = null; cropMode = null; view.classList.remove('grabbing');
   }
-  $('bgr-b-restore').addEventListener('click', function () { setBrush(brush === 'restore' ? 'none' : 'restore'); });
-  $('bgr-b-erase').addEventListener('click', function () { setBrush(brush === 'erase' ? 'none' : 'erase'); });
-  $('bgr-size').addEventListener('input', function () { brushSize = +this.value; });
-  $('bgr-undo').addEventListener('click', doUndo);
+  view.addEventListener('pointerup', endPtr);
+  view.addEventListener('pointercancel', endPtr);
+  view.addEventListener('pointerleave', function (e) { if (!drawing) { ring.style.display = 'none'; show(lens, false); } });
+  view.addEventListener('pointerenter', function () { if (lensOn()) show(lens, true); });
 
-  /* ---------- backgrounds ---------- */
+  function setTool(t) {
+    if (tool === 'crop' && t !== 'crop') setCrop(null);
+    tool = t;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'), function (b) { b.classList.toggle('on', b.getAttribute('data-tool') === t); });
+    view.classList.toggle('t-hand', t === 'hand'); view.classList.toggle('t-brush', brushTool());
+    view.classList.toggle('t-wand', t === 'wand'); view.classList.toggle('t-crop', t === 'crop');
+    show($('bgr-size-wrap'), brushTool());
+    show($('bgr-sens-wrap'), t === 'magic' || t === 'wand');
+    show($('bgr-mode-wrap'), t === 'magic' || t === 'wand');
+    show($('bgr-crop-wrap'), t === 'crop');
+    if (!brushTool()) ring.style.display = 'none';
+    if (!lensOn()) show(lens, false);
+    placeCrop();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'), function (b) {
+    b.addEventListener('click', function () { setTool(b.getAttribute('data-tool')); });
+  });
+  $('bgr-size').addEventListener('input', function () { brushSize = +this.value; });
+  $('bgr-sens').addEventListener('input', function () { sens = +this.value; });
+  function setMode(m) { magicMode = m; $('bgr-m-remove').classList.toggle('on', m === 'remove'); $('bgr-m-keep').classList.toggle('on', m === 'keep'); }
+  $('bgr-m-remove').addEventListener('click', function () { setMode('remove'); });
+  $('bgr-m-keep').addEventListener('click', function () { setMode('keep'); });
+
+  /* ---------- backgrounds / original ---------- */
   function setBg(v, btn) {
     bg = v;
     Array.prototype.forEach.call(document.querySelectorAll('.bgr-sw'), function (b) { b.classList.toggle('on', b === btn); });
-    stageWrap.classList.toggle('checker', v === 'transparent');
+    cwrap.classList.toggle('checker', v === 'transparent');
     paintView();
   }
   Array.prototype.forEach.call(document.querySelectorAll('.bgr-sw[data-bg]'), function (b) {
@@ -253,13 +506,13 @@
       var a = document.createElement('a'), u = URL.createObjectURL(b);
       a.href = u; a.download = fileName + '-no-bg.' + ext; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-    }, type, 0.95);
+    }, type, 0.97);
   }
   $('bgr-dl-png').addEventListener('click', function () { save('image/png', 'png'); });
   $('bgr-dl-jpg').addEventListener('click', function () { save('image/jpeg', 'jpg'); });
   $('bgr-new').addEventListener('click', function () {
     show(work, false); show(dz, true); show(errBox, false); fileInput.value = '';
-    origC = cutC = maskC = null; undo = []; setBrush('none');
+    origC = cutC = maskC = null; undo = []; crop = null; setTool('hand'); show(lens, false);
   });
 
   /* ---------- main flow ---------- */
@@ -278,9 +531,7 @@
       W = Math.max(1, Math.round(b.width * s)); H = Math.max(1, Math.round(b.height * s));
       origC = mk(W, H); var x = origC.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, W, H);
       cutC = mk(W, H); maskC = mk(W, H);
-      view.width = Math.min(W, 800); view.height = Math.round(view.width * H / W);
-      vctx.drawImage(origC, 0, 0, view.width, view.height);
-      fitView();
+      fitBase(); zoom = 1; layout(); vctx.drawImage(origC, 0, 0, view.width, view.height);
       return getSession();
     }).then(function () {
       setProg(88, 'Removing background...', 'This takes a few seconds. Everything stays on your device.');
@@ -288,9 +539,12 @@
     }).then(function (mc) {
       var x = maskC.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
       x.clearRect(0, 0, W, H); x.drawImage(mc, 0, 0, W, H);
+      setProg(95, 'Polishing edges in HD...', '');
+      return tick().then(function () { refineMask(); });
+    }).then(function () {
       recompose(); undo = []; $('bgr-undo').disabled = true;
       setBg('transparent', document.querySelector('.bgr-sw[data-bg="transparent"]'));
-      setBrush('none'); show(prog, false); show(tools, true); fitView();
+      setTool('hand'); show(prog, false); show(tools, true); fitView(); updateInfo();
     }).catch(function (e) {
       console.error(e);
       var m = (e && e.message) || String(e);
@@ -311,5 +565,5 @@
     var it = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0];
     if (it) handle(it);
   });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (cutC && !busy) fitView(); }, 150); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (cutC && !busy) { var z = zoom; fitBase(); zoom = z; layout(); } }, 150); });
 })();

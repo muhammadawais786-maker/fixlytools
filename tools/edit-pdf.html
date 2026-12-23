@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Edit PDF Online Free - Add Text, Whiteout, Highlight and Images | Fixlytools</title>
+  <meta name="description" content="Edit a PDF online for free. Add text, white-out mistakes, highlight, draw, add images and signatures, delete or reorder pages. Your file stays in your browser and is never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/edit-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/edit-pdf">
+  <meta property="og:title" content="Edit PDF Online Free - Add Text, Whiteout, Highlight and Images | Fixlytools">
+  <meta property="og:description" content="Edit a PDF online for free. Add text, white-out mistakes, highlight, draw, add images and signatures, delete or reorder pages. Your file stays in your browser and is never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edit PDF Online Free - Add Text, Whiteout, Highlight and Images | Fixlytools">
+  <meta name="twitter:description" content="Edit a PDF online for free. Add text, white-out mistakes, highlight, draw, add images and signatures, delete or reorder pages. Your file stays in your browser and is never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/edit-pdf.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Edit PDF",
+  "url": "https://fixlytools.com/tools/edit-pdf",
+  "description": "Add text, white-out, highlights, shapes, drawings and images to a PDF in your browser. Free and private.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The PDF is opened and edited in your browser and the new file is built on your device. Nothing is sent to a server or stored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the existing text in my PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. A PDF does not keep text as an editable paragraph, so this tool works like a pen and correction fluid. Cover the old text with a white box and type the new text on top of it. This works well for fixing a name, date or number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I add to a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Text in three font styles, white-out boxes, highlights, rectangles, ellipses, freehand drawing and images such as a logo or a signature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I delete or reorder pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every page has Up, Down and Delete buttons above it. Changes can be undone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which characters can I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool uses the standard PDF fonts (Helvetica, Times and Courier), which cover English and most Western European letters. Other alphabets such as Arabic, Chinese or Cyrillic cannot be added as text. Add them as an image instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit a scanned PDF or a password-protected PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A scanned PDF opens fine and you can draw, white-out and add text on top of it, but the scanned words themselves are a picture. Use our Image to Text tool if you need the words. A password-protected PDF must be unlocked first."
+      }
+    }
+  ]
+}
+  </script></head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Edit PDF</span>
+  </div>
+
+  <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-6">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Edit PDF Online</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Add text, cover mistakes, highlight, draw, insert images and signatures, and delete or reorder pages. Free, and your file never leaves your browser.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF to edit</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag &amp; drop a PDF document</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">Choose PDF File</button>
+      </div>
+
+      <div id="workspace" class="hidden">
+        <div class="p-3 mb-3 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200 truncate"></p>
+          </div>
+          <button id="reset-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 shrink-0">Change PDF</button>
+        </div>
+
+        <div class="ep-bar" role="toolbar" aria-label="Edit tools">
+          <div class="ep-row">
+            <div class="ep-tools" role="group" aria-label="Tools">
+              <button type="button" class="ep-tool" data-tool="select" aria-pressed="true" title="Select and move" aria-label="Select and move"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i><span>Select</span></button>
+              <button type="button" class="ep-tool" data-tool="text" aria-pressed="false" title="Add text" aria-label="Add text"><i class="fa-solid fa-font" aria-hidden="true"></i><span>Text</span></button>
+              <button type="button" class="ep-tool" data-tool="white" aria-pressed="false" title="White-out box" aria-label="White-out box"><i class="fa-solid fa-eraser" aria-hidden="true"></i><span>White-out</span></button>
+              <button type="button" class="ep-tool" data-tool="hl" aria-pressed="false" title="Highlight" aria-label="Highlight"><i class="fa-solid fa-highlighter" aria-hidden="true"></i><span>Highlight</span></button>
+              <button type="button" class="ep-tool" data-tool="rect" aria-pressed="false" title="Rectangle" aria-label="Rectangle"><i class="fa-regular fa-square" aria-hidden="true"></i><span>Rectangle</span></button>
+              <button type="button" class="ep-tool" data-tool="ell" aria-pressed="false" title="Ellipse" aria-label="Ellipse"><i class="fa-regular fa-circle" aria-hidden="true"></i><span>Ellipse</span></button>
+              <button type="button" class="ep-tool" data-tool="ink" aria-pressed="false" title="Draw" aria-label="Draw"><i class="fa-solid fa-pen" aria-hidden="true"></i><span>Draw</span></button>
+              <button type="button" class="ep-tool" data-tool="img" aria-pressed="false" title="Add image or signature" aria-label="Add image or signature"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Image</span></button>
+              <input type="file" id="ep-img-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+            </div>
+            <span class="ep-sep" aria-hidden="true"></span>
+            <button type="button" id="ep-undo" class="ep-btn" disabled title="Undo (Ctrl+Z)">Undo</button>
+            <button type="button" id="ep-redo" class="ep-btn" disabled title="Redo (Ctrl+Y)">Redo</button>
+            <button type="button" id="ep-del" class="ep-btn" disabled title="Delete selected item">Delete item</button>
+            <span class="ep-sep" aria-hidden="true"></span>
+            <button type="button" id="ep-zout" class="ep-btn" aria-label="Zoom out">&minus;</button>
+            <span id="ep-zval" class="ep-opt" style="min-width:42px;justify-content:center">100%</span>
+            <button type="button" id="ep-zin" class="ep-btn" aria-label="Zoom in">+</button>
+          </div>
+          <div class="ep-row">
+            <label class="ep-opt">Colour <input type="color" id="ep-color" value="#000000"></label>
+            <label class="ep-opt">Text size <input type="number" id="ep-size" min="4" max="200" value="14"></label>
+            <label class="ep-opt">Font <select id="ep-font"><option value="helv">Helvetica</option><option value="times">Times</option><option value="cour">Courier</option></select></label>
+            <label class="ep-opt"><input type="checkbox" id="ep-bold"> Bold</label>
+            <label class="ep-opt">Line width <input type="number" id="ep-sw" min="1" max="20" value="2"></label>
+          </div>
+          <p id="ep-hint" class="ep-hint"></p>
+        </div>
+
+        <div id="ep-pages" class="ep-pages"></div>
+        <p id="ep-prog" class="ep-prog" role="status"></p>
+        <button id="ep-dl" type="button" class="ep-dl" disabled><i class="fa-solid fa-download"></i> Download Edited PDF</button>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 text-center">Existing text cannot be re-typed in place. Cover it with a white-out box and type the new text on top.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Edit a PDF Online</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Fix a typo, fill in a form line, hide a detail or add a stamp without installing any software. The whole edit happens in your browser.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload your PDF:</strong> Click &quot;Choose PDF File&quot; and select the document.</li>
+        <li><strong>Pick a tool:</strong> Choose Text, White-out, Highlight, a shape, Draw or Image from the toolbar.</li>
+        <li><strong>Click or drag on the page:</strong> Type text where you click, or drag to draw a box. Switch to Select to move or resize anything.</li>
+        <li><strong>Download:</strong> Press &quot;Download Edited PDF&quot; to save the new file.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Add text:</strong> Type anywhere on the page in Helvetica, Times or Courier, in any colour and size.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>White-out:</strong> Cover old text, a wrong number or a private detail with a clean white box.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Highlight and draw:</strong> Mark important lines, circle things or write by hand with a mouse or finger.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Images and signatures:</strong> Place a logo, stamp or a picture of your signature and resize it.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Pages:</strong> Delete pages you do not need and move pages up or down.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Undo and redo:</strong> Try things freely. Every change can be undone before you download.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and private:</strong> No sign-up and no upload. Your document stays on your device.</span></li>
+        </ul>
+      </div>
+      <div class="ad-slot ad-mid"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PDF uploaded anywhere?</h3>
+          <p>No. The PDF is opened and edited in your browser and the new file is built on your device. Nothing is sent to a server or stored.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I change the existing text in my PDF?</h3>
+          <p>Not directly. A PDF does not keep text as an editable paragraph, so this tool works like a pen and correction fluid. Cover the old text with a white box and type the new text on top of it. This works well for fixing a name, date or number.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What can I add to a PDF?</h3>
+          <p>Text in three font styles, white-out boxes, highlights, rectangles, ellipses, freehand drawing and images such as a logo or a signature.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I delete or reorder pages?</h3>
+          <p>Yes. Every page has Up, Down and Delete buttons above it. Changes can be undone.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which characters can I type?</h3>
+          <p>The tool uses the standard PDF fonts (Helvetica, Times and Courier), which cover English and most Western European letters. Other alphabets such as Arabic, Chinese or Cyrillic cannot be added as text. Add them as an image instead.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I edit a scanned PDF or a password-protected PDF?</h3>
+          <p>A scanned PDF opens fine and you can draw, white-out and add text on top of it, but the scanned words themselves are a picture. Use our Image to Text tool if you need the words. A password-protected PDF must be unlocked first.</p>
+        </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/sign-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-signature text-blue-500"></i> Sign PDF</a>
+        <a href="/tools/redact-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-user-secret text-blue-500"></i> Redact PDF</a>
+        <a href="/tools/organize-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-table-cells text-blue-500"></i> Organize PDF</a>
+        <a href="/tools/add-watermark-to-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-droplet text-blue-500"></i> Add Watermark</a>
+        <a href="/tools/pdf-to-text" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-lines text-blue-500"></i> PDF to Text</a>
+        <a href="/tools/merge-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-pdf text-blue-500"></i> Merge PDF</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/edit-pdf.js"></script>
+  </body>
+</html>
