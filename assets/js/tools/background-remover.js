@@ -1,5 +1,5 @@
 // Fixlytools - Background Remover (runs fully in the browser with ONNX Runtime Web + ISNet)
-// v2: HD output, edge refinement, zoom + lens, restore/erase/magic brush/magic wand, crop.
+// v3: modern dock UI, crop presets + handles, smart lens placement, undo/redo, compare slider, gradients.
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -12,7 +12,7 @@
   var NET = 1024;
   var touchy = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
   var MAX_SIDE = (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 2400 : (touchy ? 3200 : 4096);
-  var MAX_UNDO = 4, MAX_ZOOM = 8, LENS = 132;
+  var MAX_ZOOM = 8, LENS = 132;
 
   var dz = $('dropzone'), fileInput = $('file-input'), work = $('work'), stage = $('bgr-stage');
   var scroll = $('bgr-scroll'), cwrap = $('bgr-cwrap'), view = $('bgr-view'), vctx = view.getContext('2d');
@@ -21,9 +21,10 @@
   var errBox = $('bgr-err'), ring = $('bgr-ring'), tools = $('bgr-tools'), info = $('bgr-info');
 
   var origC, cutC, maskC, W = 0, H = 0, fileName = 'image';
-  var bg = 'transparent', tool = 'hand', brushSize = 44, sens = 30, magicMode = 'remove', showOrig = false;
+  var bg = 'transparent', tool = 'hand', reqTool = 'hand', brushSize = 44, soft = 60, sens = 30, magicMode = 'remove', showOrig = false;
+  var cropRatio = 0, cropLabel = '', cmpOn = false, cmpPos = 0.5, lastClient = { x: 0, y: 0 };
   var zoom = 1, baseW = 0, baseH = 0;
-  var undo = [], session = null, ortReady = null, busy = false;
+  var undo = [], redo = [], session = null, ortReady = null, busy = false;
   var crop = null; // {x,y,w,h} in image px
   var checkerPat = null;
 
@@ -191,18 +192,26 @@
     x.drawImage(maskC, rx, ry, rw, rh, rx, ry, rw, rh);
     x.restore();
   }
-  function bgColor() { return bg === 'transparent' ? null : bg; }
+  var GRAD = { sunset: ['#ff9a5a', '#ff4f81', 1], ocean: ['#38bdf8', '#4f46e5', 1], mint: ['#a7f3d0', '#34d399', 1], night: ['#1e1b4b', '#0f172a', 1], studio: ['#f8fafc', '#cbd5e1', 0] };
+  function bgStyle(ctx, w, h) {
+    if (bg === 'transparent') return null;
+    if (bg.indexOf('g:') === 0) {
+      var g = GRAD[bg.slice(2)] || GRAD.studio, gr = ctx.createLinearGradient(0, 0, g[2] ? w : 0, h);
+      gr.addColorStop(0, g[0]); gr.addColorStop(1, g[1]); return gr;
+    }
+    return bg;
+  }
   function paintView() {
     var w = view.width, h = view.height;
     vctx.clearRect(0, 0, w, h);
     if (showOrig) { vctx.drawImage(origC, 0, 0, w, h); return; }
-    var col = bgColor();
+    var col = bgStyle(vctx, w, h);
     if (col) { vctx.fillStyle = col; vctx.fillRect(0, 0, w, h); }
     vctx.drawImage(cutC, 0, 0, w, h);
   }
   function exportCanvas(solid) {
     var c = mk(W, H), x = c.getContext('2d');
-    var col = bgColor() || (solid ? '#ffffff' : null);
+    var col = bgStyle(x, W, H) || (solid ? '#ffffff' : null);
     if (col) { x.fillStyle = col; x.fillRect(0, 0, W, H); }
     x.drawImage(cutC, 0, 0);
     return c;
@@ -216,7 +225,7 @@
     view.style.width = cssW + 'px'; view.style.height = cssH + 'px';
     var bw = Math.min(W, Math.round(cssW * dpr), 4096);
     view.width = Math.max(1, bw); view.height = Math.max(1, Math.round(bw * H / W));
-    paintView(); placeCrop();
+    paintView(); placeCrop(); if (cmpOn) drawCmp();
     $('bgr-zval').textContent = Math.round(zoom * 100) + '%';
     view.classList.toggle('zoomed', zoom > 1.01);
   }
@@ -258,7 +267,7 @@
       var pc = mk(16, 16), px = pc.getContext('2d'); px.fillStyle = '#fff'; px.fillRect(0, 0, 16, 16); px.fillStyle = '#cbd5e1'; px.fillRect(0, 0, 8, 8); px.fillRect(8, 8, 8, 8);
       checkerPat = lctx.createPattern(pc, 'repeat');
     }
-    var col = bgColor();
+    var col = bgStyle(lctx, LENS, LENS);
     lctx.fillStyle = col || checkerPat; lctx.fillRect(0, 0, LENS, LENS);
     lctx.imageSmoothingEnabled = k > 0.34;
     lctx.drawImage(showOrig ? origC : cutC, sx, sy, sw, sw, 0, 0, LENS, LENS);
@@ -269,24 +278,56 @@
     lctx.lineWidth = 1.5; lctx.strokeStyle = '#fff'; lctx.stroke();
     lctx.restore();
   }
-  function updateLens(p) { lensPt = p; show(lens, true); if (!lensRaf) lensRaf = requestAnimationFrame(drawLens); }
+  function placeLens() {
+    var sr = stage.getBoundingClientRect(), ls = lens.offsetWidth || LENS, m = 10;
+    var px = lastClient.x - sr.left, py = lastClient.y - sr.top, sw = sr.width, sh = sr.height;
+    var L = { l: m, r: sw - ls - m, t: m, b: sh - ls - m };
+    var right = px < sw / 2;   // finger on the left -> lens on the right
+    var tr = { x: right ? L.r : L.l, y: L.t }, tl = { x: right ? L.l : L.r, y: L.t };
+    var br = { x: right ? L.r : L.l, y: L.b }, bl = { x: right ? L.l : L.r, y: L.b };
+    var order = py < sh * 0.4 ? [br, bl, tr, tl] : [tr, tl, br, bl], pick = order[0];
+    for (var i = 0; i < order.length; i++) {
+      var c = order[i], dx = px - (c.x + ls / 2), dy = py - (c.y + ls / 2);
+      if (Math.sqrt(dx * dx + dy * dy) > ls / 2 + 78) { pick = c; break; }
+    }
+    lens.style.left = pick.x + 'px'; lens.style.top = pick.y + 'px';
+  }
+  function updateLens(p) { lensPt = p; placeLens(); show(lens, true); if (!lensRaf) lensRaf = requestAnimationFrame(drawLens); }
 
-  /* ---------- undo ---------- */
-  function pushUndo() {
+  /* ---------- undo / redo ---------- */
+  function snapState() {
     var d = maskC.getContext('2d').getImageData(0, 0, W, H).data, a = new Uint8Array(W * H);
     for (var i = 0, j = 3; i < a.length; i++, j += 4) a[i] = d[j];
-    undo.push(a); if (undo.length > MAX_UNDO) undo.shift();
-    $('bgr-undo').disabled = false;
+    return { W: W, H: H, orig: origC, a: a };
   }
-  function doUndo() {
-    var a = undo.pop(); if (!a) return;
+  function updHist() { $('bgr-undo').disabled = undo.length === 0; $('bgr-redo').disabled = redo.length === 0; }
+  function pushUndo() {
+    undo.push(snapState()); redo = [];
+    var max = Math.max(3, Math.min(12, Math.floor(90e6 / (W * H))));
+    while (undo.length > max) undo.shift();
+    updHist();
+  }
+  function restoreState(st) {
+    var changed = st.W !== W || st.H !== H || st.orig !== origC;
+    origC = st.orig; W = st.W; H = st.H;
+    if (changed) { maskC = mk(W, H); cutC = mk(W, H); }
     var x = maskC.getContext('2d'), id = x.createImageData(W, H), q = id.data;
-    for (var i = 0, j = 3; i < a.length; i++, j += 4) q[j] = a[i];
+    for (var i = 0, j = 3; i < st.a.length; i++, j += 4) q[j] = st.a[i];
     x.putImageData(id, 0, 0);
-    recompose(); paintView();
-    $('bgr-undo').disabled = undo.length === 0;
+    recompose();
+    if (changed) { crop = null; fitView(); updateInfo(); } else paintView();
+    if (cmpOn) drawCmp();
   }
+  function doUndo() { if (!undo.length || busy) return; redo.push(snapState()); restoreState(undo.pop()); updHist(); }
+  function doRedo() { if (!redo.length || busy) return; undo.push(snapState()); restoreState(redo.pop()); updHist(); }
   $('bgr-undo').addEventListener('click', doUndo);
+  $('bgr-redo').addEventListener('click', doRedo);
+  document.addEventListener('keydown', function (e) {
+    if (!cutC || work.classList.contains('hidden')) return;
+    var t = e.target; if (t && /INPUT|SELECT|TEXTAREA/.test(t.tagName) && t.type !== 'range') return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); }
+  });
 
   /* ---------- editing tools ---------- */
   function toImg(e) {
@@ -295,7 +336,7 @@
   }
   function dab(p, restore) {
     var rad = (brushSize / 2) * p.k, x = maskC.getContext('2d');
-    var g = x.createRadialGradient(p.x, p.y, rad * 0.35, p.x, p.y, rad);
+    var g = x.createRadialGradient(p.x, p.y, rad * Math.max(0.02, 1 - (soft / 100) * 0.95), p.x, p.y, rad);
     g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     x.save();
     x.globalCompositeOperation = restore ? 'source-over' : 'destination-out';
@@ -305,11 +346,16 @@
   }
   var ref = null;
   function sample(p) {
-    var x0 = clamp(Math.round(p.x) - 1, 0, W - 3), y0 = clamp(Math.round(p.y) - 1, 0, H - 3);
-    var d = origC.getContext('2d').getImageData(x0, y0, 3, 3).data, r = 0, g = 0, b = 0;
-    for (var i = 0; i < 36; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-    return [r / 9, g / 9, b / 9];
+    var x0 = clamp(Math.round(p.x) - 2, 0, W - 5), y0 = clamp(Math.round(p.y) - 2, 0, H - 5);
+    var d = origC.getContext('2d').getImageData(x0, y0, 5, 5).data, r = 0, g = 0, b = 0;
+    for (var i = 0; i < 100; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    return [r / 25, g / 25, b / 25];
   }
+  function cdist(r1, g1, b1, r2, g2, b2) {
+    var rm = (r1 + r2) / 2, dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
+    return Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db) / 1.9;
+  }
+  function smooth(t) { t = t < 0 ? 0 : (t > 1 ? 1 : t); return t * t * (3 - 2 * t); }
   function magicDab(p) {
     var rad = Math.max(2, (brushSize / 2) * p.k), x0 = Math.max(0, Math.floor(p.x - rad)), y0 = Math.max(0, Math.floor(p.y - rad));
     var x1 = Math.min(W, Math.ceil(p.x + rad)), y1 = Math.min(H, Math.ceil(p.y + rad)), w = x1 - x0, h = y1 - y0;
@@ -320,8 +366,8 @@
       var dx = x0 + xx - p.x, dy = y0 + yy - p.y, t = Math.sqrt(dx * dx + dy * dy) / rad;
       if (t >= 1) continue;
       var wgt = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4, q = (yy * w + xx) * 4;
-      var dr = od[q] - ref[0], dg = od[q + 1] - ref[1], db = od[q + 2] - ref[2], dist = Math.sqrt(dr * dr + dg * dg + db * db);
-      var sim = dist <= tol ? 1 : (dist <= tol * 1.4 ? 1 - (dist - tol) / (tol * 0.4) : 0);
+      var dist = cdist(od[q], od[q + 1], od[q + 2], ref[0], ref[1], ref[2]);
+      var sim = dist <= tol * 0.7 ? 1 : (dist >= tol * 1.3 ? 0 : 1 - smooth((dist - tol * 0.7) / (tol * 0.6)));
       var e = wgt * sim; if (e <= 0) continue;
       var a = md[q + 3];
       md[q + 3] = keep ? Math.max(a, Math.round(255 * e)) : Math.round(a * (1 - e));
@@ -347,7 +393,7 @@
       for (var k = 0; k < 4; k++) {
         var ni = nb[k]; if (ni < 0 || vis[ni]) continue;
         var nq = ni * 4, dr = od[nq] - r0, dg = od[nq + 1] - g0, db = od[nq + 2] - b0;
-        if (dr * dr + dg * dg + db * db <= tol2) { vis[ni] = 1; stack[sp++] = ni; }
+        if (cdist(od[nq], od[nq + 1], od[nq + 2], r0, g0, b0) <= tol) { vis[ni] = 1; stack[sp++] = ni; }
       }
     }
     mx.putImageData(mi, 0, 0);
@@ -356,6 +402,10 @@
   }
 
   /* ---------- crop ---------- */
+  function cropDim() {
+    var t = crop ? Math.round(crop.w) + ' × ' + Math.round(crop.h) + ' px' : '';
+    $('bgr-crop-dim').textContent = (cropLabel ? cropLabel + ' · ' : '') + t;
+  }
   function placeCrop() {
     if (!crop || tool !== 'crop') { show(cropEl, false); return; }
     var k = view.clientWidth / W;
@@ -363,23 +413,89 @@
     cropEl.style.width = crop.w * k + 'px'; cropEl.style.height = crop.h * k + 'px';
     show(cropEl, true);
   }
-  function setCrop(c) { crop = c; $('bgr-crop-ok').disabled = !c || c.w < 8 || c.h < 8; placeCrop(); }
+  function setCrop(c) { crop = c; $('bgr-crop-ok').disabled = !c || c.w < 8 || c.h < 8; placeCrop(); cropDim(); }
+  function fitRatio(cx, cy, w, h) {
+    var r = cropRatio;
+    if (r > 0) { if (w / h > r) w = h * r; else h = w / r; }
+    return { x: clamp(cx - w / 2, 0, W - w), y: clamp(cy - h / 2, 0, H - h), w: w, h: h };
+  }
+  function defaultCrop() { setCrop(fitRatio(W / 2, H / 2, W * 0.9, H * 0.9)); }
   function applyCrop() {
     if (!crop || crop.w < 8 || crop.h < 8) return;
     var rx = Math.round(crop.x), ry = Math.round(crop.y), rw = Math.max(1, Math.min(W - rx, Math.round(crop.w))), rh = Math.max(1, Math.min(H - ry, Math.round(crop.h)));
+    pushUndo();
     var no = mk(rw, rh), nm = mk(rw, rh);
     no.getContext('2d').drawImage(origC, rx, ry, rw, rh, 0, 0, rw, rh);
     nm.getContext('2d').drawImage(maskC, rx, ry, rw, rh, 0, 0, rw, rh);
     origC = no; maskC = nm; cutC = mk(rw, rh); W = rw; H = rh;
-    recompose(); undo = []; $('bgr-undo').disabled = true; crop = null; $('bgr-crop-ok').disabled = true;
+    recompose(); crop = null; $('bgr-crop-ok').disabled = true;
     fitView(); updateInfo(); setTool('hand');
   }
   $('bgr-crop-ok').addEventListener('click', applyCrop);
   $('bgr-crop-cancel').addEventListener('click', function () { setCrop(null); setTool('hand'); });
-  $('bgr-ratio').addEventListener('change', function () {
-    if (!crop) return;
-    var r = parseFloat(this.value);
-    if (r > 0) { var h = crop.w / r; if (h > H) { h = H; crop.w = h * r; } crop.h = h; crop.x = clamp(crop.x, 0, W - crop.w); crop.y = clamp(crop.y, 0, H - crop.h); setCrop(crop); }
+  Array.prototype.forEach.call(document.querySelectorAll('.bgr-chip'), function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.bgr-chip'), function (o) { o.classList.toggle('on', o === b); });
+      cropRatio = parseFloat(b.getAttribute('data-r')) || 0;
+      cropLabel = b.getAttribute('data-mm') ? b.textContent : '';
+      if (!crop) defaultCrop();
+      else if (cropRatio > 0) setCrop(fitRatio(crop.x + crop.w / 2, crop.y + crop.h / 2, crop.w, crop.h));
+      else cropDim();
+    });
+  });
+  function resizeCrop(h, p) {
+    var x0 = crop.x, y0 = crop.y, x1 = x0 + crop.w, y1 = y0 + crop.h, r = cropRatio, MIN = Math.max(16, Math.min(W, H) * 0.03);
+    var px = clamp(p.x, 0, W), py = clamp(p.y, 0, H);
+    if (h.indexOf('w') >= 0) x0 = Math.min(px, x1 - MIN);
+    if (h.indexOf('e') >= 0) x1 = Math.max(px, x0 + MIN);
+    if (h.indexOf('n') >= 0) y0 = Math.min(py, y1 - MIN);
+    if (h.indexOf('s') >= 0) y1 = Math.max(py, y0 + MIN);
+    if (r > 0) {
+      var vert = (h === 'n' || h === 's');
+      if (vert) { var nw = (y1 - y0) * r, cx = (x0 + x1) / 2; x0 = cx - nw / 2; x1 = cx + nw / 2; }
+      else {
+        var nh = (x1 - x0) / r;
+        if (h.indexOf('n') >= 0) y0 = y1 - nh; else if (h.indexOf('s') >= 0) y1 = y0 + nh; else { var cy = (y0 + y1) / 2; y0 = cy - nh / 2; y1 = cy + nh / 2; }
+      }
+      if (x0 < 0 || y0 < 0 || x1 > W || y1 > H) return;
+    }
+    setCrop({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+  }
+  function grabCrop(e, h) {
+    e.preventDefault(); e.stopPropagation();
+    try { view.setPointerCapture(e.pointerId); } catch (x) {}
+    var p = toImg(e);
+    cropMode = h ? { h: h } : { mv: true, ox: p.x - crop.x, oy: p.y - crop.y };
+  }
+  Array.prototype.forEach.call(cropEl.querySelectorAll('.bgr-h'), function (el) {
+    el.addEventListener('pointerdown', function (e) { grabCrop(e, el.getAttribute('data-h')); });
+  });
+  cropEl.addEventListener('pointerdown', function (e) { if (crop) grabCrop(e, null); });
+
+  /* ---------- compare slider ---------- */
+  var cmpC = $('bgr-cmp-c'), cmpBox = $('bgr-cmp'), cmpH = $('bgr-cmp-h');
+  function drawCmp() {
+    cmpC.width = view.width; cmpC.height = view.height;
+    var x = cmpC.getContext('2d'); x.clearRect(0, 0, cmpC.width, cmpC.height); x.drawImage(origC, 0, 0, cmpC.width, cmpC.height);
+    cmpC.style.clipPath = 'inset(0 ' + ((1 - cmpPos) * 100) + '% 0 0)';
+    cmpH.style.left = (cmpPos * 100) + '%';
+  }
+  function setCompare(on) {
+    cmpOn = on && !!cutC; show(cmpBox, cmpOn); $('bgr-cmp-btn').classList.toggle('on', cmpOn);
+    if (cmpOn) { drawCmp(); }
+  }
+  $('bgr-cmp-btn').addEventListener('click', function () { if (!cmpOn) setTool('hand'); setCompare(!cmpOn); });
+  var cmpDrag = null;
+  cmpH.addEventListener('pointerdown', function (e) { e.preventDefault(); cmpDrag = e.pointerId; try { cmpH.setPointerCapture(e.pointerId); } catch (x) {} });
+  cmpH.addEventListener('pointermove', function (e) {
+    if (cmpDrag !== e.pointerId) return;
+    var r = cwrap.getBoundingClientRect(); cmpPos = clamp((e.clientX - r.left) / r.width, 0.02, 0.98); drawCmp();
+  });
+  cmpH.addEventListener('pointerup', function () { cmpDrag = null; });
+  cmpH.addEventListener('pointercancel', function () { cmpDrag = null; });
+  cmpH.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { cmpPos = clamp(cmpPos - 0.03, 0.02, 0.98); drawCmp(); }
+    if (e.key === 'ArrowRight') { cmpPos = clamp(cmpPos + 0.03, 0.02, 0.98); drawCmp(); }
   });
 
   /* ---------- pointer handling ---------- */
@@ -396,7 +512,7 @@
 
   view.addEventListener('pointerdown', function (e) {
     if (busy || !cutC) return;
-    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY }; lastClient.x = e.clientX; lastClient.y = e.clientY;
     var ids = Object.keys(pointers);
     if (ids.length === 2 && tool === 'hand') {
       var a = pointers[ids[0]], b = pointers[ids[1]];
@@ -416,13 +532,12 @@
       pushUndo(); setProg(50, 'Selecting area...', ''); var self = e;
       setTimeout(function () { wandFill(p); show(prog, false); updateLens(p); }, 20);
     } else if (tool === 'crop') {
-      var inside = crop && p.x >= crop.x && p.x <= crop.x + crop.w && p.y >= crop.y && p.y <= crop.y + crop.h;
-      if (inside) cropMode = { mv: true, ox: p.x - crop.x, oy: p.y - crop.y };
-      else { cropMode = { mv: false, sx: clamp(p.x, 0, W), sy: clamp(p.y, 0, H) }; setCrop({ x: cropMode.sx, y: cropMode.sy, w: 0, h: 0 }); }
+      cropMode = { mv: false, sx: clamp(p.x, 0, W), sy: clamp(p.y, 0, H) }; setCrop({ x: cropMode.sx, y: cropMode.sy, w: 0, h: 0 });
     }
   });
   view.addEventListener('pointermove', function (e) {
     if (pointers[e.pointerId]) { pointers[e.pointerId].x = e.clientX; pointers[e.pointerId].y = e.clientY; }
+    lastClient.x = e.clientX; lastClient.y = e.clientY;
     if (pinch) {
       var ids = Object.keys(pointers);
       if (ids.length >= 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; setZoom(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1), (a.x + b.x) / 2, (a.y + b.y) / 2); }
@@ -437,8 +552,9 @@
       last = p; return;
     }
     if (cropMode) {
-      var r = parseFloat($('bgr-ratio').value) || 0;
-      if (cropMode.mv) setCrop({ x: clamp(p.x - cropMode.ox, 0, W - crop.w), y: clamp(p.y - cropMode.oy, 0, H - crop.h), w: crop.w, h: crop.h });
+      var r = cropRatio;
+      if (cropMode.h) resizeCrop(cropMode.h, p);
+      else if (cropMode.mv) setCrop({ x: clamp(p.x - cropMode.ox, 0, W - crop.w), y: clamp(p.y - cropMode.oy, 0, H - crop.h), w: crop.w, h: crop.h });
       else {
         var ex = clamp(p.x, 0, W), ey = clamp(p.y, 0, H), w = Math.abs(ex - cropMode.sx), h = Math.abs(ey - cropMode.sy);
         if (r > 0) { h = w / r; if (cropMode.sy + (ey < cropMode.sy ? -h : h) < 0 || cropMode.sy + h > H) { h = ey < cropMode.sy ? cropMode.sy : H - cropMode.sy; w = h * r; } }
@@ -449,6 +565,7 @@
   function endPtr(e) {
     delete pointers[e.pointerId];
     if (Object.keys(pointers).length < 2) pinch = null;
+    if (cropMode && crop && (crop.w < 8 || crop.h < 8)) defaultCrop();
     drawing = false; last = null; pans = null; cropMode = null; view.classList.remove('grabbing');
   }
   view.addEventListener('pointerup', endPtr);
@@ -457,24 +574,32 @@
   view.addEventListener('pointerenter', function () { if (lensOn()) show(lens, true); });
 
   function setTool(t) {
-    if (tool === 'crop' && t !== 'crop') setCrop(null);
-    tool = t;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'), function (b) { b.classList.toggle('on', b.getAttribute('data-tool') === t); });
-    view.classList.toggle('t-hand', t === 'hand'); view.classList.toggle('t-brush', brushTool());
-    view.classList.toggle('t-wand', t === 'wand'); view.classList.toggle('t-crop', t === 'crop');
-    show($('bgr-size-wrap'), brushTool());
-    show($('bgr-sens-wrap'), t === 'magic' || t === 'wand');
-    show($('bgr-mode-wrap'), t === 'magic' || t === 'wand');
-    show($('bgr-crop-wrap'), t === 'crop');
+    reqTool = t;
+    var nt = (t === 'bg') ? 'hand' : t;
+    if (tool === 'crop' && nt !== 'crop') setCrop(null);
+    tool = nt;
+    if (t !== 'hand' && cmpOn) setCompare(false);
+    Array.prototype.forEach.call(document.querySelectorAll('.bgr-d[data-tool]'), function (b) { b.classList.toggle('on', b.getAttribute('data-tool') === t); });
+    view.classList.toggle('t-hand', tool === 'hand'); view.classList.toggle('t-brush', brushTool());
+    view.classList.toggle('t-wand', tool === 'wand'); view.classList.toggle('t-crop', tool === 'crop');
+    var pb = $('bgr-p-brush'), isB = brushTool() || tool === 'wand';
+    show(pb, isB); show($('bgr-p-bg'), t === 'bg'); show($('bgr-crop-wrap'), tool === 'crop');
+    show($('bgr-size').parentNode, brushTool());
+    show($('bgr-soft-wrap'), tool === 'restore' || tool === 'erase');
+    show($('bgr-sens-wrap'), tool === 'magic' || tool === 'wand');
+    show($('bgr-mode-wrap'), tool === 'magic' || tool === 'wand');
     if (!brushTool()) ring.style.display = 'none';
     if (!lensOn()) show(lens, false);
+    if (tool === 'crop' && !crop && cutC) defaultCrop();
     placeCrop();
   }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.bgr-d[data-tool]'), function (b) {
     b.addEventListener('click', function () { setTool(b.getAttribute('data-tool')); });
   });
-  $('bgr-size').addEventListener('input', function () { brushSize = +this.value; });
-  $('bgr-sens').addEventListener('input', function () { sens = +this.value; });
+  $('bgr-size').addEventListener('input', function () { brushSize = +this.value; $('bgr-size-v').textContent = this.value; });
+  $('bgr-soft').addEventListener('input', function () { soft = +this.value; $('bgr-soft-v').textContent = this.value; });
+  $('bgr-sens').addEventListener('input', function () { sens = +this.value; $('bgr-sens-v').textContent = this.value; });
+  function showTools(on) { show(tools, on); show($('bgr-dock-area'), on); }
   function setMode(m) { magicMode = m; $('bgr-m-remove').classList.toggle('on', m === 'remove'); $('bgr-m-keep').classList.toggle('on', m === 'keep'); }
   $('bgr-m-remove').addEventListener('click', function () { setMode('remove'); });
   $('bgr-m-keep').addEventListener('click', function () { setMode('keep'); });
@@ -483,6 +608,7 @@
   function setBg(v, btn) {
     bg = v;
     Array.prototype.forEach.call(document.querySelectorAll('.bgr-sw'), function (b) { b.classList.toggle('on', b === btn); });
+    if (typeof cmpOn !== 'undefined' && cmpOn) drawCmp();
     cwrap.classList.toggle('checker', v === 'transparent');
     paintView();
   }
@@ -512,7 +638,8 @@
   $('bgr-dl-jpg').addEventListener('click', function () { save('image/jpeg', 'jpg'); });
   $('bgr-new').addEventListener('click', function () {
     show(work, false); show(dz, true); show(errBox, false); fileInput.value = '';
-    origC = cutC = maskC = null; undo = []; crop = null; setTool('hand'); show(lens, false);
+    setCompare(false); origC = cutC = maskC = null; undo = []; redo = []; crop = null; setTool('hand'); show(lens, false); showTools(false);
+    var nt = document.querySelector('.bgr-notice'); if (nt) nt.style.display = '';
   });
 
   /* ---------- main flow ---------- */
@@ -520,7 +647,7 @@
     if (busy || !file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { show(dz, true); showError('Please choose a JPG, PNG or WebP image.'); return; }
     if (file.size > 40 * 1048576) { showError('This image is larger than 40 MB. Please use a smaller one.'); return; }
-    busy = true; show(errBox, false); show(dz, false); show(work, true); show(tools, false);
+    busy = true; show(errBox, false); show(dz, false); show(work, true); showTools(false);
     fileName = (file.name || 'image').replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').slice(0, 60) || 'image';
     setProg(1, 'Reading image...', '');
     var bmpP = window.createImageBitmap ? createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return createImageBitmap(file); }) : Promise.reject(new Error('Your browser is too old for this tool.'));
@@ -542,16 +669,17 @@
       setProg(95, 'Polishing edges in HD...', '');
       return tick().then(function () { refineMask(); });
     }).then(function () {
-      recompose(); undo = []; $('bgr-undo').disabled = true;
+      recompose(); undo = []; redo = []; updHist();
       setBg('transparent', document.querySelector('.bgr-sw[data-bg="transparent"]'));
-      setTool('hand'); show(prog, false); show(tools, true); fitView(); updateInfo();
+      setTool('hand'); show(prog, false); showTools(true); fitView(); updateInfo();
+      var nt = document.querySelector('.bgr-notice'); if (nt) nt.style.display = 'none';
     }).catch(function (e) {
       console.error(e);
       var m = (e && e.message) || String(e);
       if (/memory|alloc|RangeError/i.test(m)) m = 'Your device ran out of memory. Close other tabs or try a smaller image.';
       else m = 'Something went wrong: ' + m;
       showError(m);
-      show(tools, false); show(work, false);
+      showTools(false); show(work, false);
       show(dz, true);
     }).then(function () { busy = false; if (bmp && bmp.close) bmp.close(); });
   }

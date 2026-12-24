@@ -45,7 +45,7 @@
   "@type": "WebApplication",
   "name": "Edit PDF",
   "url": "https://fixlytools.com/tools/edit-pdf",
-  "description": "Add text, white-out, highlights, shapes, drawings and images to a PDF in your browser. Free and private.",
+  "description": "Edit existing text, add text, white-out, highlights, shapes, drawings and images to a PDF in your browser. Free and private.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -73,7 +73,7 @@
       "name": "Can I change the existing text in my PDF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not directly. A PDF does not keep text as an editable paragraph, so this tool works like a pen and correction fluid. Cover the old text with a white box and type the new text on top of it. This works well for fixing a name, date or number."
+        "text": "Yes, one line at a time. Choose Edit text and click a line. The tool covers the old words with a box in the page colour and opens a text box with the closest standard font, size and colour. Type the new words. PDFs do not store text as editable paragraphs, so the original font is matched as closely as possible, not copied exactly. The old words stay hidden inside the file, so use Redact PDF to remove secret details for good."
       }
     },
     {
@@ -175,6 +175,7 @@
           <div class="ep-row">
             <div class="ep-tools" role="group" aria-label="Tools">
               <button type="button" class="ep-tool" data-tool="select" aria-pressed="true" title="Select and move" aria-label="Select and move"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i><span>Select</span></button>
+              <button type="button" class="ep-tool" data-tool="edit" aria-pressed="false" title="Edit existing text" aria-label="Edit existing text"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span>Edit text</span></button>
               <button type="button" class="ep-tool" data-tool="text" aria-pressed="false" title="Add text" aria-label="Add text"><i class="fa-solid fa-font" aria-hidden="true"></i><span>Text</span></button>
               <button type="button" class="ep-tool" data-tool="white" aria-pressed="false" title="White-out box" aria-label="White-out box"><i class="fa-solid fa-eraser" aria-hidden="true"></i><span>White-out</span></button>
               <button type="button" class="ep-tool" data-tool="hl" aria-pressed="false" title="Highlight" aria-label="Highlight"><i class="fa-solid fa-highlighter" aria-hidden="true"></i><span>Highlight</span></button>
@@ -198,6 +199,7 @@
             <label class="ep-opt">Text size <input type="number" id="ep-size" min="4" max="200" value="14"></label>
             <label class="ep-opt">Font <select id="ep-font"><option value="helv">Helvetica</option><option value="times">Times</option><option value="cour">Courier</option></select></label>
             <label class="ep-opt"><input type="checkbox" id="ep-bold"> Bold</label>
+            <label class="ep-opt"><input type="checkbox" id="ep-ital"> Italic</label>
             <label class="ep-opt">Line width <input type="number" id="ep-sw" min="1" max="20" value="2"></label>
           </div>
           <p id="ep-hint" class="ep-hint"></p>
@@ -206,7 +208,7 @@
         <div id="ep-pages" class="ep-pages"></div>
         <p id="ep-prog" class="ep-prog" role="status"></p>
         <button id="ep-dl" type="button" class="ep-dl" disabled><i class="fa-solid fa-download"></i> Download Edited PDF</button>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 text-center">Existing text cannot be re-typed in place. Cover it with a white-out box and type the new text on top.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 text-center">Use <strong>Edit text</strong> and click a line to change it. The old words are only covered, not erased from the file, so use our Redact PDF tool for secret details.</p>
       </div>
     </div>
 
@@ -221,7 +223,7 @@
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Fix a typo, fill in a form line, hide a detail or add a stamp without installing any software. The whole edit happens in your browser.</p>
         <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
         <li><strong>Upload your PDF:</strong> Click &quot;Choose PDF File&quot; and select the document.</li>
-        <li><strong>Pick a tool:</strong> Choose Text, White-out, Highlight, a shape, Draw or Image from the toolbar.</li>
+        <li><strong>Pick a tool:</strong> Choose Edit text to change existing words, or Text, White-out, Highlight, a shape, Draw or Image from the toolbar.</li>
         <li><strong>Click or drag on the page:</strong> Type text where you click, or drag to draw a box. Switch to Select to move or resize anything.</li>
         <li><strong>Download:</strong> Press &quot;Download Edited PDF&quot; to save the new file.</li>
         </ol>
@@ -248,7 +250,7 @@
         </div>
         <div>
           <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I change the existing text in my PDF?</h3>
-          <p>Not directly. A PDF does not keep text as an editable paragraph, so this tool works like a pen and correction fluid. Cover the old text with a white box and type the new text on top of it. This works well for fixing a name, date or number.</p>
+          <p>Yes, one line at a time. Choose Edit text and click a line. The tool covers the old words with a box in the page colour and opens a text box with the closest standard font, size and colour. Type the new words. PDFs do not store text as editable paragraphs, so the original font is matched as closely as possible, not copied exactly. The old words stay hidden inside the file, so use Redact PDF to remove secret details for good.</p>
         </div>
         <div>
           <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What can I add to a PDF?</h3>

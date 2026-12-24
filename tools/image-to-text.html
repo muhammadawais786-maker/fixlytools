@@ -120,8 +120,13 @@
           <div class="bgr-track"><div id="ocr-bar" class="bgr-bar"></div></div>
         </div>
         <div class="ocr-grid">
-          <div class="ocr-col"><div class="bgr-lab">Your image</div><div class="ocr-imgbox"><img id="ocr-prev" alt="Uploaded image preview"></div></div>
-          <div class="ocr-col"><div class="bgr-lab">Extracted text</div><textarea id="ocr-out" class="ocr-out" spellcheck="false" aria-label="Extracted text" placeholder="The text will appear here..."></textarea><div id="ocr-meta" class="bgr-hint"></div></div>
+          <div class="ocr-col"><div class="bgr-lab">Your image</div>
+            <div class="ocr-imgbox"><div id="ocr-selbox" class="ocr-selbox"><img id="ocr-prev" alt="Uploaded image preview" draggable="false"><div id="ocr-lines" class="ocr-layer"></div><div id="ocr-rubber" class="ocr-rubber"></div></div></div>
+            <div id="ocr-selbar" class="ocr-selbar hidden">
+              <span class="bgr-hint"><i class="fa-solid fa-hand-pointer"></i> Drag on the image to select lines, or tap a line. Hold Shift or Ctrl to add.</span>
+              <span class="ocr-selbtns"><button type="button" id="ocr-all" class="bgr-btn">Select all</button><button type="button" id="ocr-clear" class="bgr-btn">Clear</button></span>
+            </div></div>
+          <div class="ocr-col"><div class="bgr-lab">Extracted text <span id="ocr-sel-info" class="ocr-selinfo"></span></div><textarea id="ocr-out" class="ocr-out" spellcheck="false" aria-label="Extracted text" placeholder="The text will appear here..."></textarea><div id="ocr-meta" class="bgr-hint"></div></div>
         </div>
         <div class="bgr-row bgr-actions" style="margin-top:14px">
           <button type="button" id="ocr-copy" class="bgr-dl" disabled><i class="fa-regular fa-copy"></i> Copy text</button>

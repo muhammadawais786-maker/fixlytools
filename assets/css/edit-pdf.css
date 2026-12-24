@@ -45,3 +45,7 @@
 .ep-dl{width:100%;margin-top:14px;padding:14px;background:#4f46e5;color:#fff;font-weight:700;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer}
 .ep-dl:hover{background:#4338ca}.ep-dl:disabled{opacity:.5;cursor:default}
 @media (max-width:640px){.ep-bar{position:static}.ep-tool span{display:none}.ep-tool{padding:8px 11px}}
+
+.ep-tx{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.ep-run{position:absolute;border-radius:2px;outline:1px dashed rgba(79,70,229,.35);background:rgba(79,70,229,.06)}
+.ep-run.hot{outline:2px solid #4f46e5;background:rgba(79,70,229,.16)}

@@ -32,6 +32,7 @@
   <meta name="twitter:description" content="Remove the background from any photo free. Private AI that runs in your browser. Transparent PNG, no sign-up, no watermark.">
   <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/bg-remover.css">
   <link rel="stylesheet" href="/assets/css/tailwind.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -55,7 +56,7 @@
   "mainEntity": [
     {"@type":"Question","name":"Is the background remover really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, has no watermark, needs no account and has no daily limit."}},
     {"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The AI model is downloaded to your browser and runs on your own device. Your image never leaves it."}},
-    {"@type":"Question","name":"Why is the first use slower?","acceptedAnswer":{"@type":"Answer","text":"The first time, your browser downloads the 44 MB AI model. It is then saved, so later visits start almost instantly."}},
+    {"@type":"Question","name":"Why is the first use slower?","acceptedAnswer":{"@type":"Answer","text":"The first time, your browser downloads the 44 MB AI model and an 11 MB engine (about 55 MB in total). It is then saved, so later visits start almost instantly."}},
     {"@type":"Question","name":"Can I get a transparent PNG?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download as PNG to keep the transparent background, or pick a solid colour and download a JPG."}}
   ]
 }
@@ -101,6 +102,11 @@
         </p>
       </div>
 
+      <div class="bgr-notice" role="note">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <div><strong>One-time download of about 55 MB.</strong> To keep your photos 100% private, the AI runs on your own device instead of our server. The first time you use this tool, your browser downloads the AI model (44 MB) and engine (11 MB). It is then saved in your browser, so next time it opens instantly, even offline. In return you get full HD results with no upload, no watermark and no sign-up.</div>
+      </div>
+
       <div id="bgr-err" class="bgr-err hidden" role="alert"></div>
 
       <div id="dropzone" class="dropzone">
@@ -113,16 +119,36 @@
         <button type="button" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
           Choose Image
         </button>
-        <p class="text-xs text-slate-400 mt-4"><i class="fa-solid fa-lock"></i> 100% private. First use downloads a 44 MB AI model once.</p>
+        <p class="text-xs text-slate-400 mt-4"><i class="fa-solid fa-lock"></i> 100% private. Your photo never leaves your device.</p>
       </div>
 
       <div id="work" class="hidden">
+        <div id="bgr-tools" class="bgr-top hidden">
+          <div class="bgr-top-l">
+            <button type="button" id="bgr-undo" class="bgr-ic" disabled aria-label="Undo" title="Undo (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i><span>Undo</span></button>
+            <button type="button" id="bgr-redo" class="bgr-ic" disabled aria-label="Redo" title="Redo (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i><span>Redo</span></button>
+            <span class="bgr-vsep" aria-hidden="true"></span>
+            <button type="button" id="bgr-zout" class="bgr-ic" aria-label="Zoom out" title="Zoom out">&minus;</button>
+            <span id="bgr-zval" class="bgr-zval">100%</span>
+            <button type="button" id="bgr-zin" class="bgr-ic" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" id="bgr-zfit" class="bgr-ic" title="Fit to screen">Fit</button>
+          </div>
+          <div class="bgr-top-r">
+            <button type="button" id="bgr-cmp-btn" class="bgr-ic" title="Drag a slider to compare before and after"><i class="fa-solid fa-left-right"></i><span>Compare</span></button>
+            <button type="button" id="bgr-orig" class="bgr-ic" title="Press and hold to see the original"><i class="fa-regular fa-eye"></i><span>Original</span></button>
+          </div>
+        </div>
+
         <div id="bgr-stage" class="bgr-stage">
-          <div class="bgr-lens-wrap"><canvas id="bgr-lens" class="bgr-lens hidden" width="132" height="132" aria-hidden="true"></canvas></div>
+          <canvas id="bgr-lens" class="bgr-lens hidden" width="132" height="132" aria-hidden="true"></canvas>
           <div id="bgr-scroll" class="bgr-scroll">
             <div id="bgr-cwrap" class="bgr-cwrap checker">
               <canvas id="bgr-view" class="bgr-view" aria-label="Image preview"></canvas>
-              <div id="bgr-crop" class="bgr-crop hidden"></div>
+              <div id="bgr-cmp" class="bgr-cmp hidden"><canvas id="bgr-cmp-c"></canvas><div id="bgr-cmp-h" class="bgr-cmp-h" role="slider" aria-label="Before and after slider" tabindex="0"><i></i></div></div>
+              <div id="bgr-crop" class="bgr-crop hidden">
+                <i class="bgr-h" data-h="nw"></i><i class="bgr-h" data-h="n"></i><i class="bgr-h" data-h="ne"></i><i class="bgr-h" data-h="e"></i>
+                <i class="bgr-h" data-h="se"></i><i class="bgr-h" data-h="s"></i><i class="bgr-h" data-h="sw"></i><i class="bgr-h" data-h="w"></i>
+              </div>
             </div>
           </div>
           <div id="bgr-ring" class="bgr-ring"></div>
@@ -135,56 +161,72 @@
           </div>
         </div>
 
-        <div id="bgr-tools" class="bgr-tools hidden">
-          <div class="bgr-row">
-            <span class="bgr-lab">Background</span>
-            <button type="button" class="bgr-sw on" data-bg="transparent" title="Transparent" aria-label="Transparent background"><i class="bgr-chk"></i></button>
-            <button type="button" class="bgr-sw" data-bg="#ffffff" style="background:#ffffff" title="White" aria-label="White background"></button>
-            <button type="button" class="bgr-sw" data-bg="#000000" style="background:#000000" title="Black" aria-label="Black background"></button>
-            <button type="button" class="bgr-sw" data-bg="#2f6fed" style="background:#2f6fed" title="Blue" aria-label="Blue background"></button>
-            <button type="button" class="bgr-sw" data-bg="#d62d2d" style="background:#d62d2d" title="Red" aria-label="Red background"></button>
-            <button type="button" class="bgr-sw" data-bg="#22a559" style="background:#22a559" title="Green" aria-label="Green background"></button>
-            <label id="bgr-custom-btn" class="bgr-sw bgr-custom" title="Pick a colour"><i class="fa-solid fa-eyedropper"></i><input type="color" id="bgr-custom" value="#f59e0b" aria-label="Custom background colour"></label>
+        <div id="bgr-dock-area" class="bgr-dock-area hidden">
+          <div id="bgr-ctx" class="bgr-ctx">
+            <div id="bgr-p-bg" class="bgr-panel hidden">
+              <div class="bgr-chips">
+                <button type="button" class="bgr-sw on" data-bg="transparent" title="Transparent" aria-label="Transparent background"><i class="bgr-chk"></i></button>
+                <button type="button" class="bgr-sw" data-bg="#ffffff" style="background:#ffffff" title="White" aria-label="White background"></button>
+                <button type="button" class="bgr-sw" data-bg="#000000" style="background:#000000" title="Black" aria-label="Black background"></button>
+                <button type="button" class="bgr-sw" data-bg="#2f6fed" style="background:#2f6fed" title="Blue" aria-label="Blue background"></button>
+                <button type="button" class="bgr-sw" data-bg="#d62d2d" style="background:#d62d2d" title="Red" aria-label="Red background"></button>
+                <button type="button" class="bgr-sw" data-bg="#22a559" style="background:#22a559" title="Green" aria-label="Green background"></button>
+                <button type="button" class="bgr-sw" data-bg="#f3e5c8" style="background:#f3e5c8" title="Cream" aria-label="Cream background"></button>
+                <button type="button" class="bgr-sw" data-bg="g:sunset" style="background:linear-gradient(135deg,#ff9a5a,#ff4f81)" title="Sunset" aria-label="Sunset gradient"></button>
+                <button type="button" class="bgr-sw" data-bg="g:ocean" style="background:linear-gradient(135deg,#38bdf8,#4f46e5)" title="Ocean" aria-label="Ocean gradient"></button>
+                <button type="button" class="bgr-sw" data-bg="g:mint" style="background:linear-gradient(135deg,#a7f3d0,#34d399)" title="Mint" aria-label="Mint gradient"></button>
+                <button type="button" class="bgr-sw" data-bg="g:night" style="background:linear-gradient(135deg,#1e1b4b,#0f172a)" title="Night" aria-label="Night gradient"></button>
+                <button type="button" class="bgr-sw" data-bg="g:studio" style="background:linear-gradient(180deg,#f8fafc,#cbd5e1)" title="Studio grey" aria-label="Studio grey gradient"></button>
+                <label id="bgr-custom-btn" class="bgr-sw bgr-custom" title="Pick a colour"><i class="fa-solid fa-eyedropper"></i><input type="color" id="bgr-custom" value="#f59e0b" aria-label="Custom background colour"></label>
+              </div>
+            </div>
+            <div id="bgr-p-brush" class="bgr-panel hidden">
+              <label class="bgr-sl"><span>Brush size</span><input type="range" id="bgr-size" min="4" max="200" value="44"><output id="bgr-size-v">44</output></label>
+              <label class="bgr-sl" id="bgr-soft-wrap"><span>Softness</span><input type="range" id="bgr-soft" min="0" max="100" value="60"><output id="bgr-soft-v">60</output></label>
+              <label class="bgr-sl" id="bgr-sens-wrap"><span>Sensitivity</span><input type="range" id="bgr-sens" min="5" max="100" value="30"><output id="bgr-sens-v">30</output></label>
+              <span id="bgr-mode-wrap" class="bgr-seg hidden" role="group" aria-label="Magic action"><button type="button" id="bgr-m-remove" class="on">Remove</button><button type="button" id="bgr-m-keep">Keep</button></span>
+            </div>
+            <div id="bgr-crop-wrap" class="bgr-panel hidden">
+              <div class="bgr-presets" role="group" aria-label="Crop shape">
+                <button type="button" class="bgr-chip on" data-r="0">Free</button>
+                <button type="button" class="bgr-chip" data-r="1">1:1</button>
+                <button type="button" class="bgr-chip" data-r="0.7778" data-mm="35x45">Passport 35×45 mm</button>
+                <button type="button" class="bgr-chip" data-r="1" data-mm="2x2">US passport 2×2 in</button>
+                <button type="button" class="bgr-chip" data-r="0.6875" data-mm="33x48">Passport 33×48 mm</button>
+                <button type="button" class="bgr-chip" data-r="0.7143" data-mm="25x35">ID 25×35 mm</button>
+                <button type="button" class="bgr-chip" data-r="1.3333">4:3</button>
+                <button type="button" class="bgr-chip" data-r="0.75">3:4</button>
+                <button type="button" class="bgr-chip" data-r="1.5">3:2</button>
+                <button type="button" class="bgr-chip" data-r="0.8">4:5 Instagram</button>
+                <button type="button" class="bgr-chip" data-r="0.5625">9:16 Story</button>
+                <button type="button" class="bgr-chip" data-r="1.7778">16:9</button>
+                <button type="button" class="bgr-chip" data-r="0.7071">A4</button>
+              </div>
+              <div class="bgr-crop-act">
+                <span id="bgr-crop-dim" class="bgr-hint"></span>
+                <button type="button" id="bgr-crop-cancel" class="bgr-btn">Cancel</button>
+                <button type="button" id="bgr-crop-ok" class="bgr-btn on" disabled><i class="fa-solid fa-check"></i> Apply crop</button>
+              </div>
+            </div>
           </div>
-
-          <div class="bgr-row">
-            <span class="bgr-lab">Tools</span>
-            <button type="button" class="bgr-btn on" data-tool="hand" title="Move the picture (drag)"><i class="fa-solid fa-hand"></i> Move</button>
-            <button type="button" class="bgr-btn" data-tool="restore" title="Paint back parts that were removed"><i class="fa-solid fa-brush"></i> Restore</button>
-            <button type="button" class="bgr-btn" data-tool="erase" title="Rub out parts you do not want"><i class="fa-solid fa-eraser"></i> Erase</button>
-            <button type="button" class="bgr-btn" data-tool="magic" title="Smart brush: only affects colours similar to where you start"><i class="fa-solid fa-wand-magic-sparkles"></i> Magic brush</button>
-            <button type="button" class="bgr-btn" data-tool="wand" title="Click to remove or keep a whole area of similar colour"><i class="fa-solid fa-wand-magic"></i> Magic wand</button>
-            <button type="button" class="bgr-btn" data-tool="crop" title="Crop the picture"><i class="fa-solid fa-crop-simple"></i> Crop</button>
+          <div class="bgr-dock" role="toolbar" aria-label="Editing tools">
+            <button type="button" class="bgr-d on" data-tool="hand" title="Move the picture (drag)"><i class="fa-solid fa-hand"></i><span>Move</span></button>
+            <button type="button" class="bgr-d" data-tool="restore" title="Paint back parts that were removed"><i class="fa-solid fa-brush"></i><span>Restore</span></button>
+            <button type="button" class="bgr-d" data-tool="erase" title="Rub out parts you do not want"><i class="fa-solid fa-eraser"></i><span>Erase</span></button>
+            <button type="button" class="bgr-d" data-tool="magic" title="Smart brush: only affects colours similar to where you start"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Magic brush</span></button>
+            <button type="button" class="bgr-d" data-tool="wand" title="Click to remove or keep a whole area of similar colour"><i class="fa-solid fa-wand-magic"></i><span>Magic wand</span></button>
+            <button type="button" class="bgr-d" data-tool="crop" title="Crop the picture"><i class="fa-solid fa-crop-simple"></i><span>Crop</span></button>
+            <button type="button" class="bgr-d" data-tool="bg" title="Change the background"><i class="fa-solid fa-palette"></i><span>Background</span></button>
           </div>
-
-          <div class="bgr-row bgr-opts">
-            <span id="bgr-size-wrap" class="bgr-size hidden"><label for="bgr-size">Brush size</label><input type="range" id="bgr-size" min="8" max="160" value="44"></span>
-            <span id="bgr-sens-wrap" class="bgr-size hidden"><label for="bgr-sens">Sensitivity</label><input type="range" id="bgr-sens" min="5" max="100" value="30"></span>
-            <span id="bgr-mode-wrap" class="bgr-seg hidden" role="group" aria-label="Magic action"><button type="button" id="bgr-m-remove" class="on">Remove</button><button type="button" id="bgr-m-keep">Keep</button></span>
-            <span id="bgr-crop-wrap" class="bgr-size hidden"><label for="bgr-ratio">Shape</label>
-              <select id="bgr-ratio" class="bgr-select"><option value="0">Free</option><option value="1">Square 1:1</option><option value="1.3333">4:3</option><option value="0.75">3:4</option><option value="1.7778">16:9</option><option value="0.5625">9:16</option></select>
-              <button type="button" id="bgr-crop-ok" class="bgr-btn on" disabled><i class="fa-solid fa-check"></i> Apply crop</button>
-              <button type="button" id="bgr-crop-cancel" class="bgr-btn">Cancel</button></span>
-          </div>
-
-          <div class="bgr-row">
-            <span class="bgr-lab">View</span>
-            <button type="button" id="bgr-zout" class="bgr-btn" aria-label="Zoom out" title="Zoom out">&minus;</button>
-            <span id="bgr-zval" class="bgr-zval">100%</span>
-            <button type="button" id="bgr-zin" class="bgr-btn" aria-label="Zoom in" title="Zoom in">+</button>
-            <button type="button" id="bgr-zfit" class="bgr-btn" title="Fit to screen">Fit</button>
-            <button type="button" id="bgr-undo" class="bgr-btn" disabled><i class="fa-solid fa-rotate-left"></i> Undo</button>
-            <button type="button" id="bgr-orig" class="bgr-btn" title="Press and hold to see the original"><i class="fa-regular fa-eye"></i> Hold: original</button>
-          </div>
-
-          <div class="bgr-row bgr-actions">
-            <button type="button" id="bgr-dl-png" class="bgr-dl"><i class="fa-solid fa-download"></i> Download HD PNG</button>
-            <button type="button" id="bgr-dl-jpg" class="bgr-dl alt"><i class="fa-solid fa-download"></i> Download JPG</button>
-            <button type="button" id="bgr-new" class="bgr-btn"><i class="fa-solid fa-plus"></i> New image</button>
-          </div>
-          <p id="bgr-info" class="bgr-hint"></p>
-          <p class="bgr-hint">Zoom in (buttons, or Ctrl + mouse wheel, or pinch) and use the small magnifier in the corner to clean edges precisely. <strong>Magic brush</strong> and <strong>Magic wand</strong> remove or keep areas of similar colour. PNG keeps transparency; JPG uses the selected colour (white if transparent).</p>
         </div>
+
+        <div class="bgr-actions2">
+          <button type="button" id="bgr-dl-png" class="bgr-dl"><i class="fa-solid fa-download"></i> Download HD PNG</button>
+          <button type="button" id="bgr-dl-jpg" class="bgr-dl alt"><i class="fa-solid fa-download"></i> Download JPG</button>
+          <button type="button" id="bgr-new" class="bgr-btn"><i class="fa-solid fa-plus"></i> New image</button>
+        </div>
+        <p id="bgr-info" class="bgr-hint"></p>
+        <p class="bgr-hint">Zoom with the buttons, Ctrl + mouse wheel or pinch. The magnifier in the corner shows the area under your brush. PNG keeps transparency; JPG uses the selected background (white if transparent).</p>
       </div>
     </div>
 
@@ -200,7 +242,7 @@
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Whether you are making a product photo for an online shop, a profile picture, a passport-style photo or a sticker, a clean cut-out saves hours of manual editing. The Fixlytools Background Remover finds the main subject with AI and removes everything behind it, all inside your browser.</p>
         <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
           <li><strong>Upload your image:</strong> Choose a JPG, PNG or WebP file, drag it onto the box, or paste it with Ctrl+V.</li>
-          <li><strong>Wait a few seconds:</strong> The AI finds the subject and cuts out the background. The first time, a 44 MB model is downloaded once and saved in your browser.</li>
+          <li><strong>Wait a few seconds:</strong> The AI finds the subject and cuts out the background. The first time, the AI model (44 MB) and engine (11 MB) are downloaded once and saved in your browser.</li>
           <li><strong>Pick a background:</strong> Keep it transparent, or choose white, black, blue, red, green or any colour you like.</li>
           <li><strong>Fix the edges if needed:</strong> Zoom in and use the Restore, Erase, Magic brush and Magic wand tools. You can also crop the picture.</li>
           <li><strong>Download:</strong> Save a transparent HD PNG at full quality, or a JPG with your chosen colour.</li>
@@ -225,7 +267,7 @@
         <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
           <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is the background remover really free?</h3><p>Yes. It is free, has no watermark, needs no account and has no daily limit.</p></div>
           <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Are my photos uploaded to a server?</h3><p>No. The AI model is downloaded to your browser and runs on your own device. Your image never leaves it, which makes this tool suitable for private or confidential pictures.</p></div>
-          <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why is the first use slower?</h3><p>The first time, your browser downloads the 44 MB AI model. It is then saved, so later visits start almost instantly. Processing a photo usually takes a few seconds, depending on your device.</p></div>
+          <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why is the first use slower?</h3><p>The first time, your browser downloads the 44 MB AI model and an 11 MB engine (about 55 MB in total). It is then saved, so later visits start almost instantly. Processing a photo usually takes a few seconds, depending on your device.</p></div>
           <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I get a transparent PNG?</h3><p>Yes. Download as PNG to keep the transparent background. If you want a solid colour, choose it first and download a PNG or JPG.</p></div>
           <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What kind of photos work best?</h3><p>Photos with a clear main subject, such as people, products, pets, cars or objects, give the best results. Busy scenes or subjects that blend into the background may need a little touch-up with the Restore and Erase brushes.</p></div>
           <div><h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is there a size limit?</h3><p>Images up to 40 MB can be opened. Very large photos are scaled down to a maximum of about 3000 pixels on the longest side so that the tool runs smoothly on most devices.</p></div>
