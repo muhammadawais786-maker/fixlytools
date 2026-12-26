@@ -59,7 +59,8 @@
     {"@type":"Question","name":"How can I get better results?","acceptedAnswer":{"@type":"Answer","text":"Use a sharp, well-lit, straight image with dark text on a plain background. Higher resolution helps."}}
   ]
 }
-  </script></head>
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+</head>
 <body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
@@ -119,19 +120,40 @@
           <div class="bgr-ptext" id="ocr-ptext">Loading...</div>
           <div class="bgr-track"><div id="ocr-bar" class="bgr-bar"></div></div>
         </div>
-        <div class="ocr-grid">
-          <div class="ocr-col"><div class="bgr-lab">Your image</div>
-            <div class="ocr-imgbox"><div id="ocr-selbox" class="ocr-selbox"><img id="ocr-prev" alt="Uploaded image preview" draggable="false"><div id="ocr-lines" class="ocr-layer"></div><div id="ocr-rubber" class="ocr-rubber"></div></div></div>
-            <div id="ocr-selbar" class="ocr-selbar hidden">
-              <span class="bgr-hint"><i class="fa-solid fa-hand-pointer"></i> Drag on the image to select lines, or tap a line. Hold Shift or Ctrl to add.</span>
-              <span class="ocr-selbtns"><button type="button" id="ocr-all" class="bgr-btn">Select all</button><button type="button" id="ocr-clear" class="bgr-btn">Clear</button></span>
-            </div></div>
-          <div class="ocr-col"><div class="bgr-lab">Extracted text <span id="ocr-sel-info" class="ocr-selinfo"></span></div><textarea id="ocr-out" class="ocr-out" spellcheck="false" aria-label="Extracted text" placeholder="The text will appear here..."></textarea><div id="ocr-meta" class="bgr-hint"></div></div>
+        <div class="ocr-stagewrap">
+          <div id="ocr-selbox" class="ocr-selbox">
+            <img id="ocr-prev" alt="Uploaded image preview" draggable="false">
+            <div id="ocr-lines" class="ocr-layer"></div>
+            <div id="ocr-rubber" class="ocr-rubber"></div>
+            <div id="ocr-h1" class="ocr-handle hidden" role="slider" aria-label="Selection start"></div>
+            <div id="ocr-h2" class="ocr-handle hidden" role="slider" aria-label="Selection end"></div>
+            <div id="ocr-fbar" class="ocr-fbar hidden" role="toolbar" aria-label="Selected text actions">
+              <button type="button" id="ocr-fb-copy">Copy</button>
+              <button type="button" id="ocr-fb-tr">Translate</button>
+              <button type="button" id="ocr-fb-se">Search</button>
+            </div>
+          </div>
         </div>
+        <div id="ocr-selbar" class="ocr-selbar hidden">
+          <span class="bgr-hint"><i class="fa-solid fa-hand-pointer"></i> Touch a word and drag to select text, like Google Lens. Drag the two dots to change the selection. Drag on empty space to select an area.</span>
+          <span class="ocr-selbtns"><button type="button" id="ocr-zout" class="bgr-btn" aria-label="Zoom out">&minus;</button><button type="button" id="ocr-zin" class="bgr-btn" aria-label="Zoom in">+</button><button type="button" id="ocr-all" class="bgr-btn">Select all</button><button type="button" id="ocr-clear" class="bgr-btn">Clear</button></span>
+        </div>
+        <div class="ocr-col" style="margin-top:14px"><div class="bgr-lab">Extracted text <span id="ocr-sel-info" class="ocr-selinfo"></span></div><textarea id="ocr-out" class="ocr-out" spellcheck="false" aria-label="Extracted text" placeholder="The text will appear here..."></textarea><div id="ocr-meta" class="bgr-hint"></div></div>
         <div class="bgr-row bgr-actions" style="margin-top:14px">
           <button type="button" id="ocr-copy" class="bgr-dl" disabled><i class="fa-regular fa-copy"></i> Copy text</button>
           <button type="button" id="ocr-txt" class="bgr-dl alt" disabled><i class="fa-solid fa-download"></i> Download .txt</button>
           <button type="button" id="ocr-new" class="bgr-btn"><i class="fa-solid fa-plus"></i> New image</button>
+        </div>
+        <div class="ocr-tblbox">
+          <div class="bgr-lab"><i class="fa-solid fa-table"></i> Table / Excel <span id="ocr-tbl-info" class="ocr-selinfo"></span></div>
+          <p class="bgr-hint">Image has a table? Rows and columns are rebuilt from the position of each word. Select part of the image first to export only that part.</p>
+          <div class="bgr-row bgr-actions" style="margin-top:8px">
+            <button type="button" id="ocr-tbl-prev" class="bgr-btn" disabled><i class="fa-solid fa-eye"></i> Preview table</button>
+            <button type="button" id="ocr-tbl-copy" class="bgr-btn" disabled><i class="fa-regular fa-copy"></i> Copy for Excel</button>
+            <button type="button" id="ocr-xlsx" class="bgr-dl" disabled><i class="fa-solid fa-file-excel"></i> Download Excel (.xlsx)</button>
+            <button type="button" id="ocr-csv" class="bgr-dl alt" disabled><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+          </div>
+          <div id="ocr-tbl" class="ocr-tbl hidden"></div>
         </div>
         <p class="bgr-hint" style="margin-top:10px">You can edit the text above before copying. Accuracy is best with sharp, straight images and dark text on a plain background.</p>
       </div>
@@ -205,6 +227,7 @@
 
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/tools/image-to-text.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
 </body>
 </html>
 

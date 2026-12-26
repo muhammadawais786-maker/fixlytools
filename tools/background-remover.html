@@ -60,7 +60,8 @@
     {"@type":"Question","name":"Can I get a transparent PNG?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download as PNG to keep the transparent background, or pick a solid colour and download a JPG."}}
   ]
 }
-  </script></head>
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+</head>
 <body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
@@ -180,6 +181,17 @@
                 <label id="bgr-custom-btn" class="bgr-sw bgr-custom" title="Pick a colour"><i class="fa-solid fa-eyedropper"></i><input type="color" id="bgr-custom" value="#f59e0b" aria-label="Custom background colour"></label>
               </div>
             </div>
+            <div id="bgr-p-edge" class="bgr-panel hidden">
+              <div class="bgr-presets" role="group" aria-label="Edge level"><span class="bgr-hint" style="align-self:center">Clean edges:</span>
+                <button type="button" class="bgr-chip bgr-lv on" data-lv="0">Off</button>
+                <button type="button" class="bgr-chip bgr-lv" data-lv="1">1</button>
+                <button type="button" class="bgr-chip bgr-lv" data-lv="2">2</button>
+                <button type="button" class="bgr-chip bgr-lv" data-lv="3">3</button>
+                <button type="button" class="bgr-chip bgr-lv" data-lv="4">4</button>
+              </div>
+              <label class="bgr-sl"><span>Shrink (removes white edge)</span><input type="range" id="bgr-shrink" min="0" max="8" value="0"><output id="bgr-shrink-v">0</output></label>
+              <label class="bgr-sl"><span>Smooth</span><input type="range" id="bgr-smooth" min="0" max="8" value="0"><output id="bgr-smooth-v">0</output></label>
+            </div>
             <div id="bgr-p-brush" class="bgr-panel hidden">
               <label class="bgr-sl"><span>Brush size</span><input type="range" id="bgr-size" min="4" max="200" value="44"><output id="bgr-size-v">44</output></label>
               <label class="bgr-sl" id="bgr-soft-wrap"><span>Softness</span><input type="range" id="bgr-soft" min="0" max="100" value="60"><output id="bgr-soft-v">60</output></label>
@@ -216,6 +228,7 @@
             <button type="button" class="bgr-d" data-tool="magic" title="Smart brush: only affects colours similar to where you start"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Magic brush</span></button>
             <button type="button" class="bgr-d" data-tool="wand" title="Click to remove or keep a whole area of similar colour"><i class="fa-solid fa-wand-magic"></i><span>Magic wand</span></button>
             <button type="button" class="bgr-d" data-tool="crop" title="Crop the picture"><i class="fa-solid fa-crop-simple"></i><span>Crop</span></button>
+            <button type="button" class="bgr-d" data-tool="edge" title="Smooth the edges and remove white fringes"><i class="fa-solid fa-circle-half-stroke"></i><span>Edges</span></button>
             <button type="button" class="bgr-d" data-tool="bg" title="Change the background"><i class="fa-solid fa-palette"></i><span>Background</span></button>
           </div>
         </div>
@@ -307,6 +320,7 @@
 
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/tools/background-remover.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
 </body>
 </html>
 

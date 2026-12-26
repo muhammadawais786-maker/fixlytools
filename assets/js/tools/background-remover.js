@@ -317,6 +317,7 @@
     recompose();
     if (changed) { crop = null; fitView(); updateInfo(); } else paintView();
     if (cmpOn) drawCmp();
+    if (reqTool === 'edge') edgeEnter();
   }
   function doUndo() { if (!undo.length || busy) return; redo.push(snapState()); restoreState(undo.pop()); updHist(); }
   function doRedo() { if (!redo.length || busy) return; undo.push(snapState()); restoreState(redo.pop()); updHist(); }
@@ -327,6 +328,83 @@
     var t = e.target; if (t && /INPUT|SELECT|TEXTAREA/.test(t.tagName) && t.type !== 'range') return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); }
+  });
+
+  /* ---------- edge refinement: shrink + smooth (removes white fringes) ---------- */
+  var edgeBase = null, edgeDirty = false, edgeT = 0, eLevel = 0;
+  var LEVELS = [[0, 0], [1, 1], [1, 2], [2, 3], [3, 4]];
+  function minFilter(a, w, h, r) {
+    var tmp = new Uint8Array(a.length), dq = new Int32Array(Math.max(w, h)), i, x, y, head, tail;
+    function run(src, dst, n, off, stride) {
+      head = 0; tail = 0;
+      for (i = 0; i < n + r; i++) {
+        if (i < n) { var v = src[off + i * stride]; while (tail > head && src[off + dq[tail - 1] * stride] >= v) tail--; dq[tail++] = i; }
+        var c = i - r; if (c < 0) continue;
+        while (dq[head] < c - r) head++;
+        dst[off + c * stride] = src[off + dq[head] * stride];
+      }
+    }
+    for (y = 0; y < h; y++) run(a, tmp, w, y * w, 1);
+    var out = new Uint8Array(a.length);
+    for (x = 0; x < w; x++) run(tmp, out, h, x, w);
+    return out;
+  }
+  function boxBlur(a, w, h, r) {
+    var t = new Float32Array(a.length), o = new Uint8Array(a.length), x, y, i, sum, cnt;
+    for (y = 0; y < h; y++) {
+      var row = y * w; sum = 0; cnt = 0;
+      for (x = 0; x <= r && x < w; x++) { sum += a[row + x]; cnt++; }
+      for (x = 0; x < w; x++) {
+        t[row + x] = sum / cnt;
+        var add = x + r + 1, rem = x - r;
+        if (add < w) { sum += a[row + add]; cnt++; }
+        if (rem >= 0) { sum -= a[row + rem]; cnt--; }
+      }
+    }
+    for (x = 0; x < w; x++) {
+      sum = 0; cnt = 0;
+      for (y = 0; y <= r && y < h; y++) { sum += t[y * w + x]; cnt++; }
+      for (y = 0; y < h; y++) {
+        o[y * w + x] = Math.round(sum / cnt);
+        var ad = y + r + 1, rm = y - r;
+        if (ad < h) { sum += t[ad * w + x]; cnt++; }
+        if (rm >= 0) { sum -= t[rm * w + x]; cnt--; }
+      }
+    }
+    return o;
+  }
+  function readAlpha() { return snapState().a; }
+  function writeAlpha(a) {
+    var x = maskC.getContext('2d'), id = x.createImageData(W, H), q = id.data;
+    for (var i = 0, j = 3; i < a.length; i++, j += 4) q[j] = a[i];
+    x.putImageData(id, 0, 0);
+  }
+  function edgeApply() {
+    if (!edgeBase) return;
+    var sh = +$('bgr-shrink').value, sm = +$('bgr-smooth').value;
+    if (!edgeDirty && !sh && !sm) return;
+    if (!edgeDirty) { edgeBase = readAlpha(); pushUndo(); edgeDirty = true; }
+    var k = Math.max(1, Math.max(W, H) / 1000), a = edgeBase;
+    var rs = Math.round(sh * k), rm = Math.round(sm * k);
+    if (rs > 0) a = minFilter(a, W, H, rs);
+    if (rm > 0) { a = boxBlur(a, W, H, rm); a = boxBlur(a, W, H, Math.max(1, Math.round(rm / 2))); }
+    writeAlpha(a); recompose(); paintView(); if (cmpOn) drawCmp();
+  }
+  function edgeSchedule() { clearTimeout(edgeT); edgeT = setTimeout(edgeApply, 70); }
+  function edgeEnter() { edgeBase = readAlpha(); edgeDirty = false; eLevel = 0; setEdgeUi(0, 0, 0); }
+  function setEdgeUi(lv, sh, sm) {
+    Array.prototype.forEach.call(document.querySelectorAll('.bgr-lv'), function (b) { b.classList.toggle('on', +b.getAttribute('data-lv') === lv); });
+    $('bgr-shrink').value = sh; $('bgr-smooth').value = sm; $('bgr-shrink-v').textContent = sh; $('bgr-smooth-v').textContent = sm;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.bgr-lv'), function (b) {
+    b.addEventListener('click', function () { var lv = +b.getAttribute('data-lv'); setEdgeUi(lv, LEVELS[lv][0], LEVELS[lv][1]); edgeApply(); });
+  });
+  ['bgr-shrink', 'bgr-smooth'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      $(id + '-v').textContent = this.value;
+      Array.prototype.forEach.call(document.querySelectorAll('.bgr-lv'), function (b) { b.classList.remove('on'); });
+      edgeSchedule();
+    });
   });
 
   /* ---------- editing tools ---------- */
@@ -433,9 +511,9 @@
   }
   $('bgr-crop-ok').addEventListener('click', applyCrop);
   $('bgr-crop-cancel').addEventListener('click', function () { setCrop(null); setTool('hand'); });
-  Array.prototype.forEach.call(document.querySelectorAll('.bgr-chip'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.bgr-chip[data-r]'), function (b) {
     b.addEventListener('click', function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.bgr-chip'), function (o) { o.classList.toggle('on', o === b); });
+      Array.prototype.forEach.call(document.querySelectorAll('.bgr-chip[data-r]'), function (o) { o.classList.toggle('on', o === b); });
       cropRatio = parseFloat(b.getAttribute('data-r')) || 0;
       cropLabel = b.getAttribute('data-mm') ? b.textContent : '';
       if (!crop) defaultCrop();
@@ -574,8 +652,9 @@
   view.addEventListener('pointerenter', function () { if (lensOn()) show(lens, true); });
 
   function setTool(t) {
-    reqTool = t;
-    var nt = (t === 'bg') ? 'hand' : t;
+    var prevReq = reqTool; reqTool = t;
+    var nt = (t === 'bg' || t === 'edge') ? 'hand' : t;
+    if (prevReq !== t) { if (t === 'edge' && cutC) edgeEnter(); else if (edgeBase) { clearTimeout(edgeT); edgeApply(); edgeBase = null; } }
     if (tool === 'crop' && nt !== 'crop') setCrop(null);
     tool = nt;
     if (t !== 'hand' && cmpOn) setCompare(false);
@@ -583,7 +662,7 @@
     view.classList.toggle('t-hand', tool === 'hand'); view.classList.toggle('t-brush', brushTool());
     view.classList.toggle('t-wand', tool === 'wand'); view.classList.toggle('t-crop', tool === 'crop');
     var pb = $('bgr-p-brush'), isB = brushTool() || tool === 'wand';
-    show(pb, isB); show($('bgr-p-bg'), t === 'bg'); show($('bgr-crop-wrap'), tool === 'crop');
+    show(pb, isB); show($('bgr-p-bg'), t === 'bg'); show($('bgr-p-edge'), t === 'edge'); show($('bgr-crop-wrap'), tool === 'crop');
     show($('bgr-size').parentNode, brushTool());
     show($('bgr-soft-wrap'), tool === 'restore' || tool === 'erase');
     show($('bgr-sens-wrap'), tool === 'magic' || tool === 'wand');

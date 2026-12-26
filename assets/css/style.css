@@ -272,14 +272,27 @@ html.dark { background-color: #0f172a; }
 .ocr-imgbox { display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; padding: 8px; min-height: 200px; max-height: 460px; overflow: auto; }
 .dark .ocr-imgbox { background: #0f172a; border-color: #334155; }
 .ocr-imgbox img { max-width: 100%; height: auto; display: block; }
-.ocr-out { width: 100%; min-height: 300px; height: 100%; max-height: 460px; resize: vertical; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.5; background: #fff; color: #0f172a; }
+.ocr-out { width: 100%; min-height: 220px; height: auto; max-height: 460px; resize: vertical; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.5; background: #fff; color: #0f172a; }
 .dark .ocr-out { background: #0f172a; color: #f1f5f9; border-color: #475569; }
 .ocr-col .bgr-lab { margin-bottom: 6px; }
-.ocr-selbox { position: relative; display: inline-block; line-height: 0; max-width: 100%; }
-.ocr-layer { position: absolute; inset: 0; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
-.ocr-line { position: absolute; border-radius: 3px; background: rgba(124,58,237,.10); outline: 1px solid rgba(124,58,237,.45); pointer-events: none; }
-.ocr-line.on { background: rgba(37,99,235,.38); outline: 2px solid #2563eb; }
+.ocr-stagewrap { border: 1px solid #e2e8f0; border-radius: 14px; background: #f1f5f9; padding: 6px; display: flex; }
+.dark .ocr-stagewrap { background: #0f172a; border-color: #334155; }
+.ocr-selbox { position: relative; display: inline-block; line-height: 0; max-width: 100%; margin: 0 auto; }
+.ocr-selbox img { max-width: 100%; max-height: none; width: auto; height: auto; display: block; border-radius: 8px; -webkit-user-drag: none; }
+.ocr-stagewrap { overflow: auto; max-height: 80vh; }
+.ocr-selbox.zoomed { display: block; max-width: none; flex: none; }
+.ocr-selbox.zoomed img { width: 100%; max-width: none; }
+.ocr-layer { position: absolute; inset: 0; cursor: text; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ocr-line { position: absolute; border-radius: 4px; background: rgba(255,255,255,.28); box-shadow: 0 0 0 1px rgba(100,116,139,.35); pointer-events: none; }
+.ocr-line.on { background: rgba(59,130,246,.42); box-shadow: 0 0 0 1px #2563eb; }
 .ocr-rubber { display: none; position: absolute; border: 2px dashed #2563eb; background: rgba(37,99,235,.12); pointer-events: none; }
+.ocr-handle { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #2563eb; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.45); touch-action: none; cursor: grab; z-index: 4; }
+.ocr-handle::before { content: ""; position: absolute; inset: -12px; }
+.ocr-handle.hidden { display: none; }
+.ocr-fbar { position: absolute; z-index: 5; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.35); line-height: 1; white-space: nowrap; transform: translateX(-50%); }
+.ocr-fbar.hidden { display: none; }
+.ocr-fbar button { border: 0; background: transparent; padding: 9px 13px; font-size: 14px; font-weight: 600; color: #1e293b; border-radius: 999px; cursor: pointer; }
+.ocr-fbar button:hover { background: #eff6ff; }
 .ocr-selbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .ocr-selbar.hidden { display: none; }
 .ocr-selbtns { display: inline-flex; gap: 6px; }
@@ -309,3 +322,9 @@ html.dark { background-color: #0f172a; }
 .dark .bgr-select { background: #1e293b; color: #f1f5f9; border-color: #475569; }
 .bgr-opts { min-height: 8px; }
 .bgr-stage { user-select: none; -webkit-user-select: none; }
+
+.ocr-tblbox{margin-top:18px;padding-top:14px;border-top:1px solid rgba(148,163,184,.35)}
+.ocr-tbl{margin-top:10px;max-height:340px;overflow:auto;border:1px solid rgba(148,163,184,.45);border-radius:10px}
+.ocr-tbl table{border-collapse:collapse;font-size:13px;width:max-content;min-width:100%}
+.ocr-tbl td{border:1px solid rgba(148,163,184,.35);padding:5px 9px;white-space:nowrap}
+.ocr-tbl tr:nth-child(even) td{background:rgba(148,163,184,.12)}
