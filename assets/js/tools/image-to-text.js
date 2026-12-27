@@ -44,7 +44,7 @@
   }
 
   /* ---- image clean-up: bigger, flat lighting, high contrast, table lines removed ---- */
-  function prepare(bmp) {
+  function prepare(bmp, invert) {
     var mx = Math.max(bmp.width, bmp.height), scale = mx > 3600 ? 3600 / mx : Math.max(1, Math.min(3, 2600 / mx));
     var w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
     var c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -52,8 +52,12 @@
     x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);      // transparent PNGs become white
     x.drawImage(bmp, 0, 0, w, h);
     var d = x.getImageData(0, 0, w, h), p = d.data, n = w * h, g = new Uint8Array(n), i, xx, yy, v;
-    for (i = 0; i < n; i++) g[i] = (p[i * 4] * 299 + p[i * 4 + 1] * 587 + p[i * 4 + 2] * 114) / 1000;
+    var dk = 0;
+    for (i = 0; i < n; i++) { g[i] = (p[i * 4] * 299 + p[i * 4 + 1] * 587 + p[i * 4 + 2] * 114) / 1000; if (g[i] < 110) dk++; }
+    var dark = dk / n;
+    if (invert) for (i = 0; i < n; i++) g[i] = 255 - g[i];
     // even out shadows: divide by a smooth estimate of the paper brightness
+    if (!invert && dark < 0.2) {
     var bs = Math.max(8, Math.round(Math.max(w, h) / 60)), sw = Math.ceil(w / bs), sh = Math.ceil(h / bs);
     var sm = new Float32Array(sw * sh), cnt = new Float32Array(sw * sh), k;
     for (yy = 0; yy < h; yy++) for (xx = 0; xx < w; xx++) { k = ((yy / bs) | 0) * sw + ((xx / bs) | 0); sm[k] += g[yy * w + xx]; cnt[k]++; }
@@ -72,6 +76,7 @@
         v = g[yy * w + xx] / Math.max(30, bg) * 255; g[yy * w + xx] = v > 255 ? 255 : v;
       }
     }
+    }
     var hist = new Array(256).fill(0); for (i = 0; i < n; i++) hist[g[i] | 0]++;
     var s = 0, lo = 0, hi = 255;
     for (v = 0; v < 256; v++) { s += hist[v]; if (s > n * 0.005) { lo = v; break; } }
@@ -87,9 +92,23 @@
       sB += v * h2[v]; var mB = sB / wB, mF = (sumAll - sB) / wF, bv = wB * wF * (mB - mF) * (mB - mF);
       if (bv > best) { best = bv; thr = v; }
     }
+    // a table line is thin: light pixels lie just above and below it (big letters are not lines)
+    var kk = Math.max(4, Math.round(w * 0.007));
+    function thinH(y, a, b) {
+      if (y - kk < 0 || y + kk >= h) return true;
+      var tot = 0, ok = 0, q;
+      for (q = a; q < b; q += 3) { tot++; if (g[(y - kk) * w + q] >= thr && g[(y + kk) * w + q] >= thr) ok++; }
+      return ok >= tot * 0.8;
+    }
+    function thinV(x, a, b) {
+      if (x - kk < 0 || x + kk >= w) return true;
+      var tot = 0, ok = 0, q;
+      for (q = a; q < b; q += 3) { tot++; if (g[q * w + x - kk] >= thr && g[q * w + x + kk] >= thr) ok++; }
+      return ok >= tot * 0.8;
+    }
     var mark = new Uint8Array(n), minH = Math.round(w * 0.05), minV = Math.round(h * 0.05), run, t, lineCount = 0;
-    for (yy = 0; yy < h; yy++) { run = 0; for (xx = 0; xx <= w; xx++) { if (xx < w && g[yy * w + xx] < thr) run++; else { if (run >= minH) for (t = xx - run; t < xx; t++) mark[yy * w + t] = 1; run = 0; } } }
-    for (xx = 0; xx < w; xx++) { run = 0; for (yy = 0; yy <= h; yy++) { if (yy < h && g[yy * w + xx] < thr) run++; else { if (run >= minV) for (t = yy - run; t < yy; t++) mark[t * w + xx] = 1; run = 0; } } }
+    for (yy = 0; yy < h; yy++) { run = 0; for (xx = 0; xx <= w; xx++) { if (xx < w && g[yy * w + xx] < thr) run++; else { if (run >= minH && thinH(yy, xx - run, xx)) for (t = xx - run; t < xx; t++) mark[yy * w + t] = 1; run = 0; } } }
+    for (xx = 0; xx < w; xx++) { run = 0; for (yy = 0; yy <= h; yy++) { if (yy < h && g[yy * w + xx] < thr) run++; else { if (run >= minV && thinV(xx, yy - run, yy)) for (t = yy - run; t < yy; t++) mark[t * w + xx] = 1; run = 0; } } }
     for (i = 0; i < n; i++) if (mark[i]) lineCount++;
     var hasLines = lineCount > n * 0.002;
     if (hasLines) {
@@ -99,7 +118,7 @@
     }
     for (i = 0; i < n; i++) { p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = g[i]; p[i * 4 + 3] = 255; }
     x.putImageData(d, 0, 0);
-    return { canvas: c, hasLines: hasLines };
+    return { canvas: c, hasLines: hasLines, dark: dark };
   }
 
   function handle(file) {
@@ -118,15 +137,31 @@
       .then(function (w) {
         setProg(50, 'Cleaning the picture...');
         return new Promise(function (r) { setTimeout(r, 30); }).then(function () {
-          pr = prepare(bmp); cw = pr.canvas.width; ch = pr.canvas.height;
+          pr = prepare(bmp, false); cw = pr.canvas.width; ch = pr.canvas.height;
           return setPsm(w, pr.hasLines ? '6' : '3');
-        }).then(function () { return w.recognize(pr.canvas); });
+        }).then(function () {
+          var SF = 0.3, list = [], conf = 0;
+          function shrink(cv) { var c2 = document.createElement('canvas'); c2.width = Math.max(1, Math.round(cv.width * SF)); c2.height = Math.max(1, Math.round(cv.height * SF)); var g2 = c2.getContext('2d'); g2.imageSmoothingQuality = 'high'; g2.drawImage(cv, 0, 0, c2.width, c2.height); return c2; }
+          function run(cv, f) { return setPsm(w, f < 1 ? '11' : (pr.hasLines ? '6' : '3')).then(function () { return w.recognize(cv); }).then(function (r) { conf = Math.max(conf, r.data.confidence); list = mergeLists(list, extract(r.data, f)); }); }
+          var dark = pr.dark >= 0.2, pr2 = null;
+          return run(pr.canvas, 1).then(function () {
+            setProg(65, 'Reading large letters...');
+            return run(shrink(pr.canvas), SF);
+          }).then(function () {
+            if (!dark) return;
+            // lots of dark areas: also read light text on dark backgrounds
+            setProg(75, 'Reading light text on dark areas...');
+            pr2 = prepare(bmp, true);
+            return run(pr2.canvas, 1).then(function () { return run(shrink(pr2.canvas), SF); });
+          }).then(function () { return { list: list, conf: conf, two: true }; });
+        });
       })
       .then(function (r) {
-        var t = (r.data.text || '').replace(/\s+$/, '');
-        out.value = t; fullText = t; buildWords(r.data);
+        if (r.two) regroup(r.list);
+        var t = buildWords(r.list);
+        out.value = t; fullText = t;
         var wc = t ? t.split(/\s+/).length : 0;
-        meta.textContent = t ? wc + ' words · ' + t.length + ' characters · confidence ' + Math.round(r.data.confidence) + '%' : '';
+        meta.textContent = t ? wc + ' words · ' + t.length + ' characters' : '';
         if (!t) showError('No text was found in this image. Try a sharper, higher-resolution picture.');
         show(prog, false); setBtns(!!t);
       })
@@ -139,25 +174,68 @@
   }
 
   /* ---------- word selection (like Google Lens) ---------- */
-  function buildWords(data) {
-    words = []; layer.innerHTML = ''; selA = selB = -1;
-    var line = 0, para = 0;
+  function extract(data, f) {
+    f = f || 1;
+    var res = [], line = 0, para = 0;
+    function add(wd, ln, pa) {
+      var t = (wd.text || '').trim(), bb = wd.bbox;
+      if (!t || !bb) return;
+      if (!/[A-Za-z0-9\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF&+%$@#\u20AC\u00A3]/.test(t)) return;   // only marks: not text
+      var bb = { x0: bb.x0 / f, y0: bb.y0 / f, x1: bb.x1 / f, y1: bb.y1 / f };
+      var c = wd.confidence, bw = bb.x1 - bb.x0, bh = bb.y1 - bb.y0;
+      if (f < 1 && bh < 70) return;   // small-scale pass is only for very large letters
+      if (c < (t.length < 3 ? 60 : 40)) return;
+      if (bw <= 0 || bh <= 0 || bw * bh > cw * ch * 0.25 || bh > bw * 4 + 12 * t.length) return;
+      res.push({ text: t, conf: c, x0: bb.x0, y0: bb.y0, x1: bb.x1, y1: bb.y1, line: ln, para: pa });
+    }
     var blocks = data.blocks || [];
-    if (blocks.length) {
-      blocks.forEach(function (b) { (b.paragraphs || []).forEach(function (pp) { para++; (pp.lines || []).forEach(function (ln) { line++; (ln.words || []).forEach(function (wd) { addWord(wd, line, para); }); }); }); });
-    } else (data.words || []).forEach(function (wd) { addWord(wd, 1, 1); });
-    show($('ocr-selbar'), words.length > 0); renderSel();
+    if (blocks.length) blocks.forEach(function (b) { (b.paragraphs || []).forEach(function (pp) { para++; (pp.lines || []).forEach(function (ln) { line++; (ln.words || []).forEach(function (wd) { add(wd, line, para); }); }); }); });
+    else (data.words || []).forEach(function (wd) { add(wd, 1, 1); });
+    return res;
   }
-  function addWord(wd, line, para) {
-    var t = (wd.text || '').trim(), bb = wd.bbox;
-    if (!t || !bb) return;
-    if (/^[|_\-—–~'`.,:;!\[\]\(\)\\\/]{1,3}$/.test(t) && t.length < 2) return;   // stray marks from lines
-    if (wd.confidence < 20 && t.length < 3) return;
-    var it = { text: t, line: line, para: para, x0: bb.x0 / cw, y0: bb.y0 / ch, x1: bb.x1 / cw, y1: bb.y1 / ch, i: words.length };
-    var d = document.createElement('div'); d.className = 'ocr-line';
-    d.style.left = it.x0 * 100 + '%'; d.style.top = it.y0 * 100 + '%';
-    d.style.width = (it.x1 - it.x0) * 100 + '%'; d.style.height = (it.y1 - it.y0) * 100 + '%';
-    layer.appendChild(d); it.el = d; words.push(it);
+  function overlap(a, b) {
+    var w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+    if (w <= 0 || h <= 0) return 0;
+    return w * h / Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
+  }
+  function mergeLists(a, b) {
+    var all = a.concat(b).sort(function (p, q) { return q.conf - p.conf; }), keep = [];
+    all.forEach(function (w) { for (var i = 0; i < keep.length; i++) if (overlap(w, keep[i]) > 0.35) return; keep.push(w); });
+    return keep;
+  }
+  function regroup(list) {
+    // rebuild lines and paragraphs from positions (two reading passes were mixed)
+    var hs = list.map(function (w) { return w.y1 - w.y0; }).sort(function (a, b) { return a - b; }), mh = hs[Math.floor(hs.length / 2)] || 10;
+    list.sort(function (a, b) { return (a.y0 + a.y1) - (b.y0 + b.y1); });
+    var line = 0, para = 0, cur = null, prevY = null, lines = [];
+    list.forEach(function (w) {
+      var yc = (w.y0 + w.y1) / 2;
+      if (!cur || Math.abs(yc - cur.y) > mh * 0.6) { cur = { y: yc, w: [] }; lines.push(cur); }
+      cur.w.push(w); cur.y = (cur.y * (cur.w.length - 1) + yc) / cur.w.length;
+    });
+    list.length = 0;
+    var pit = lines.slice(1).map(function (l, i) { return l.y - lines[i].y; }).sort(function (a, b) { return a - b; }), mp = pit.length ? pit[Math.floor(pit.length / 2)] : mh * 1.5;
+    lines.forEach(function (l, i) {
+      line++; if (i === 0 || l.y - lines[i - 1].y > Math.max(mp * 1.7, mh * 2.4)) para++;
+      l.w.sort(function (a, b) { return a.x0 - b.x0; }).forEach(function (w) { w.line = line; w.para = para; list.push(w); });
+    });
+  }
+  function buildWords(list) {
+    words = []; layer.innerHTML = ''; selA = selB = -1;
+    list.forEach(function (w) {
+      var it = { text: w.text, line: w.line, para: w.para, x0: w.x0 / cw, y0: w.y0 / ch, x1: w.x1 / cw, y1: w.y1 / ch, i: words.length };
+      var d = document.createElement('div'); d.className = 'ocr-line';
+      d.style.left = it.x0 * 100 + '%'; d.style.top = it.y0 * 100 + '%';
+      d.style.width = (it.x1 - it.x0) * 100 + '%'; d.style.height = (it.y1 - it.y0) * 100 + '%';
+      layer.appendChild(d); it.el = d; words.push(it);
+    });
+    show($('ocr-selbar'), words.length > 0);
+    var t = rangeAll(); renderSel(); return t;
+  }
+  function rangeAll() {
+    var s = [], last = null;
+    words.forEach(function (w) { if (last) s.push(last.para !== w.para ? '\n\n' : (last.line !== w.line ? '\n' : ' ')); s.push(w.text); last = w; });
+    return s.join('');
   }
   function rangeText(a, b) {
     var s = [], last = null;
@@ -176,8 +254,9 @@
     var n = 0, a = Math.min(selA, selB), b = Math.max(selA, selB), has = selA >= 0 && selB >= 0;
     words.forEach(function (w, i) { w.on = has ? (w.area ? w.area : (i >= a && i <= b)) : !!w.area; if (w.on) n++; w.el.classList.toggle('on', w.on); });
     var any = n > 0;
-    if (any) { out.value = selText(); selInfo.textContent = n + ' of ' + words.length + ' words selected'; }
-    else { out.value = fullText; selInfo.textContent = words.length ? 'Showing all text' : ''; }
+    var chip = $('ocr-seltext');
+    if (any) { out.value = selText(); selInfo.textContent = n + ' of ' + words.length + ' words selected'; chip.textContent = out.value; show(chip, true); }
+    else { out.value = fullText; selInfo.textContent = ''; show(chip, false); }
     setBtns(!!out.value);
     positionUi(any);
   }
