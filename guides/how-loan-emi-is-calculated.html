@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>How Loan EMI Is Calculated: Formula, Example and Tips | Fixlytools</title>
+  <meta name="description" content="Learn the EMI formula step by step, see a fully worked example, and understand how tenure, rate and prepayment change the interest you pay on a loan.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://fixlytools.com/guides/how-loan-emi-is-calculated">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/guides/how-loan-emi-is-calculated">
+  <meta property="og:title" content="How Loan EMI Is Calculated: Formula, Example and Tips">
+  <meta property="og:description" content="Learn the EMI formula step by step, see a fully worked example, and understand how tenure, rate and prepayment change the interest you pay on a loan.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How Loan EMI Is Calculated: Formula, Example and Tips">
+  <meta name="twitter:description" content="Learn the EMI formula step by step, see a fully worked example, and understand how tenure, rate and prepayment change the interest you pay on a loan.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Loan EMI Is Calculated: Formula, Example and Tips",
+  "description": "Learn the EMI formula step by step, see a fully worked example, and understand how tenure, rate and prepayment change the interest you pay on a loan.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Fixlytools"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fixlytools",
+    "url": "https://fixlytools.com"
+  },
+  "mainEntityOfPage": "https://fixlytools.com/guides/how-loan-emi-is-calculated"
+}
+  </script>
+  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/image-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600 dark:hover:text-blue-400">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600 dark:hover:text-blue-400">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Generators &amp; Dev</a>
+        <a href="/about" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/image-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Images</a>
+      <a href="/pdf-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">PDF</a>
+      <a href="/text-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Text &amp; Audio</a>
+      <a href="/math-calculators" class="block py-1.5 text-slate-700 dark:text-slate-200">Math &amp; Calculators</a>
+      <a href="/generator-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Generators &amp; Dev</a>
+      <a href="/about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="/contact" class="block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb"><a href="/" class="hover:text-blue-600">Home</a> &gt; <a href="/guides" class="hover:text-blue-600">Guides</a></nav>
+    <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">How Loan EMI Is Calculated: Formula, Example and Tips</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">By the Fixlytools team &middot; Published December 2026</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">An EMI (equated monthly instalment) is the fixed amount you pay each month to repay a loan. It looks like a single number, but it hides two things: a slice that pays interest and a slice that reduces what you owe. Understanding how that number is built makes it much easier to compare loan offers and to see what a longer or shorter repayment period really costs.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This guide walks through the formula, works one small example by hand, shows how the interest and principal split changes over time, and covers practical ways to pay less interest. You can check any figure with the <a href="/tools/emi-calculator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">EMI Calculator</a>, which runs entirely in your browser.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">The EMI formula</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The standard formula for a reducing-balance loan is:</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><code>EMI = P x r x (1 + r)^n / ((1 + r)^n - 1)</code></p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>P</strong> is the principal, the amount you borrow.</li><li><strong>r</strong> is the monthly interest rate, written as a decimal.</li><li><strong>n</strong> is the number of monthly payments.</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The idea behind it is simple. Each month interest is charged only on the balance you still owe, and every payment is the same size. The formula finds the one payment amount that brings the balance to exactly zero after n payments.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Step 1: Convert the annual rate to a monthly rate</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Lenders quote an annual rate, but the formula needs a monthly one. Divide the annual percentage by 12, then divide by 100 to turn it into a decimal. A 12% annual rate becomes 12 / 12 = 1% per month, or r = 0.01. A 9% rate becomes 0.75% per month, or r = 0.0075.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Be careful with the tenure as well. If a loan runs for 3 years, n is 36, not 3. Mixing years and months is one of the most common reasons a hand calculation disagrees with a lender's figure.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">A fully worked example</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Suppose you borrow 10,000 at 12% a year for 12 months. Then P = 10,000, r = 0.01 and n = 12.</p><ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Work out (1 + r)^n = 1.01^12 = 1.126825 (rounded to six decimals).</li><li>The numerator is P x r x 1.126825 = 10,000 x 0.01 x 1.126825 = 112.6825.</li><li>The denominator is 1.126825 - 1 = 0.126825.</li><li>EMI = 112.6825 / 0.126825 = 888.49 (rounded to two decimals).</li></ol><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Over 12 payments you repay 888.49 x 12 = 10,661.85 in total, so the interest cost is 661.85. These figures were checked with a short script rather than by hand, and the calculator will give the same result. If you want to repeat the power calculation yourself, the <a href="/tools/scientific-calculator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Scientific Calculator</a> handles exponents, and the <a href="/tools/calculator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">basic Calculator</a> is enough for the remaining multiplication and division. For tips on using the exponent keys, see the <a href="/guides/scientific-calculator-online-guide" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">scientific calculator guide</a>.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">How interest and principal change over time</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The EMI stays at 888.49, but what it is made of shifts every month. In month one you owe the full 10,000, so interest is 1% of that, which is 100.00. The remaining 788.49 of your payment reduces the balance to 9,211.51.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">In month two interest is 1% of 9,211.51, which is 92.12, so 796.37 goes to principal and the balance falls to 8,415.14. By month six the interest is 59.78 and the principal portion is 828.71, leaving 5,149.21. In the final month interest is only 8.80 and 879.69 clears the last of the loan.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">So in the first month about 11% of your payment is interest, and in the last month it is about 1%. On long loans the effect is far stronger: in the early years most of each payment is interest, which is why paying extra early has a bigger impact than paying extra later.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">How tenure and rate change the cost</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A longer tenure lowers the EMI but raises the total interest. Here is the same 10,000 at 12% over different terms:</p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>12 months: EMI 888.49, total interest 661.85</li><li>24 months: EMI 470.73, total interest 1,297.63</li><li>36 months: EMI 332.14, total interest 1,957.15</li><li>60 months: EMI 222.44, total interest 3,346.67</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Stretching from 12 to 60 months cuts the monthly payment by roughly three quarters, but the interest grows by about five times. The rate matters too. For 10,000 over 24 months, a 10% rate gives an EMI of 461.45 and 1,074.78 in interest; 12% gives 470.73 and 1,297.63; 14% gives 480.13 and 1,523.09. A two-point rate difference moves the monthly payment only slightly, yet it changes the total interest noticeably.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">On larger, longer loans the gap is dramatic. A loan of 200,000 at 9% costs an EMI of 1,799.45 over 20 years, with about 231,868 in interest. Over 15 years the EMI is 2,028.53 and the interest is about 165,136. Paying roughly 229 more per month saves around 66,700 in interest.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Ways to pay less interest</h2><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Choose the shortest tenure you can comfortably afford.</strong> Pick a monthly payment that leaves room in your budget rather than the lowest one on offer.</li><li><strong>Make a part-prepayment.</strong> In the example above, paying an extra 2,000 after the sixth payment drops the balance from 5,149.21 to 3,149.21. If you keep paying 888.49, the loan finishes in about four more payments instead of six.</li><li><strong>Negotiate or compare the rate.</strong> Even a small reduction compounds across every month of the loan.</li><li><strong>Check the prepayment rules first.</strong> Some lenders charge a fee for early repayment, which can cancel out the saving, and some let you choose between a shorter term or a lower EMI.</li></ul><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Comparing loan offers and avoiding common mistakes</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The lowest EMI is not automatically the cheapest loan. A lower payment often just means a longer tenure. Compare offers using the total payment, which is the EMI multiplied by the number of months, and subtract the amount borrowed to see the real interest cost.</p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Ignoring fees.</strong> Processing fees, insurance or administration charges are not in the basic EMI formula. Add them to the total cost before comparing.</li><li><strong>Comparing only the EMI.</strong> Always look at tenure and total interest alongside it.</li><li><strong>Confusing flat and reducing-balance rates.</strong> A flat rate charges interest on the original amount for the whole term, so it costs more than the same headline rate on a reducing balance. The formula in this guide is for reducing balance.</li><li><strong>Rounding too early.</strong> Keep several decimals in (1 + r)^n, otherwise the EMI can be off by a noticeable amount on large loans.</li><li><strong>Forgetting the rate type.</strong> Variable-rate loans can change the EMI or the tenure when the rate moves, so a single calculation is only a snapshot.</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">If you are comparing two lenders, run each offer through the calculator and then use the <a href="/tools/percentage-calculator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Percentage Calculator</a> to see how much interest is as a percentage of the amount you borrow. In the 12-month example, 661.85 / 10,000 is about 6.6%. Your lender's schedule is the final word, and this is general education, not financial advice.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Frequently asked questions</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Why is my lender's EMI slightly different from my calculation?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Usually the cause is rounding, a different compounding or day-count convention, fees added into the loan, or a first payment date that is not exactly one month after disbursal. The loan agreement or repayment schedule is authoritative.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Does a higher EMI always mean a worse loan?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. A higher EMI on a shorter tenure usually means much less total interest. Compare total payment, not just the monthly figure.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Is it better to reduce the tenure or the EMI after a prepayment?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Keeping the EMI the same and shortening the tenure normally saves more interest. Lowering the EMI gives more monthly breathing room but saves less overall.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Is my loan data sent anywhere when I use the calculator?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. The EMI Calculator runs inside your browser, nothing is uploaded to a server, and no sign-up is needed.</p>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
+        <span class="font-bold text-slate-700 dark:text-slate-200">Fixlytools</span> &copy; 2026. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/about" class="hover:text-blue-600">About Us</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+

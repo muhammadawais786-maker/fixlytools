@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>How to Format, Validate and Fix JSON: Common Errors Explained | Fixlytools</title>
+  <meta name="description" content="Learn JSON syntax rules, the most common errors and how to fix each one, plus pretty-print vs minify, comparing versions and handling API keys safely.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://fixlytools.com/guides/how-to-format-and-validate-json">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/guides/how-to-format-and-validate-json">
+  <meta property="og:title" content="How to Format, Validate and Fix JSON: Common Errors Explained">
+  <meta property="og:description" content="Learn JSON syntax rules, the most common errors and how to fix each one, plus pretty-print vs minify, comparing versions and handling API keys safely.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Format, Validate and Fix JSON: Common Errors Explained">
+  <meta name="twitter:description" content="Learn JSON syntax rules, the most common errors and how to fix each one, plus pretty-print vs minify, comparing versions and handling API keys safely.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Format, Validate and Fix JSON: Common Errors Explained",
+  "description": "Learn JSON syntax rules, the most common errors and how to fix each one, plus pretty-print vs minify, comparing versions and handling API keys safely.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Fixlytools"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fixlytools",
+    "url": "https://fixlytools.com"
+  },
+  "mainEntityOfPage": "https://fixlytools.com/guides/how-to-format-and-validate-json"
+}
+  </script>
+  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/image-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600 dark:hover:text-blue-400">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600 dark:hover:text-blue-400">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Generators &amp; Dev</a>
+        <a href="/about" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/image-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Images</a>
+      <a href="/pdf-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">PDF</a>
+      <a href="/text-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Text &amp; Audio</a>
+      <a href="/math-calculators" class="block py-1.5 text-slate-700 dark:text-slate-200">Math &amp; Calculators</a>
+      <a href="/generator-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Generators &amp; Dev</a>
+      <a href="/about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="/contact" class="block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb"><a href="/" class="hover:text-blue-600">Home</a> &gt; <a href="/guides" class="hover:text-blue-600">Guides</a></nav>
+    <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">How to Format, Validate and Fix JSON: Common Errors Explained</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">By the Fixlytools team &middot; Published December 2026</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">JSON is the format most web APIs, configuration files and data exports use to exchange information. It is simple enough to read by eye, but also strict enough that a single misplaced comma makes an entire file unusable. If you have ever pasted a response into a program and received an unhelpful parse error, you already know the problem.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This guide explains the rules, lists the errors that cause most failures with a small fix for each, and covers formatting, minifying, comparing versions and handling sensitive values safely. You can try every example in the <a href="/tools/json-formatter" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">JSON Formatter</a>, which formats, validates and minifies JSON inside your browser.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">What JSON is</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">JSON stands for JavaScript Object Notation. It is plain text that describes data using two structures: objects, which are collections of key and value pairs wrapped in curly braces, and arrays, which are ordered lists wrapped in square brackets. Values can be strings, numbers, true, false, null, or another object or array. Although the syntax came from JavaScript, nearly every programming language can read and write it.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A small valid example looks like this: <code>{"name": "Ana", "age": 31, "skills": ["sql", "python"], "active": true}</code>.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">The core syntax rules</h2><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Keys must be strings in double quotes. Single quotes are not valid.</li><li>String values also use double quotes.</li><li>Items in objects and arrays are separated by commas, with no comma after the last item.</li><li>Comments are not allowed, neither with double slashes nor with slash-star blocks.</li><li>Numbers cannot have leading zeros, and you cannot write NaN or Infinity.</li><li>The literals true, false and null must be lowercase and unquoted.</li></ul><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Ten common errors and how to fix them</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">1. Trailing comma</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{"a": 1, "b": 2,}</code>. Fix: remove the comma after the last item, giving <code>{"a": 1, "b": 2}</code>.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">2. Single quotes</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{'city': 'Leeds'}</code>. Fix: use double quotes, <code>{"city": "Leeds"}</code>.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">3. Unquoted keys</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{city: "Leeds"}</code>. This is valid in JavaScript source code but not in JSON. Fix: <code>{"city": "Leeds"}</code>.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">4. Missing comma between items</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{"a": 1 "b": 2}</code>. Fix: add a comma after the first value. Errors that point to an unexpected string usually mean a comma is missing just before it.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">5. Comments in the file</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">JSON has no comment syntax. Remove the comment, or store the note as a real field such as <code>"note": "checked on Monday"</code>.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">6. Unescaped quotes or line breaks inside strings</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{"quote": "She said "hi""}</code>. Fix: escape the inner quotes with a backslash, <code>{"quote": "She said \"hi\""}</code>. A raw line break inside a string must be written as <code>\n</code>, and a literal backslash as <code>\\</code>.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">7. Mismatched or missing brackets</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Every opening brace or bracket needs its partner. Wrong: <code>{"list": [1, 2, 3}</code>. Fix: close the array before the object, <code>{"list": [1, 2, 3]}</code>. Formatting the file with indentation makes unbalanced nesting easy to spot.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">8. Invalid values such as undefined, NaN or wrong-case literals</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{"a": undefined, "b": True}</code>. Fix: use <code>null</code> for a missing value and lowercase <code>true</code>.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">9. Leading zeros or other invalid numbers</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wrong: <code>{"zip": 02134}</code>. Fix: if the value is an identifier rather than a quantity, quote it as <code>"02134"</code>, which also preserves the zero.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">10. Text before or after the JSON, or an empty file</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A response that begins with a stray word, a byte-order mark or a log line will fail at position zero. Copy only the JSON itself, from the first brace or bracket to the last. Two separate objects pasted one after another are also invalid unless wrapped in an array.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Validating and fixing step by step</h2><ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Paste your JSON into the <a href="/tools/json-formatter" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">JSON Formatter</a>.</li><li>Run validation. If it fails, read the message and note the reported location.</li><li>Look at the character just before the reported position, since a missing comma or quote is often found slightly earlier than the point where the parser gave up.</li><li>Fix one error at a time and validate again, because one mistake can hide others.</li><li>When it passes, format the result so you can read it.</li></ol><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Pretty-print versus minify</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Pretty-printing adds line breaks and indentation so a human can scan nested data. Minifying removes every unnecessary space and line break so the text is as small as possible. Both versions contain exactly the same data, and a parser treats them identically. Use the pretty version when reading, debugging or reviewing, and the minified version when sending data over a network or embedding it in a single line of configuration.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Comparing two versions of JSON</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">When a configuration or API response changes, finding the difference by eye in a long file is unreliable. A good approach is to format both versions the same way first, so that formatting differences do not create noise, then paste them into the <a href="/tools/text-diff" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Text Diff</a> tool, which compares two texts. Added, removed and changed lines then stand out. Keep in mind that a text comparison sees key order, so two objects with the same keys in a different order will still show as different lines.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Handling API keys and tokens safely</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">API responses and config files often contain secrets such as access tokens, passwords or private identifiers. Before pasting data into any online tool, check where the text goes. Some websites send what you paste to their servers. The tools on this site run inside your browser and do not upload your input, which means formatting does not transmit it anywhere. Even so, it is good practice to replace real secrets with placeholders when you share JSON with colleagues, post it in a forum or attach it to a bug report. If you suspect a real key has been exposed, rotate it with the service that issued it.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Base64 and JSON</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">JSON is text, so binary data such as an image cannot go into it directly. A common solution is Base64, which represents bytes using only letters, digits and a few symbols, so the result fits safely inside a JSON string. You will also see Base64 in authentication headers and in the segments of some tokens. The <a href="/tools/base64-encoder-decoder" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Base64 Encoder and Decoder</a> converts text to and from Base64 in your browser. Remember that Base64 is an encoding, not encryption: anyone can decode it, so it does not protect secrets.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A few habits prevent most problems before they start. Generate JSON with a library rather than assembling it by hand from strings, because libraries escape quotes and special characters for you. Keep files in UTF-8 encoding so accented letters and symbols survive. When editing by hand, change one thing at a time and validate straight away, so a new error is always easy to trace. Finally, remember that a file can be valid JSON and still be wrong for your purpose: validation checks syntax only, not whether a field is spelled the way your application expects.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Frequently asked questions</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Why does my JSON work in JavaScript code but fail validation?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">JavaScript object literals allow unquoted keys, single quotes and trailing commas. JSON is stricter, so those shortcuts are rejected.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Can JSON contain comments?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Not in standard JSON. Some tools accept extended formats that allow them, but a strict parser will reject the file, so use a dedicated field if you need notes.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Does minifying change my data?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. It only removes whitespace outside of strings, so the values and structure stay the same.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Is my JSON uploaded when I use the formatter?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. Formatting, validating and minifying all happen in your browser, and no sign-up is needed.</p>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
+        <span class="font-bold text-slate-700 dark:text-slate-200">Fixlytools</span> &copy; 2026. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/about" class="hover:text-blue-600">About Us</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>How to Make a QR Code That Works: What to Put In It and Mistakes | Fixlytools</title>
+  <meta name="description" content="A practical guide to making QR codes that scan reliably: what to encode, size and contrast, quiet zone, static vs dynamic codes, testing and privacy risks.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://fixlytools.com/guides/how-to-make-a-qr-code">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/guides/how-to-make-a-qr-code">
+  <meta property="og:title" content="How to Make a QR Code That Works: What to Put In It and Mistakes">
+  <meta property="og:description" content="A practical guide to making QR codes that scan reliably: what to encode, size and contrast, quiet zone, static vs dynamic codes, testing and privacy risks.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Make a QR Code That Works: What to Put In It and Mistakes">
+  <meta name="twitter:description" content="A practical guide to making QR codes that scan reliably: what to encode, size and contrast, quiet zone, static vs dynamic codes, testing and privacy risks.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Make a QR Code That Works: What to Put In It and Mistakes",
+  "description": "A practical guide to making QR codes that scan reliably: what to encode, size and contrast, quiet zone, static vs dynamic codes, testing and privacy risks.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Fixlytools"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fixlytools",
+    "url": "https://fixlytools.com"
+  },
+  "mainEntityOfPage": "https://fixlytools.com/guides/how-to-make-a-qr-code"
+}
+  </script>
+  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/image-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600 dark:hover:text-blue-400">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600 dark:hover:text-blue-400">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Generators &amp; Dev</a>
+        <a href="/about" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/image-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Images</a>
+      <a href="/pdf-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">PDF</a>
+      <a href="/text-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Text &amp; Audio</a>
+      <a href="/math-calculators" class="block py-1.5 text-slate-700 dark:text-slate-200">Math &amp; Calculators</a>
+      <a href="/generator-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Generators &amp; Dev</a>
+      <a href="/about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="/contact" class="block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb"><a href="/" class="hover:text-blue-600">Home</a> &gt; <a href="/guides" class="hover:text-blue-600">Guides</a></nav>
+    <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">How to Make a QR Code That Works: What to Put In It and Mistakes</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">By the Fixlytools team &middot; Published December 2026</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A QR code looks simple, but a surprising number of them fail in practice. They are printed too small, placed on busy backgrounds, point to a link that no longer works, or reveal more than the creator intended. Most of these problems are easy to prevent if you know what to check before anything goes to print.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This guide covers what you can put in a QR code, how to choose size and colours, how to test properly, and the privacy points worth thinking about. It uses the free <a href="/tools/qr-code-generator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">QR code generator</a>, which runs in your browser, needs no sign-up and does not upload what you type to a server.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">What a QR code actually contains</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A QR code is just a way of storing a short piece of text as a pattern of squares, which a phone camera reads and interprets. The text might be a web address, a plain message, a Wi-Fi login or a contact card. Nothing more complicated is going on. The code itself does not run anything, and the phone decides what to offer to do with the text.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The more text you store, the denser the pattern becomes, with smaller squares that are harder to scan. That single fact explains several of the tips below: keep the content short.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">What to put in your QR code</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">A web address</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This is the most common use. Enter the complete address, including https://, and check that it opens on a phone, not only on your computer. Link to the exact page you want people to land on, and make sure the page works well on a small screen, because almost everyone scanning will be on a phone.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Plain text</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Useful for a short message, a serial number or an instruction. Keep it brief, since long text produces a crowded code.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Wi-Fi details</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Wi-Fi codes use a standard text format that phones recognise, which looks like this: WIFI:T:WPA;S:NetworkName;P:YourPassword;; Enter text in that form as the content. Special characters such as semicolons or colons in a name or password need a backslash in front of them. Test it on a phone before relying on it. Anyone who scans the code can read the password, so consider a separate guest network, and see our guide to <a href="/guides/how-to-create-a-strong-password" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">creating a strong password</a> or use the <a href="/tools/password-generator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">password generator</a> for the guest network.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Contact information</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Phones can read a contact card in the vCard format, which starts with BEGIN:VCARD and lists fields such as name, phone and email. Keep it minimal: a name, one phone number and one email is plenty. Every extra field makes the code denser.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Static versus dynamic QR codes</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This distinction matters more than most people realise. A <strong>static</strong> code stores your content directly in the pattern. It never expires, needs no account and keeps working as long as the destination exists, but you cannot change it after it is printed.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A <strong>dynamic</strong> code stores a short redirect address belonging to a service, which then forwards visitors to your real destination. That lets you change the destination later and often view scan statistics, but it depends on the service staying online and usually on a subscription.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The generator on this site makes static codes that you download as an image. That makes it a good fit for a fixed website, a Wi-Fi login or a contact card, and a poor fit for a poster whose destination you expect to change. If the destination might change, point the code at a page on your own website that you can update.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Size, contrast and the quiet zone</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Three visual factors cause most scanning failures.</p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Contrast.</strong> Use dark squares on a light background. Black on white is the safest. Light-on-dark codes are not read by every scanner, and low-contrast colour pairs such as yellow on white fail often. If you use brand colours, check them with the <a href="/tools/color-picker" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">colour picker</a> and make sure the dark colour is clearly darker than the background.</li><li><strong>Quiet zone.</strong> The empty margin around the code is part of the design. The usual guidance is a margin at least four squares wide. Do not crop it, and do not place text or borders against the edge.</li><li><strong>Size.</strong> Do not stretch the image unevenly or blur it. Download it at a large size and scale it down, rather than enlarging a small file.</li></ul><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Print size versus scanning distance</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A common rule of thumb is that the scanning distance should be about ten times the width of the code. A code 2.5 cm (about 1 inch) wide suits a distance of around 25 cm, such as a business card or a product label. A poster read from 2 metres needs a code roughly 20 cm wide.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Treat 2 cm as a practical minimum for anything handheld, and go larger if the code is dense, printed on a rough surface or likely to be scanned in poor light. If people will scan from across a shop window or a street, test at the real distance rather than guessing.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Test before you print</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Testing is free and takes minutes. Before printing hundreds of leaflets:</p><ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Scan the code on screen with at least two different phones, ideally one iPhone and one Android.</li><li>Print a single copy at the final size on the final paper.</li><li>Scan the printed copy from the intended distance, in the lighting where it will be used.</li><li>Check that the destination loads quickly on mobile data, not only on Wi-Fi.</li><li>Re-check the exact text, since a single mistyped character in a web address gives a perfectly scannable code that leads nowhere.</li></ol><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Also be careful with glossy paper, curved surfaces and reflections, which can defeat otherwise good codes.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Shortened links and privacy</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Shortened links are tempting because they make a less dense code, but they bring risks. The real destination is hidden from the person scanning, which is what scammers exploit, and if the shortening service closes, changes its terms or expires the link, your printed code stops working. If you want a short address, use a short page on your own domain that you control.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Remember also that anything in a QR code can be read by anyone who scans it. Do not encode private information, one-time codes or sensitive links. And as a user, treat unexpected codes on stickers or letters with caution, because a phone preview of the address is worth reading before you open it.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">When a barcode is the better choice</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">QR codes suit links and short pieces of text. For product labels, shelf stock and inventory systems, a traditional linear barcode is often what scanners expect. The <a href="/tools/barcode-generator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">barcode generator</a> is the better starting point for those jobs.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Frequently asked questions</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Do QR codes expire?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A static code does not expire, because the content is built into the pattern. It only stops being useful if the destination, such as a web page, is removed.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Can I change a QR code after printing it?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Not a static one. If you may need to change the destination, point the code at a page you control and update that page, or use a dynamic service.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">What is the smallest size I can print?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">About 2 cm wide for close, handheld scanning, provided the code is not very dense and the contrast is good. Larger is safer.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Is it safe to generate a QR code online?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">In this tool, the code is generated in your browser and the content is not uploaded. In general, avoid putting passwords or private data in any code that others will scan.</p>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
+        <span class="font-bold text-slate-700 dark:text-slate-200">Fixlytools</span> &copy; 2026. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/about" class="hover:text-blue-600">About Us</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+

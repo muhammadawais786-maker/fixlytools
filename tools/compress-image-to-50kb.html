@@ -107,6 +107,7 @@
 ]
   </script>
   <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
@@ -229,6 +230,13 @@
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">For a 50 KB limit the picture is normally brought down to a modest pixel size. That is fine for a face photo or a signature field, but it is not meant for printing. If a form also asks for exact pixel dimensions, set the size first with the <a href="/tools/image-resizer" class="text-blue-600 hover:underline">Image Resizer</a>, then compress it here.</p>
       </div>
 
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">When a 50 KB limit is used, and how to get the best result</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">A 50 KB ceiling is most often set on small fields: the signature box and the passport-style photo on exam registration, job application, scholarship and government portals. At this size you are working with roughly 200 to 400 pixels on the long side for a face photo, and an even smaller strip for a signature. A typical phone photo of 3 MB would need to shrink by about sixty times, which is why this tool reduces the pixel dimensions first and only then adjusts the quality.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">To get a clear result, start from a good original. Crop tightly around the face or signature so no pixels are wasted on empty background, photograph a signature in bright light on plain white paper, and avoid photos taken with heavy filters, because noise and grain use up the small size budget. A signature in dark ink on white compresses very well and can often be well under 20 KB. A face photo with a plain light background is far easier to fit than one with a busy pattern behind it.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">If a form asks for exact dimensions as well, for example 140 by 110 pixels, set the dimensions first with the <a href="/tools/image-resizer" class="text-blue-600 hover:underline">Image Resizer</a> and compress afterwards. Our longer explanation in the guide on <a href="/guides/reduce-image-size-to-100kb" class="text-blue-600 hover:underline">reducing image size</a> covers the general method for any limit.</p>
+      </div>
+
       <div class="ad-slot ad-mid"></div>
 
       <div>
@@ -297,5 +305,6 @@
   <script src="/assets/js/tools/target-compressor.js"></script>
   <script src="/assets/js/tool-video.js" defer></script>
   <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
 </body>
 </html>

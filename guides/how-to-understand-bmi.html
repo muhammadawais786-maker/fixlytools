@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>How to Understand BMI: Formula, Categories and Its Limits | Fixlytools</title>
+  <meta name="description" content="Learn how BMI is calculated in metric and imperial units, what WHO adult categories mean and where BMI falls short. General education, not medical advice.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://fixlytools.com/guides/how-to-understand-bmi">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/guides/how-to-understand-bmi">
+  <meta property="og:title" content="How to Understand BMI: Formula, Categories and Its Limits">
+  <meta property="og:description" content="Learn how BMI is calculated in metric and imperial units, what WHO adult categories mean and where BMI falls short. General education, not medical advice.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Understand BMI: Formula, Categories and Its Limits">
+  <meta name="twitter:description" content="Learn how BMI is calculated in metric and imperial units, what WHO adult categories mean and where BMI falls short. General education, not medical advice.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Understand BMI: Formula, Categories and Its Limits",
+  "description": "Learn how BMI is calculated in metric and imperial units, what WHO adult categories mean and where BMI falls short. General education, not medical advice.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Fixlytools"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fixlytools",
+    "url": "https://fixlytools.com"
+  },
+  "mainEntityOfPage": "https://fixlytools.com/guides/how-to-understand-bmi"
+}
+  </script>
+  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/image-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600 dark:hover:text-blue-400">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600 dark:hover:text-blue-400">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Generators &amp; Dev</a>
+        <a href="/about" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/image-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Images</a>
+      <a href="/pdf-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">PDF</a>
+      <a href="/text-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Text &amp; Audio</a>
+      <a href="/math-calculators" class="block py-1.5 text-slate-700 dark:text-slate-200">Math &amp; Calculators</a>
+      <a href="/generator-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Generators &amp; Dev</a>
+      <a href="/about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="/contact" class="block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb"><a href="/" class="hover:text-blue-600">Home</a> &gt; <a href="/guides" class="hover:text-blue-600">Guides</a></nav>
+    <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">How to Understand BMI: Formula, Categories and Its Limits</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">By the Fixlytools team &middot; Published December 2026</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Body mass index, usually shortened to BMI, is one of the most widely used numbers in health discussions. It is quick to work out and easy to compare, which is why doctors, researchers and public health bodies all use it. It is also frequently misunderstood, either treated as a verdict on someone's health or dismissed as meaningless.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This guide explains how BMI is calculated, how to read the standard adult categories, and where the measure falls short. <strong>It is general education only and not medical advice.</strong> For anything about your own health, speak to a doctor or another qualified professional. If you want to try the arithmetic yourself, the free <a href="/tools/bmi-calculator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">BMI Calculator</a> works in metric or imperial units and runs entirely in your browser, with nothing uploaded and no sign-up.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">What BMI actually measures</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">BMI compares your weight with your height. It is a screening measure, meaning it flags where a person sits on a scale across a population so that further questions can be asked. It does not measure body fat directly, and it does not tell you how healthy your diet, fitness, blood pressure or cholesterol are.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">That distinction is the key to using it sensibly. A BMI is a starting point for a conversation, not a diagnosis.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">The BMI formula: metric and imperial</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">In metric units, BMI is your weight in kilograms divided by your height in metres squared.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><strong>BMI = weight (kg) / height (m) squared</strong>. Written out, that is weight divided by height multiplied by height.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">In imperial units, the same measure uses pounds and inches, with a conversion factor of 703.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><strong>BMI = 703 x weight (lb) / height (in) squared</strong>.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The factor 703 exists only to convert pounds and inches into the same scale as kilograms and metres. If you are mixing systems, for example a weight in pounds and a height in centimetres, convert one of them first. The <a href="/tools/unit-converter" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Unit Converter</a> handles pounds to kilograms, feet and inches to metres, and similar changes.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">A worked example</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Suppose a person weighs 70 kg and is 1.75 m tall.</p><ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Square the height: 1.75 x 1.75 = 3.0625.</li><li>Divide the weight by that number: 70 / 3.0625 = 22.857.</li><li>Round to one decimal place: a BMI of 22.9.</li></ol><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Now the same type of calculation in imperial units. A person weighs 154 lb and is 5 ft 9 in tall, which is 69 inches. The height squared is 69 x 69 = 4,761. Multiply the weight by 703 to get 108,262, then divide by 4,761. The result is about 22.7. The slight difference from the first example is simply because these are two different people, and 154 lb is about 69.9 kg and 69 inches is about 1.753 m, so the numbers are close but not identical.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Because the height is squared, small errors in height matter more than small errors in weight. A 2 cm mistake in height can shift BMI by about half a point, so measure height carefully, without shoes, standing straight.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">The WHO adult categories</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The World Health Organization defines these standard categories for adults:</p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Underweight:</strong> below 18.5</li><li><strong>Healthy weight (normal range):</strong> 18.5 to 24.9</li><li><strong>Overweight:</strong> 25 to 29.9</li><li><strong>Obese:</strong> 30 and above</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">To see what this means in practice, take someone who is 1.75 m tall. A BMI of 18.5 corresponds to about 56.7 kg, and a BMI of 24.9 corresponds to about 76.3 kg. So for that height, the healthy range spans roughly 57 to 76 kg. The category cut-offs are the same for adult men and women, and they apply only to adults.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Categories are bands with arbitrary edges. Someone at 24.9 and someone at 25.0 are not meaningfully different, even though they fall in different bands. Treat the number as a position on a scale rather than a label.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Where BMI falls short</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">It cannot tell muscle from fat</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">BMI uses total weight, and muscle is denser than fat. A heavily muscled athlete may have a BMI in the overweight range with low body fat. In the other direction, an older person who has lost muscle may have a BMI in the healthy range while carrying a high proportion of fat.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">It ignores where fat is stored</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Fat around the abdomen is generally linked to higher health risk than fat stored elsewhere, but BMI cannot see this. Waist circumference is often used alongside BMI for this reason, and a doctor can advise which measurements make sense for you.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Age and sex matter</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Body composition changes with age, and on average women carry a higher percentage of body fat than men at the same BMI. The adult categories do not adjust for either.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Ethnicity can change the picture</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Research has shown that the relationship between BMI and health risk is not identical across ethnic groups. Some health organisations suggest lower thresholds for people of South Asian and certain other backgrounds. If this applies to you, ask your doctor which thresholds are relevant.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Children and teenagers are different</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The adult categories do not apply to children. For people under 18, BMI is interpreted using percentile charts that compare a child with others of the same age and sex, because growth changes what is typical. A paediatrician or school health service can interpret these.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Using BMI sensibly</h2><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Use it as one data point, alongside waist measurement, activity level, diet, family history and blood tests.</li><li>Track your own trend over time rather than fixating on a single reading.</li><li>Measure consistently, using the same scales and the same time of day.</li><li>Do not use BMI to judge other people, and avoid using it as the sole basis for changing your diet or exercise.</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">If you are tracking changes, for instance a drop from 82 kg to 77 kg, the <a href="/tools/percentage-calculator" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Percentage Calculator</a> can express that change as a percentage of the starting weight, and our guide on <a href="/guides/how-to-calculate-percentages" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">how to calculate percentages</a> explains how.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">When to talk to a doctor</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Consider speaking to a doctor or other healthcare professional if your BMI is outside the healthy range and you are concerned, if your weight has changed noticeably without a clear reason, or if you have symptoms, a medical condition or a family history that makes weight a concern. The same applies if you are pregnant, since standard adult BMI categories are not used to judge weight during pregnancy, or if you are thinking about starting a significant diet or exercise programme.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A professional can look at the whole picture, which no online calculator can do. A calculator result should never delay seeking advice.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Frequently asked questions</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Is a BMI in the healthy range always a sign of good health?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. It means your weight is proportionate to your height by this measure only. Diet, activity, blood pressure and many other factors also affect health.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Does the BMI Calculator store my details?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. The calculation runs in your browser and nothing is sent to a server.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Why does BMI use height squared?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Weight does not rise in direct proportion to height, so squaring height gives a measure that is less dependent on how tall a person is.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Can I use adult BMI categories for my child?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. Children are assessed with age- and sex-specific percentile charts, and a healthcare professional should interpret them.</p>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
+        <span class="font-bold text-slate-700 dark:text-slate-200">Fixlytools</span> &copy; 2026. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/about" class="hover:text-blue-600">About Us</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+

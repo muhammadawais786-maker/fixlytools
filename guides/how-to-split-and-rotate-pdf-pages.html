@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>How to Split, Rotate and Remove Pages From a PDF | Fixlytools</title>
+  <meta name="description" content="Learn when to split a PDF, rotate sideways scans or delete pages, how to extract page ranges, keep the original safe and name files, all in your browser.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://fixlytools.com/guides/how-to-split-and-rotate-pdf-pages">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/guides/how-to-split-and-rotate-pdf-pages">
+  <meta property="og:title" content="How to Split, Rotate and Remove Pages From a PDF">
+  <meta property="og:description" content="Learn when to split a PDF, rotate sideways scans or delete pages, how to extract page ranges, keep the original safe and name files, all in your browser.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Split, Rotate and Remove Pages From a PDF">
+  <meta name="twitter:description" content="Learn when to split a PDF, rotate sideways scans or delete pages, how to extract page ranges, keep the original safe and name files, all in your browser.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Split, Rotate and Remove Pages From a PDF",
+  "description": "Learn when to split a PDF, rotate sideways scans or delete pages, how to extract page ranges, keep the original safe and name files, all in your browser.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Fixlytools"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fixlytools",
+    "url": "https://fixlytools.com"
+  },
+  "mainEntityOfPage": "https://fixlytools.com/guides/how-to-split-and-rotate-pdf-pages"
+}
+  </script>
+  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/image-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600 dark:hover:text-blue-400">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600 dark:hover:text-blue-400">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Generators &amp; Dev</a>
+        <a href="/about" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/image-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Images</a>
+      <a href="/pdf-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">PDF</a>
+      <a href="/text-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Text &amp; Audio</a>
+      <a href="/math-calculators" class="block py-1.5 text-slate-700 dark:text-slate-200">Math &amp; Calculators</a>
+      <a href="/generator-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Generators &amp; Dev</a>
+      <a href="/about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="/contact" class="block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb"><a href="/" class="hover:text-blue-600">Home</a> &gt; <a href="/guides" class="hover:text-blue-600">Guides</a></nav>
+    <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">How to Split, Rotate and Remove Pages From a PDF</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">By the Fixlytools team &middot; Published December 2026</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A PDF is easy to open and awkward to change. Sooner or later you receive a 60-page file when you only need pages 12 to 18, a scan that came out sideways, or a document with a blank page or a confidential page that should not go any further. Fixing these problems does not require a full PDF editor. Three small operations cover most cases: splitting, rotating and removing pages.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This guide explains when to use each one, how page ranges work, how to avoid common mistakes, and how to keep your original file safe. You can follow along with the free <a href="/tools/split-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Split PDF</a>, <a href="/tools/rotate-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Rotate PDF</a>, <a href="/tools/remove-pages" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Remove Pages</a> and <a href="/tools/organize-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Organize PDF</a> tools, which run inside your browser using the pdf-lib library. Your file is not uploaded to a server, and no sign-up is needed.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Split, rotate or remove: which one do you need?</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The three operations sound similar but solve different problems, so it helps to pick the right one before you start.</p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Split</strong> when you want to keep only part of a document, or break one large file into several smaller ones. Example: pulling a single chapter out of a report, or separating a combined scan of ten invoices into ten files.</li><li><strong>Rotate</strong> when pages are the right content but the wrong way up. This is the usual fix for a scan that went through a feeder sideways, or a landscape table that was saved in portrait orientation.</li><li><strong>Remove pages</strong> when most of the document is fine and you only want to get rid of a few pages, such as a blank sheet, a cover page, or a page with personal details.</li><li><strong>Organize</strong> when every page is needed but the order is wrong, or when you want to rotate, delete and reorder in a single pass.</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">If you would rather combine files than separate them, the opposite operation is covered in our guide on <a href="/guides/how-to-merge-pdf-files" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">how to merge PDF files</a>.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Extracting a page range</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Extracting means creating a new PDF that contains only the pages you choose. Page ranges are normally written with a hyphen for a continuous block and a comma for separate pages. For example, <em>3-5</em> means pages 3, 4 and 5, while <em>1, 4, 9-11</em> means pages 1, 4, 9, 10 and 11.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">One detail catches many people out: the page number printed on the page is not always the page number in the PDF. If a report has a cover and a contents page before the numbered chapters, the page labelled 1 may actually be the third page in the file. The tool counts pages by their position in the file, so check the thumbnail position rather than the printed number.</p><ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Open the <a href="/tools/split-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Split PDF</a> tool and choose your file.</li><li>Enter the range you want, for example 12-18.</li><li>Run the split and download the result.</li><li>Open the new file and scroll through it to confirm the first and last pages are the ones you expected.</li></ol><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Splitting every N pages</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Some jobs are repetitive rather than selective. If you scanned a stack of two-page forms in one go, you probably want one file per form. Splitting every 2 pages gives you exactly that, and splitting every 1 page gives you a separate file for each page.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This only works cleanly when every item in the batch has the same length. If one document in the stack is three pages long, an every-2-pages split will cut it in the wrong place and every file after it will be misaligned. In that case, extract each range by hand instead, or scan the stack in separate batches by length. Always check the first and last file of the result before you rely on the rest.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Fixing sideways and upside-down pages</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Rotation in a PDF is stored as a page setting. A page can be turned by 90, 180 or 270 degrees, clockwise, without changing the text or images on it. A scan that opens sideways usually needs a 90-degree turn in one direction or the other, and an upside-down page needs 180 degrees.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Pay attention to whether you are rotating the whole file or only specific pages. A mixed document, such as a portrait letter with one landscape spreadsheet page, should have only that one page rotated. If you turn everything, you simply move the problem to the other pages. The <a href="/tools/rotate-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Rotate PDF</a> tool lets you preview the pages so you can see the result before you download.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">After rotating, check any pages with text near the edges. Rotating changes how the page is displayed, not the shape of the page itself, so a correctly oriented page will fill the screen as you expect.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Deleting blank, duplicate or confidential pages</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Removing pages is the right choice when the unwanted pages are few. Typical examples are blank pages that appear in double-sided scans, a duplicated page from a feeder jam, or an attachment page you are not allowed to share.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Be careful with confidential material. Deleting a whole page with <a href="/tools/remove-pages" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Remove Pages</a> removes that page from the new file entirely, which is the dependable approach when the page itself should not be there. If instead you only need to hide a few lines of text on a page you are keeping, deleting the page is not the answer, and covering text with a black box in a viewer may leave the underlying text intact. For that situation you need a redaction tool, not page removal.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Whatever you remove, open the result and read it from the start before sending it. Check that the page you meant to delete is gone and, just as important, that a page you needed is still there.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Getting the page order right</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Scans do not always come out in reading order. Double-sided stacks put the front and back in the wrong sequence, and documents assembled from several sources may be out of order. The <a href="/tools/organize-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Organize PDF</a> tool shows page thumbnails so you can drag pages into place, rotate individual pages and delete the ones you do not need in a single session. It is often quicker than running three separate tools one after another.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">If you are combining parts from several files, a sensible workflow is to organise each file first, then use <a href="/tools/merge-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Merge PDF</a> to join them, and give the final file a clear name.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Keeping the original, naming files and quality</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Each of these tools creates a new file and leaves your original on your computer unchanged. Even so, it is good practice to keep the original until you have checked the output, especially for official documents you may need again in full.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A consistent naming habit saves time later. Include what the file is and what you did to it, for example <em>lease-agreement-pages-3-6.pdf</em> or <em>scan-2024-rotated.pdf</em>. Avoid names like <em>final</em> or <em>final2</em>, which stop meaning anything within a week.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">On quality: splitting, rotating and removing pages do not re-compress your content. The tools copy the existing pages into the new file rather than redrawing them, so text stays sharp and images keep their original resolution. File size usually drops only because there are fewer pages. If your goal is a smaller file rather than fewer pages, that is a different job, covered in our guide on <a href="/guides/compress-pdf-without-losing-quality" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">compressing a PDF without losing quality</a>.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Privacy is also worth a mention. Because the work happens in your browser, the document stays on your device while you edit it, which matters for contracts, ID scans and similar files.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Frequently asked questions</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Does splitting a PDF reduce its quality?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. The pages are copied into the new files without being re-compressed, so the text and images look the same as in the original.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Can I undo a change after downloading the new file?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The tools do not alter your original, so you can always go back to it and try again with different settings. This is why keeping the original file is worth the small amount of disk space.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Why did the wrong pages come out of my split?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Usually the printed page numbers differ from the position of the page in the file. Count from the first page of the PDF, including any cover or unnumbered pages, and check the thumbnails.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Can I rotate just one page?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Yes. Select only the page that needs turning, leave the others as they are, and preview the result before downloading.</p>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
+        <span class="font-bold text-slate-700 dark:text-slate-200">Fixlytools</span> &copy; 2026. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/about" class="hover:text-blue-600">About Us</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+

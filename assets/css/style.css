@@ -335,3 +335,10 @@ html.dark { background-color: #0f172a; }
 .ocr-seltext{margin-bottom:8px;padding:10px 14px;border-radius:14px;background:#eff6ff;color:#1e293b;font-size:15px;line-height:1.45;white-space:pre-wrap;max-height:7.5em;overflow:auto;border:1px solid #bfdbfe}
 .dark .ocr-seltext{background:#172554;color:#e2e8f0;border-color:#1e40af}
 .ocr-seltext.hidden{display:none}
+
+.overflow-x-auto{overflow-x:auto}
+.min-w-0{min-width:0}
+.shrink-0{flex-shrink:0}
+#tenure-type{max-width:42%}
+
+article p,article li{overflow-wrap:anywhere}

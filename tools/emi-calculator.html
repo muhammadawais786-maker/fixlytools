@@ -48,6 +48,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
   </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
@@ -113,8 +114,8 @@
             </label>
             <div class="flex gap-2">
               <input type="number" id="loan-tenure" value="5" min="1" 
-                class="flex-1 px-4 py-2.5 border rounded-xl dark:bg-slate-700 dark:border-slate-600 font-semibold text-slate-900 dark:text-white">
-              <select id="tenure-type" class="px-3 py-2.5 border rounded-xl dark:bg-slate-700 text-sm font-semibold">
+                class="flex-1 min-w-0 px-4 py-2.5 border rounded-xl dark:bg-slate-700 dark:border-slate-600 font-semibold text-slate-900 dark:text-white">
+              <select id="tenure-type" class="shrink-0 px-3 py-2.5 border rounded-xl dark:bg-slate-700 text-sm font-semibold">
                 <option value="years" selected>Years</option>
                 <option value="months">Months</option>
               </select>
@@ -250,6 +251,7 @@
   <script src="/assets/js/tools/emi-calculator.js"></script>
   <script src="/assets/js/tool-video.js" defer></script>
   <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
 </body>
 </html>
 

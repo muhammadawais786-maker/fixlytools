@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>How to Extract Text From an Image (OCR) and Copy It | Fixlytools</title>
+  <meta name="description" content="Turn a photo or screenshot into editable text with free browser OCR. Learn how it works, get clean results, copy tables to Excel and know its limits.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://fixlytools.com/guides/how-to-extract-text-from-an-image">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/guides/how-to-extract-text-from-an-image">
+  <meta property="og:title" content="How to Extract Text From an Image (OCR) and Copy It">
+  <meta property="og:description" content="Turn a photo or screenshot into editable text with free browser OCR. Learn how it works, get clean results, copy tables to Excel and know its limits.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Extract Text From an Image (OCR) and Copy It">
+  <meta name="twitter:description" content="Turn a photo or screenshot into editable text with free browser OCR. Learn how it works, get clean results, copy tables to Excel and know its limits.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Extract Text From an Image (OCR) and Copy It",
+  "description": "Turn a photo or screenshot into editable text with free browser OCR. Learn how it works, get clean results, copy tables to Excel and know its limits.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Fixlytools"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fixlytools",
+    "url": "https://fixlytools.com"
+  },
+  "mainEntityOfPage": "https://fixlytools.com/guides/how-to-extract-text-from-an-image"
+}
+  </script>
+  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+        <span>Fixlytools</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/image-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600 dark:hover:text-blue-400">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600 dark:hover:text-blue-400">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600 dark:hover:text-blue-400">Generators &amp; Dev</a>
+        <a href="/about" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+        <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/image-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Images</a>
+      <a href="/pdf-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">PDF</a>
+      <a href="/text-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Text &amp; Audio</a>
+      <a href="/math-calculators" class="block py-1.5 text-slate-700 dark:text-slate-200">Math &amp; Calculators</a>
+      <a href="/generator-tools" class="block py-1.5 text-slate-700 dark:text-slate-200">Generators &amp; Dev</a>
+      <a href="/about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="/contact" class="block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb"><a href="/" class="hover:text-blue-600">Home</a> &gt; <a href="/guides" class="hover:text-blue-600">Guides</a></nav>
+    <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">How to Extract Text From an Image (OCR) and Copy It</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">By the Fixlytools team &middot; Published December 2026</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">You photograph a page from a book, screenshot a chat or receive a scanned letter, and then you need the words as real, editable text. Retyping is slow and error-prone. Optical character recognition, usually shortened to OCR, does the reading for you: it looks at the picture, works out which letters are there and gives you text you can copy, edit and search.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This guide explains how to extract text from an image with the free <a href="/tools/image-to-text" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Image to Text</a> tool, how OCR works in plain language, what makes a photo easy for it to read, how to copy a table into Excel, and where OCR genuinely struggles so you are not surprised by the results.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">How OCR works, in plain language</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">To a computer, a photo of a page is only a grid of coloured dots. OCR software first cleans the picture, turning it into black and white so that dark text stands out from the background. It then finds lines of text, splits them into words and characters, and compares each shape against what it has learned about letters. Finally it uses knowledge of language, such as common words and spellings, to correct doubtful guesses. If a shape could be an "l", a "1" or an "I", surrounding letters help it decide.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">The Image to Text tool uses Tesseract, a widely used open-source OCR engine, running in your browser. Because the whole process runs on your device, the image is not sent to a server. The current version recognises English.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Step by step: from image to copied text</h2><ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li>Open the <a href="/tools/image-to-text" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Image to Text</a> page and choose an image from your device, or drop it in. Common formats such as JPG and PNG work, including screenshots.</li><li>Wait while the text is recognised. This takes a few seconds for a clear single page and longer for large or busy images.</li><li>Read the result next to the image. Tap and drag across words on the picture to select them, in the same way you would in Google Lens. A floating bar appears with Copy, Translate and Search options.</li><li>Copy what you need, or download the whole result as a .txt file.</li><li>Proofread. Even good OCR makes occasional mistakes, so check numbers, names and email addresses against the original.</li></ol><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Selecting individual words is handy when you only want a phone number from a poster or one paragraph from a long page, because you avoid copying everything and cleaning it up.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">What makes a photo OCR-friendly</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Accuracy depends far more on the image than on the software. A clean, sharp photo of black text on a white page can be recognised almost perfectly, while a dim, blurry shot of the same page may come out as nonsense. These habits make the biggest difference:</p><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Even lighting.</strong> Shadows across the page and glare from a lamp or window both hide letters. Daylight from the side, or a diffuse light, works well.</li><li><strong>Enough resolution.</strong> As a rough guide, the characters should be at least around 20 to 30 pixels tall. A modern phone camera held a sensible distance from an A4 page is usually plenty. Zooming in digitally does not add detail.</li><li><strong>A straight angle.</strong> Hold the camera directly above the page. A tilted shot makes lines slope and letters stretch, which confuses the recogniser.</li><li><strong>Good contrast.</strong> Dark text on a light background is best. Light grey text on white, or text over a busy photo, is much harder.</li><li><strong>Focus.</strong> Tap the screen to focus before shooting, and rest your elbows on the table to avoid shake.</li><li><strong>Tight cropping.</strong> Remove irrelevant background. If you only need one column, cropping the image first is worth doing.</li></ul><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Screenshots and digital images</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Screenshots are the easiest input, because the text is already crisp and perfectly straight. A screenshot of a web page, error message or chat usually gives excellent results. The main trap is size: a screenshot of a whole screen in which the text is tiny may be less readable than you expect. If text looks small in the image, take the screenshot at higher zoom, or capture just the section you need.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Copying tables to Excel or CSV</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A table is more than text: the value of the information lies in which column and row each cell belongs to. When the tool detects a table in your image, you can export it to Excel (.xlsx) or CSV instead of pasting a jumble of text. Open the file in Excel, Google Sheets or Numbers and check it.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Treat the result as a head start rather than a finished spreadsheet. Check that numbers have not been misread (a 5 for an S, or a missing decimal point), and that merged cells or multi-line headings landed in the right place. A clear image with visible gridlines generally gives the best table structure.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Scanned PDFs and other starting points</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">If your source is a PDF rather than a photo, try the <a href="/tools/pdf-to-text" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">PDF to Text</a> tool. A PDF that was created digitally already contains text and can often be extracted directly, while a scanned PDF is just a picture of a page and needs recognition. If you have paper documents, the <a href="/tools/scan-to-pdf" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Scan to PDF</a> tool turns phone photos into a PDF, which is a tidy way to capture a multi-page document before you extract text from it.</p><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Need the text in another language? After copying, the floating bar offers Translate, and the separate <a href="/tools/translate" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-700">Translate</a> tool is available for longer passages. Remember that the recognition step itself is currently English, so translate after you have extracted the English text.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Where OCR still struggles</h2><ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed mb-4"><li><strong>Handwriting.</strong> Neat printed capitals sometimes work, but ordinary cursive handwriting is unreliable in nearly all OCR systems, this one included. Expect to retype it.</li><li><strong>Very small text.</strong> Fine print on packaging or a photo taken from far away will not have enough pixels per letter.</li><li><strong>Other languages and scripts.</strong> The current OCR is English. Accented European characters may be misread, and languages with different alphabets, such as Arabic, Chinese or Hindi, are not supported.</li><li><strong>Decorative fonts and stylised logos.</strong> Script fonts, text on curved surfaces and text over patterned backgrounds often fail.</li><li><strong>Complex layouts.</strong> Newspaper columns, sidebars and text wrapped around images can come out in a confusing order. Select one block at a time.</li></ul><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">A useful rule: if you can read the text comfortably on your screen without zooming, there is a good chance OCR can too. If you are squinting, retake the photo.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Privacy when extracting text</h2><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Images of receipts, letters, IDs and screenshots of private conversations are sensitive. The Image to Text tool recognises the text in your browser, so the image stays on your device, and there is no sign-up. That said, once you copy text into an email, chat or cloud document, you are the one deciding where it goes. Delete downloaded files you no longer need.</p><h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-3">Frequently asked questions</h2><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Why is my extracted text full of strange characters?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">This is nearly always an image problem: blur, low light, shadows or a tilted angle. Retake the photo in better light, hold the camera straight and crop out the background.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Can I extract text from a screenshot?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Yes. Screenshots usually give some of the best results because the text is sharp and straight. Make sure the text is not tiny in the original capture.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Does it work on handwriting?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Not reliably. The tool is designed for printed English text. Clear, separated block capitals may work sometimes, but joined-up handwriting generally will not.</p><h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6 mb-2">Is the image uploaded anywhere?</h3><p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">No. Recognition runs inside your browser, so the image is not uploaded to a server.</p>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench text-blue-600"></i>
+        <span class="font-bold text-slate-700 dark:text-slate-200">Fixlytools</span> &copy; 2026. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/about" class="hover:text-blue-600">About Us</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+
