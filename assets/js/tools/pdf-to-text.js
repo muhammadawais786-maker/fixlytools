@@ -1,6 +1,6 @@
 // Fixlytools - PDF to Markdown / Text (reads the text layer with pdf.js and guesses headings, lists and paragraphs)
 
-const PMD_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const PMD_WORKER_URL = '/assets/vendor/pdfjs/pdf.worker.min.js';
 const PMD_BULLET_RE = /^\s*[\u2022\u25CF\u25AA\u25E6\u2023\u2219\u00B7\u25AB\u25A0\u25A1\-\u2013\u2014*]\s+/;
 const PMD_NUM_RE = /^\s*(\d{1,3})[.)]\s+/;
 

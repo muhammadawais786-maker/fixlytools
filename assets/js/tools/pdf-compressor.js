@@ -25,7 +25,7 @@ function pcLoadPdfJs() {
   return new Promise((resolve, reject) => {
     if (typeof pdfjsLib !== 'undefined') { resolve(); return; }
     const sc = document.createElement('script');
-    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    sc.src = '/assets/vendor/pdfjs/pdf.min.js';
     sc.onload = () => (typeof pdfjsLib !== 'undefined' ? resolve() : reject(new Error('pdfjs missing')));
     sc.onerror = () => reject(new Error('pdfjs failed to load'));
     document.head.appendChild(sc);
@@ -35,7 +35,7 @@ function pcLoadPdfJs() {
 // Estimates the compressed size by rendering a few sample pages (first, middle, last) at the given level.
 async function pcEstimate(arrayBuffer, level) {
   await pcLoadPdfJs();
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
   const src = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)) }).promise;
   const n = src.numPages;
   const picks = Array.from(new Set([1, Math.ceil(n / 2), n]));
@@ -63,7 +63,7 @@ async function pcEstimate(arrayBuffer, level) {
 // Re-builds the PDF with every page as a JPEG. onProgress(done, total) is called after each page.
 async function pcRasterCompress(arrayBuffer, level, onProgress) {
   await pcLoadPdfJs();
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
   const src = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
   const out = await PDFLib.PDFDocument.create();
   for (let i = 1; i <= src.numPages; i++) {
@@ -89,8 +89,32 @@ async function pcRasterCompress(arrayBuffer, level, onProgress) {
   return out.save({ useObjectStreams: true });
 }
 
+// Finds the best slider setting that fits under a target size: a quick search with sample-page estimates,
+// then real compressions that are checked against the target (up to 4 tries).
+async function pcFitTarget(arrayBuffer, targetBytes, onStatus) {
+  let lo = 1, hi = 100, best = 1;
+  for (let i = 0; i < 6; i++) {
+    const mid = Math.round((lo + hi) / 2);
+    onStatus('Finding the best quality for your size...');
+    const est = await pcEstimate(arrayBuffer, pcLevelFromSlider(mid));
+    if (est <= targetBytes * 0.92) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+    if (lo > hi) break;
+  }
+  let v = best, smallest = null, tries = 0;
+  while (tries < 4) {
+    tries++;
+    onStatus('Compressing (try ' + tries + ')...');
+    const bytes = await pcRasterCompress(arrayBuffer, pcLevelFromSlider(v), null);
+    if (!smallest || bytes.length < smallest.length) smallest = bytes;
+    if (bytes.length <= targetBytes) return { bytes: bytes, reached: true };
+    if (v <= 1) break;
+    v = Math.max(1, Math.floor(v * Math.max(0.3, Math.min(0.85, targetBytes / bytes.length))));
+  }
+  return { bytes: smallest, reached: smallest.length <= targetBytes };
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { PC_LEVELS, pcScaleFor, pcLevelFromSlider };
+  module.exports = { PC_LEVELS, pcScaleFor, pcLevelFromSlider, pcFitTarget };
 }
 
 if (typeof document !== 'undefined') {
@@ -135,7 +159,19 @@ if (typeof document !== 'undefined') {
       }
     }
     function scheduleEstimate() { clearTimeout(estTimer); estTimer = setTimeout(updateEstimate, 450); }
+    const targetPanel = document.getElementById('target-panel');
+    const targetValue = document.getElementById('target-value');
+    const targetUnit = document.getElementById('target-unit');
+    function targetBytes() {
+      const n = parseFloat(targetValue.value);
+      return n > 0 ? Math.round(n * (targetUnit.value === 'mb' ? 1048576 : 1024)) : 0;
+    }
+    targetPanel.querySelectorAll('.kb-chip').forEach((b) => b.addEventListener('click', () => {
+      const kb = +b.dataset.kb;
+      if (kb >= 1024) { targetUnit.value = 'mb'; targetValue.value = kb / 1024; } else { targetUnit.value = 'kb'; targetValue.value = kb; }
+    }));
     levelSelect.addEventListener('change', () => {
+      targetPanel.classList.toggle('hidden', levelSelect.value !== 'target');
       customPanel.classList.toggle('hidden', levelSelect.value !== 'custom');
       if (levelSelect.value === 'custom') scheduleEstimate();
     });
@@ -175,8 +211,16 @@ if (typeof document !== 'undefined') {
         const arrayBuffer = await currentFile.arrayBuffer();
         const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);   // fails (as it should) for password-protected files
         let optimizedBytes;
-        const level = currentLevel();
-        if (level) {
+        const level = levelSelect.value === 'target' ? { target: true } : currentLevel();
+        let targetNote = '';
+        if (level && level.target) {
+          const tb = targetBytes();
+          if (!tb) { showToast('Please type the size you want, for example 200 KB.', 'warning'); return; }
+          if (currentFile.size <= tb) { showToast('Your PDF is already smaller than ' + formatBytes(tb) + '.', 'warning'); return; }
+          const r = await pcFitTarget(arrayBuffer, tb, (m) => { compressBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + m; });
+          optimizedBytes = r.bytes;
+          targetNote = r.reached ? 'Done: the PDF is under ' + formatBytes(tb) + '.' : 'The smallest result is ' + formatBytes(r.bytes.length) + ', which is above your target of ' + formatBytes(tb) + '. This PDF cannot be made that small with this tool.';
+        } else if (level) {
           optimizedBytes = await pcRasterCompress(arrayBuffer, level, (done, total) => {
             compressBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Compressing page ${done} of ${total}...`;
           });
@@ -189,7 +233,7 @@ if (typeof document !== 'undefined') {
           resultBlob = new Blob([optimizedBytes], { type: 'application/pdf' });
           const pct = Math.round(((currentFile.size - resultBlob.size) / currentFile.size) * 100);
           savingsText.textContent = pct > 0 ? `-${pct}% Saved` : 'Slightly smaller';
-          message = level ? 'PDF compressed. Note: text in this version is part of the page image.' : 'PDF optimized successfully!';
+          message = targetNote ? targetNote + ' Text is now part of the page image.' : (level ? 'PDF compressed. Note: text in this version is part of the page image.' : 'PDF optimized successfully!');
         } else {
           // the re-packed file would be bigger: give the original back untouched
           resultBlob = currentFile;

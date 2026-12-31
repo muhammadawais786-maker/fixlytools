@@ -33,7 +33,7 @@
   <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/tailwind.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/mega-menu.css">
   <link rel="stylesheet" href="/assets/css/consent.css">
 </head>
@@ -86,7 +86,7 @@
       <section class="mb-8">
         <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">1. Overview &amp; Client-Side Privacy Guarantee</h2>
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-          At <strong>Fixlytools</strong> (accessible from <a href="https://fixlytools.com" class="text-blue-600 underline">fixlytools.com</a>), your privacy is our highest priority. All tools on this website operate <strong>entirely on the client side</strong> — meaning inside your own browser, with no server involvement — with one exception: the online modes of the <a href="/tools/translate" class="text-blue-600 underline">Translate</a> tool, explained below.
+          At <strong>Fixlytools</strong> (accessible from <a href="https://fixlytools.com" class="text-blue-600 underline">fixlytools.com</a>), your privacy is our highest priority. All tools on this website operate <strong>entirely on the client side</strong> — meaning inside your own browser, with no server involvement — with one exception: the online <a href="/tools/translate" class="text-blue-600 underline">Translate</a> mode and the AI text tools (<a href="/tools/ai-summarizer" class="text-blue-600 underline">AI Summarizer</a>, <a href="/tools/ai-rewriter" class="text-blue-600 underline">AI Rewriter</a> and <a href="/tools/translate-pdf" class="text-blue-600 underline">Translate PDF</a>), explained below.
         </p>
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
           When you compress an image, merge a PDF, format JSON, or use any other tool, all processing happens directly inside your web browser using HTML5 Canvas, WebAssembly, and JavaScript. <strong>Your files, documents, and data are never transmitted to, inspected by, or stored on any external servers or cloud storage.</strong>
@@ -94,9 +94,12 @@
       </section>
 
       <section class="mb-8">
-        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">Translate Tool: Text Sent to Third Parties</h2>
+        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">Translate and AI Text Tools: Text Sent to Third Parties</h2>
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
           When text is translated in an <strong>online mode</strong> (automatically after you type or paste), the text is sent to <strong>Cloudflare Workers AI</strong> (through our own /api/translate endpoint) or, if we have enabled it, to <strong>Google Cloud Translation</strong>, and, if those are unavailable, to the <strong>MyMemory</strong> translation service (api.mymemory.translated.net). The text is sent only to be translated; Fixlytools does not store it, and your files, name or account are not sent. These services have their own privacy policies. Please do not enter passwords, financial details or other confidential text in the online modes.
+        </p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+          The <strong>AI Summarizer</strong>, <strong>AI Rewriter</strong> and <strong>Translate PDF</strong> tools also need a server. For these tools the text that you paste, or that your browser reads out of a PDF, is sent through our own /api/ai or /api/translate endpoint to <strong>Cloudflare Workers AI</strong> (and, for translation, possibly Google Cloud Translation) so that a language model can summarize, rewrite or translate it. The PDF file itself is not uploaded, only its text. Fixlytools does not store or log this text. Cloudflare and Google process it under their own privacy policies. Please do not use these tools for passwords, financial or medical details or other confidential material.
         </p>
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
           In desktop Chrome or Edge you can choose the <strong>On this device</strong> mode. The browser downloads a language pack once and then translates locally, so the text is not sent anywhere. Nothing is uploaded when you use any other Fixlytools tool.

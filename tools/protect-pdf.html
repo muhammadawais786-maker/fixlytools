@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Protect PDF - Add a Password to a PDF Free | Fixlytools</title>
+  <meta name="description" content="Add a password to a PDF online for free. AES 128-bit encryption, choose print, copy and edit permissions. Runs in your browser, files are never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/protect-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/protect-pdf">
+  <meta property="og:title" content="Protect PDF - Add a Password to a PDF Free | Fixlytools">
+  <meta property="og:description" content="Add a password to a PDF online for free. AES 128-bit encryption, choose print, copy and edit permissions. Runs in your browser, files are never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Protect PDF - Add a Password to a PDF Free | Fixlytools">
+  <meta name="twitter:description" content="Add a password to a PDF online for free. AES 128-bit encryption, choose print, copy and edit permissions. Runs in your browser, files are never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Protect PDF with a Password",
+      "item": "https://fixlytools.com/tools/protect-pdf"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Protect PDF",
+  "url": "https://fixlytools.com/tools/protect-pdf",
+  "description": "Add a password to a PDF online for free. AES 128-bit encryption, choose print, copy and edit permissions. Runs in your browser, files are never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How strong is the protection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The PDF is encrypted with AES 128-bit encryption, the standard used by most PDF programs. Without the password the content cannot be read. A short or common password can still be guessed, so use a long password that mixes words, numbers and symbols."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I forget the password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We cannot recover it. The password is never sent to us or stored, so nobody can reset it for you. Keep the password in a safe place, and keep an unprotected copy of the original file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the permissions really stop people from copying or editing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only partly. Permissions are a request that PDF programs follow, but some tools ignore them. The password to open the file is the real protection. Use the permissions for polite limits and the password to keep the file private."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the owner password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a second password that controls the permissions. If you leave it empty, the tool creates a random one that no one knows. Set your own if you want to be able to change the permissions later in a PDF program."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the protected PDF open on my phone and in the browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AES 128-bit protected PDFs open in Adobe Reader, Chrome, Edge, Firefox, Safari, Preview and the PDF viewers on Android and iPhone. They ask for the password when opened."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Urdu, Arabic or emoji in the password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Please use English letters, numbers and common symbols. Other characters are handled differently by different PDF programs and your file might not open when you need it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it change my pages, pictures or fonts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only the protection is added. The pages, text and pictures stay the same. The tool saves a new file and leaves your original untouched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is locked inside your browser and never leaves your device. The password is not sent anywhere either. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Protect PDF with a Password</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Protect PDF with a Password</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Lock your PDF with a password so only the right people can open it.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF to protect</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF document</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to protect</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change PDF
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div>
+            <label for="pp-pw" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Password to open the PDF</label>
+            <input type="password" id="pp-pw" class="rmpg-input" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+          </div>
+          <div>
+            <label for="pp-pw2" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Type the password again</label>
+            <input type="password" id="pp-pw2" class="rmpg-input" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+          </div>
+          <div>
+            <label for="pp-owner" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Owner password <span class="font-normal text-slate-500">(optional)</span></label>
+            <input type="password" id="pp-owner" class="rmpg-input" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+            <p class="text-xs text-slate-500 mt-1.5">Used to change the permissions below. If you leave it empty, a random one is created and nobody will know it.</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">What people may do after opening it</p>
+            <label class="rmpg-check"><input type="checkbox" id="pp-print" checked> <span>Print the document</span></label>
+            <label class="rmpg-check"><input type="checkbox" id="pp-copy"> <span>Copy text and pictures</span></label>
+            <label class="rmpg-check"><input type="checkbox" id="pp-edit"> <span>Edit pages, fill forms and add notes</span></label>
+          </div>
+          <label class="rmpg-check"><input type="checkbox" id="pp-show"> <span>Show the passwords</span></label>
+          <p id="pp-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="pp-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-lock"></i> Protect PDF &amp; Download
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">A password keeps a PDF private even if the file is forwarded or lost. Fixlytools locks your PDF with AES 128-bit encryption right in your browser, so neither the file nor the password is ever uploaded.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload Your PDF:</strong> Click "Choose PDF File" or drag a PDF onto the box. The tool shows the file name, size and number of pages.</li>
+        <li><strong>Set the Password:</strong> Type the password you want and type it again to avoid mistakes. Tick "Show the passwords" to check what you typed.</li>
+        <li><strong>Choose What Is Allowed:</strong> Decide whether people who open the file may print, copy or edit it. Leave copying and editing off to keep the file as it is.</li>
+        <li><strong>Protect and Download:</strong> Click "Protect PDF &amp; Download". Open the new file to make sure it asks for your password, then keep the password safe.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>AES 128-bit Encryption:</strong> The standard protection used by most PDF programs, supported by all modern PDF viewers.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Open Password:</strong> Nobody can read the PDF without the password you set.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Permissions:</strong> Choose whether printing, copying and editing are allowed.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Owner Password:</strong> Set a separate password for the permissions, or let the tool create a random one.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> The password and the file never leave your device. No account and no upload.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Why Protect a PDF With a Password</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Many PDF files carry private information: bank statements, ID copies, contracts, results, medical letters or business offers. When you send such a file by email or a chat app, it can be opened by anyone who gets hold of it. A password makes sure that only the person who knows it can read the file, even if the message is forwarded or the phone is lost.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">This tool locks your PDF with AES 128-bit encryption. You choose the password, and you can also decide whether people who open the file may print, copy or edit it. Tell the receiver the password in a different message from the file, for example by phone or in a separate chat, because sending both together removes most of the protection.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">A good password is long, for example three or four unrelated words with a number, and is not used anywhere else. Avoid birthdays, phone numbers and names. We cannot reset a forgotten password, because we never see it, so write it down somewhere safe and keep an unprotected copy of the file.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">Later you can remove the password with <a href="/tools/unlock-pdf" class="text-blue-600 hover:underline">Unlock PDF</a>. To hide parts of a document permanently before sharing, use <a href="/tools/redact-pdf" class="text-blue-600 hover:underline">Redact PDF</a>, and to mark a file as yours, try <a href="/tools/add-watermark-to-pdf" class="text-blue-600 hover:underline">Add Watermark to PDF</a>.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How strong is the protection?</h3>
+          <p>The PDF is encrypted with AES 128-bit encryption, the standard used by most PDF programs. Without the password the content cannot be read. A short or common password can still be guessed, so use a long password that mixes words, numbers and symbols.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What happens if I forget the password?</h3>
+          <p>We cannot recover it. The password is never sent to us or stored, so nobody can reset it for you. Keep the password in a safe place, and keep an unprotected copy of the original file.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Do the permissions really stop people from copying or editing?</h3>
+          <p>Only partly. Permissions are a request that PDF programs follow, but some tools ignore them. The password to open the file is the real protection. Use the permissions for polite limits and the password to keep the file private.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is the owner password?</h3>
+          <p>It is a second password that controls the permissions. If you leave it empty, the tool creates a random one that no one knows. Set your own if you want to be able to change the permissions later in a PDF program.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will the protected PDF open on my phone and in the browser?</h3>
+          <p>Yes. AES 128-bit protected PDFs open in Adobe Reader, Chrome, Edge, Firefox, Safari, Preview and the PDF viewers on Android and iPhone. They ask for the password when opened.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I use Urdu, Arabic or emoji in the password?</h3>
+          <p>Please use English letters, numbers and common symbols. Other characters are handled differently by different PDF programs and your file might not open when you need it.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it change my pages, pictures or fonts?</h3>
+          <p>No. Only the protection is added. The pages, text and pictures stay the same. The tool saves a new file and leaves your original untouched.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PDF uploaded anywhere?</h3>
+          <p>No. The file is locked inside your browser and never leaves your device. The password is not sent anywhere either. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/unlock-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-lock-open text-blue-500"></i> Unlock PDF</a>
+        <a href="/tools/redact-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-eraser text-blue-500"></i> Redact PDF</a>
+        <a href="/tools/add-watermark-to-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-droplet text-blue-500"></i> Add Watermark</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/pdf-crypto.js"></script>
+  <script src="/assets/js/tools/protect-pdf.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

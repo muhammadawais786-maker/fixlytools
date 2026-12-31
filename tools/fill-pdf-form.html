@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Fill PDF Form - Fill in PDF Forms Online Free | Fixlytools</title>
+  <meta name="description" content="Fill in PDF forms online for free. Type in text boxes, tick check boxes and choose from lists, then save. Runs in your browser, files are never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/fill-pdf-form">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/fill-pdf-form">
+  <meta property="og:title" content="Fill PDF Form - Fill in PDF Forms Online Free | Fixlytools">
+  <meta property="og:description" content="Fill in PDF forms online for free. Type in text boxes, tick check boxes and choose from lists, then save. Runs in your browser, files are never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fill PDF Form - Fill in PDF Forms Online Free | Fixlytools">
+  <meta name="twitter:description" content="Fill in PDF forms online for free. Type in text boxes, tick check boxes and choose from lists, then save. Runs in your browser, files are never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Fill PDF Form Online",
+      "item": "https://fixlytools.com/tools/fill-pdf-form"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fill PDF Form",
+  "url": "https://fixlytools.com/tools/fill-pdf-form",
+  "description": "Fill in PDF forms online for free. Type in text boxes, tick check boxes and choose from lists, then save. Runs in your browser, files are never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which PDFs can I fill with this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDFs that contain real form fields (AcroForm): text boxes, check boxes, radio buttons and drop-down lists. Many government, school, bank and job forms are made this way. The tool shows how many fillable fields it found."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My PDF has no fillable fields. What can I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some PDFs only look like forms, for example scanned paper forms. They have no fields, so the tool cannot list them. Use Edit PDF to type text on top of the page instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"make the answers permanent\" do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It flattens the form: your answers become part of the page and can no longer be changed in a PDF program. Use it before you send the file if you want to lock what you wrote. Leave it off if you want to edit the answers again later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type Urdu, Arabic or other languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not into the form fields. Form fields use a standard font that only supports English and similar Latin letters. For other languages, place the text on the page with Edit PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are signature fields supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Signature and button fields are not shown. To sign a document, use Sign PDF after you finish filling it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some fields missing from the list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some forms use XFA, an older Adobe form format that only Adobe Acrobat can fill. Fields of that kind cannot be read by this tool. Most forms use standard fields and work fine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my answers show in every PDF viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tool writes the answers and builds the field appearance, so they show in Adobe Reader, Chrome, Edge, Safari, Preview and phone viewers. Flattening gives the most reliable result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my form uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything happens inside your browser, so your personal details stay on your device. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Fill PDF Form Online</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Fill PDF Form Online</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Fill in the fields of a PDF form and save a finished copy.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-file-pen"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF form to fill</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF form</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to fill</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change PDF
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <p class="text-sm text-slate-600 dark:text-slate-300">Fill in the fields below. The names come from the form itself.</p>
+          <div id="ff-fields" class="ff-list"></div>
+          <label class="rmpg-check"><input type="checkbox" id="ff-flatten"> <span>Make the answers permanent (flatten the form)</span></label>
+          <p id="ff-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="ff-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-pen"></i> Save Filled PDF &amp; Download
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">If your PDF has real form fields, you can fill it in on screen instead of printing it. Fixlytools lists every field, writes your answers into a new copy and keeps your personal details on your device.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload the Form:</strong> Click "Choose PDF File" or drag the form onto the box. The tool lists every fillable field it finds.</li>
+        <li><strong>Fill In the Fields:</strong> Type your answers, tick the boxes and choose from the lists. Long answers get a larger text box.</li>
+        <li><strong>Decide About Flattening:</strong> Tick "Make the answers permanent" if the file should no longer be editable. Leave it off if you may need to change something later.</li>
+        <li><strong>Save and Download:</strong> Click "Save Filled PDF &amp; Download" and open the new file to check your answers.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Lists All Fields:</strong> Text boxes, check boxes, radio buttons and drop-down lists, named as in the form.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Flatten Option:</strong> Turn the answers into part of the page before you share the file.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Original Stays Safe:</strong> Your form is never changed. You always get a new copy.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Works on Phones:</strong> Large inputs that are easy to use on a small screen.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> Your personal details never leave your device. No account and no upload.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Fill PDF Forms Without Printing</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Application forms, tax forms, school admission papers, bank forms and job applications often arrive as PDF files. Printing them, writing by hand and scanning them again wastes time and paper, and the result is often hard to read. If the PDF has real form fields, you can fill it in on your screen, save it and send it on.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">This tool reads the fields of the form and shows them as a simple list: text boxes, check boxes, radio buttons and drop-down lists, each with the name that the form gives it. You enter your answers, and the tool writes them into a new copy of the PDF. Your original form is not touched, so you can start again at any time.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">When the form is ready to send, you can flatten it. Flattening makes the answers part of the page, so that the receiver cannot change them by accident and every viewer shows them the same way. Keep an unflattened copy if you may need to correct something later. Some forms only look like forms, for example a scanned paper page. They have no fields, and for these you can place text on the page with Edit PDF.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">When the form is complete you can <a href="/tools/sign-pdf" class="text-blue-600 hover:underline">sign it</a>, <a href="/tools/protect-pdf" class="text-blue-600 hover:underline">protect it with a password</a> or <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">compress it</a> for email.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which PDFs can I fill with this tool?</h3>
+          <p>PDFs that contain real form fields (AcroForm): text boxes, check boxes, radio buttons and drop-down lists. Many government, school, bank and job forms are made this way. The tool shows how many fillable fields it found.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">My PDF has no fillable fields. What can I do?</h3>
+          <p>Some PDFs only look like forms, for example scanned paper forms. They have no fields, so the tool cannot list them. Use Edit PDF to type text on top of the page instead.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What does &quot;make the answers permanent&quot; do?</h3>
+          <p>It flattens the form: your answers become part of the page and can no longer be changed in a PDF program. Use it before you send the file if you want to lock what you wrote. Leave it off if you want to edit the answers again later.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I type Urdu, Arabic or other languages?</h3>
+          <p>Not into the form fields. Form fields use a standard font that only supports English and similar Latin letters. For other languages, place the text on the page with Edit PDF.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Are signature fields supported?</h3>
+          <p>Signature and button fields are not shown. To sign a document, use Sign PDF after you finish filling it.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why are some fields missing from the list?</h3>
+          <p>Some forms use XFA, an older Adobe form format that only Adobe Acrobat can fill. Fields of that kind cannot be read by this tool. Most forms use standard fields and work fine.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will my answers show in every PDF viewer?</h3>
+          <p>Yes. The tool writes the answers and builds the field appearance, so they show in Adobe Reader, Chrome, Edge, Safari, Preview and phone viewers. Flattening gives the most reliable result.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my form uploaded anywhere?</h3>
+          <p>No. Everything happens inside your browser, so your personal details stay on your device. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/sign-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-signature text-blue-500"></i> Sign PDF</a>
+        <a href="/tools/edit-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-pen-to-square text-blue-500"></i> Edit PDF</a>
+        <a href="/tools/protect-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-lock text-blue-500"></i> Protect PDF</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/fill-pdf-form.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

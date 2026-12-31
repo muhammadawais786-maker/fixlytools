@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Translate PDF Online Free - Urdu, Arabic, English | Fixlytools</title>
+  <meta name="description" content="Translate a PDF into Urdu, Arabic, English, Hindi and 35 more languages for free. Download the result as Word, PDF or text.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/translate-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/translate-pdf">
+  <meta property="og:title" content="Translate PDF - Translate PDF Documents Online Free | Fixlytools">
+  <meta property="og:description" content="Translate a PDF into Urdu, Arabic, English, Hindi and 35 more languages for free. Download the result as Word, PDF or text.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Translate PDF - Translate PDF Documents Online Free | Fixlytools">
+  <meta name="twitter:description" content="Translate a PDF into Urdu, Arabic, English, Hindi and 35 more languages for free. Download the result as Word, PDF or text.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Translate PDF",
+      "item": "https://fixlytools.com/tools/translate-pdf"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Translate PDF",
+  "url": "https://fixlytools.com/tools/translate-pdf",
+  "description": "Translate a PDF into Urdu, Arabic, English, Hindi and 35 more languages for free. Download the result as Word, PDF or text.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Translate PDF work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your browser reads the text out of the PDF. That text is cut into small parts and each part is sent to our translation service, which uses Google Cloud Translation when it is set up or a Cloudflare Workers AI model otherwise. The translated parts are put together again and saved as a Word file, a PDF or a text file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The PDF file itself stays on your device. Only the text that was read from it is sent to our server and to the translation provider, so that it can be translated. Fixlytools does not save the text. Please do not use this tool for secret or confidential documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the layout, tables and pictures stay the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool translates the text only. The result is a clean document with paragraphs of translated text. Pictures, tables, columns, headers, footers and the original fonts are not kept. For documents where the layout matters, use a professional translation service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can the PDF be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool translates the first 15,000 characters, which is about 5 to 8 pages of normal text. If your PDF is longer, split it with Split PDF or Remove Pages from PDF and translate the parts one by one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it say my PDF has no text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The PDF is probably a scan made of pictures. Use PDF to Text (OCR) to recognize the text first, then translate it with the Translate tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 40, including English, Urdu, Arabic, Hindi, Persian, Punjabi, Turkish, French, German, Spanish, Italian, Portuguese, Russian, Chinese, Japanese and Korean. English with Urdu or Arabic gets a stronger model, but quality still differs by language."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I trust the translation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Machine translation is good for understanding a document, but it can make mistakes with names, numbers, idioms and technical or legal terms. Do not use it alone for contracts, visa papers, medical documents or anything official. Have a qualified person check such documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I see a message about a daily limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The translation runs on a free daily AI allowance shared by all visitors. When it is used up, translation pauses until 00:00 UTC (05:00 in Pakistan, 00:00 in London) and then works again."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Translate PDF</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Translate PDF</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Translate the text of a PDF and save it as Word, PDF or text.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-language"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF to translate</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF with selectable text</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to translate</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change file
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+            <div><label for="tp-source" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Translate from</label><select id="tp-source" class="rmpg-select"></select></div>
+            <div><label for="tp-target" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Translate to</label><select id="tp-target" class="rmpg-select"></select></div>
+            <div><label for="tp-format" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Save as</label><select id="tp-format" class="rmpg-select"><option value="docx">Word (.docx)</option><option value="pdf">PDF</option><option value="txt">Text (.txt)</option></select></div>
+          </div>
+          <p class="text-xs text-slate-500">The language of the PDF is guessed from its text. Please check it. For Urdu, Arabic and other non-English languages the PDF is made in picture mode, so its text cannot be selected. Word and text files keep selectable text.</p>
+          <div id="tp-barwrap" class="hidden" style="height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden"><div id="tp-bar" style="height:100%;width:0;background:#4f46e5;transition:width .2s"></div></div>
+          <p id="tp-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="tp-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-language"></i> Translate &amp; Download
+        </button>
+        <div id="tp-prevwrap" class="hidden space-y-2">
+          <label for="tp-prev" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Translated text</label>
+          <textarea id="tp-prev" readonly class="rmpg-input" style="min-height:200px;width:100%;resize:vertical;font-family:inherit"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Upload a PDF with selectable text, choose the languages and download the translation. Only the text is sent for translation, as explained below.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload Your PDF:</strong> Click "Choose PDF File" or drag a PDF with selectable text onto the box.</li>
+        <li><strong>Check the Languages:</strong> The tool guesses the language of the PDF. Correct it if needed and pick the language you want to translate to.</li>
+        <li><strong>Choose the File Type:</strong> Pick Word, PDF or plain text for the translated file.</li>
+        <li><strong>Translate and Download:</strong> Click "Translate & Download". The progress bar shows each part. The file downloads when it is ready, and the translated text appears below the button.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>About 40 Languages:</strong> Including Urdu, Arabic, Hindi, Persian, Turkish, French, German, Spanish and Chinese.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Word, PDF or Text:</strong> Save the translation as .docx, PDF or .txt.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Right-to-Left Support:</strong> Urdu, Arabic, Persian and Hebrew documents are saved with the correct direction.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>PDF Stays on Your Device:</strong> The file is read in your browser. Only its text goes to the translation service.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free:</strong> No account, no sign-up, no watermark.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Translate a PDF Document Into Your Language</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">You receive a PDF in a language you do not read well: a university letter, a manual, a report or a set of instructions. Copying the text page by page into a translator is slow and the line breaks get messy. This tool does the whole job. It reads the text of the PDF, translates it in the right order and gives you a clean document in the language you need.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">The reading step happens inside your browser, so the PDF file is never uploaded. The text is then sent in small parts to our translation service. For English, Urdu and Arabic pairs, a large language model translates the whole sentence at a time, which gives more natural wording than word-by-word translation. For other languages the service uses a dedicated translation model. Each part is checked, and if one part fails the tool tells you instead of hiding the gap.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Please read the limits before you start. Only text is translated: pictures, tables, columns and fonts are not kept, so the result is a simple document, not a copy of your layout. The tool handles about 15,000 characters per run. Scanned PDFs need OCR first. A machine translation is excellent for understanding what a document says, but it is not a certified translation, and it can get names, numbers and technical terms wrong. Because the text travels to a server, avoid confidential files. The free daily AI allowance is shared by all visitors, so the tool can pause on a very busy day.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Useful next steps: <a href="/tools/translate" class="text-blue-600 hover:underline">Translate</a> to translate short pieces of text, <a href="/tools/pdf-to-text" class="text-blue-600 hover:underline">PDF to Text (OCR)</a> to recognize text in scanned PDFs, <a href="/tools/ai-summarizer" class="text-blue-600 hover:underline">AI Summarizer</a> to get the main points of a long document before you translate it, and <a href="/tools/split-pdf" class="text-blue-600 hover:underline">Split PDF</a> to cut a long PDF into smaller parts.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How does Translate PDF work?</h3>
+          <p>Your browser reads the text out of the PDF. That text is cut into small parts and each part is sent to our translation service, which uses Google Cloud Translation when it is set up or a Cloudflare Workers AI model otherwise. The translated parts are put together again and saved as a Word file, a PDF or a text file.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PDF uploaded?</h3>
+          <p>The PDF file itself stays on your device. Only the text that was read from it is sent to our server and to the translation provider, so that it can be translated. Fixlytools does not save the text. Please do not use this tool for secret or confidential documents.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will the layout, tables and pictures stay the same?</h3>
+          <p>No. This tool translates the text only. The result is a clean document with paragraphs of translated text. Pictures, tables, columns, headers, footers and the original fonts are not kept. For documents where the layout matters, use a professional translation service.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How long can the PDF be?</h3>
+          <p>The tool translates the first 15,000 characters, which is about 5 to 8 pages of normal text. If your PDF is longer, split it with Split PDF or Remove Pages from PDF and translate the parts one by one.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why does it say my PDF has no text?</h3>
+          <p>The PDF is probably a scan made of pictures. Use PDF to Text (OCR) to recognize the text first, then translate it with the Translate tool.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which languages are supported?</h3>
+          <p>About 40, including English, Urdu, Arabic, Hindi, Persian, Punjabi, Turkish, French, German, Spanish, Italian, Portuguese, Russian, Chinese, Japanese and Korean. English with Urdu or Arabic gets a stronger model, but quality still differs by language.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I trust the translation?</h3>
+          <p>Machine translation is good for understanding a document, but it can make mistakes with names, numbers, idioms and technical or legal terms. Do not use it alone for contracts, visa papers, medical documents or anything official. Have a qualified person check such documents.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why do I see a message about a daily limit?</h3>
+          <p>The translation runs on a free daily AI allowance shared by all visitors. When it is used up, translation pauses until 00:00 UTC (05:00 in Pakistan, 00:00 in London) and then works again.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/translate" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-language text-blue-500"></i> Translate</a>
+        <a href="/tools/pdf-to-text" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-lines text-blue-500"></i> PDF to Text (OCR)</a>
+        <a href="/tools/ai-summarizer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-wand-magic-sparkles text-blue-500"></i> AI Summarizer</a>
+        <a href="/tools/split-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-scissors text-blue-500"></i> Split PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/ai-common.js"></script>
+  <script src="/assets/js/tools/office-core.js"></script>
+  <script src="/assets/js/tools/office-pdf.js"></script>
+  <script src="/assets/js/tools/translate-pdf.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

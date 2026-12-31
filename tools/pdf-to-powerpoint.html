@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>PDF to PowerPoint Converter - Convert PDF to PPTX Free | Fixlytools</title>
+  <meta name="description" content="Convert a PDF to a PowerPoint (.pptx) presentation for free. Choose exact picture slides or editable text slides. Runs in your browser, files are never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/pdf-to-powerpoint">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/pdf-to-powerpoint">
+  <meta property="og:title" content="PDF to PowerPoint Converter - Convert PDF to PPTX Free | Fixlytools">
+  <meta property="og:description" content="Convert a PDF to a PowerPoint (.pptx) presentation for free. Choose exact picture slides or editable text slides. Runs in your browser, files are never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to PowerPoint Converter - Convert PDF to PPTX Free | Fixlytools">
+  <meta name="twitter:description" content="Convert a PDF to a PowerPoint (.pptx) presentation for free. Choose exact picture slides or editable text slides. Runs in your browser, files are never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF to PowerPoint Converter",
+      "item": "https://fixlytools.com/tools/pdf-to-powerpoint"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to PowerPoint Converter",
+  "url": "https://fixlytools.com/tools/pdf-to-powerpoint",
+  "description": "Convert a PDF to a PowerPoint (.pptx) presentation for free. Choose exact picture slides or editable text slides. Runs in your browser, files are never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between picture slides and editable text slides?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Picture slides put each PDF page on one slide as a sharp image, so the look is exactly the same as the PDF, but you cannot edit the words. Editable text slides rebuild each page as a slide with a title, text and tables that you can change in PowerPoint, but the design is simpler than the PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which option should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose picture slides when you only need to present or share the PDF pages in PowerPoint. Choose editable text slides when you want to change the words, reuse the text or build your own slides from it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will every page fit on one slide in editable mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each PDF page becomes one slide, and long text is shrunk to fit. Pages with a lot of text can end up small. Split the text into more slides in PowerPoint if you need bigger writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are pictures and logos kept in editable mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Editable text slides keep text and tables but not pictures or logos. Use picture slides if you need the pictures exactly as they are in the PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert only some pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type the pages you want, for example 1-3, 5, or leave the box empty for the whole file. Picture mode converts up to 120 pages at a time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert a scanned PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Picture slides work with scans, because each page is just an image. For editable text slides, scanned pages are read with OCR, which works best on clear English pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a password-protected PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A PDF that needs a password to open cannot be read. Open it with the password in your PDF viewer, save an unprotected copy, then try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens in your browser and the file never leaves your device. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">PDF to PowerPoint Converter</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">PDF to PowerPoint Converter</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Turn a PDF into PowerPoint slides, right in your browser.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-file-powerpoint"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF to convert to PowerPoint</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF document</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to convert</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change PDF
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div>
+            <label for="ptp-range" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Pages to Convert <span class="font-normal text-slate-500">(optional)</span></label>
+            <input type="text" id="ptp-range" class="rmpg-input" placeholder="All pages" autocomplete="off" aria-describedby="ptp-help">
+            <p id="ptp-help" class="text-xs text-slate-500 mt-1.5">Leave this empty to convert the whole PDF, or type pages such as <code class="bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">1-3, 5</code>.</p>
+          </div>
+          <div>
+            <label for="ptp-mode" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Slide style</label>
+            <select id="ptp-mode" class="rmpg-select"><option value="pictures">Picture slides - looks exactly like the PDF</option><option value="text">Editable text slides - title, text and tables</option></select>
+          </div>
+          <label class="rmpg-check"><input type="checkbox" id="ptp-ocr" checked> <span>Read scanned pages with OCR (slower, English text)</span></label>
+          <p class="text-xs text-slate-500">The OCR option only matters for editable text slides.</p>
+          <p id="ptp-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="ptp-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-powerpoint"></i> Convert to PowerPoint &amp; Download
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Converting a PDF to PowerPoint puts each page on its own slide. Fixlytools can keep the exact look of every page or rebuild the text as editable slides, all in your browser. Nothing is uploaded.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload Your PDF:</strong> Click "Choose PDF File" or drag a PDF onto the box. The tool shows the file name, size and number of pages.</li>
+        <li><strong>Choose the Slide Style:</strong> Pick picture slides for an exact look, or editable text slides if you want to change the words. Type specific pages such as 1-3, 5, or leave the page box empty to use the whole file.</li>
+        <li><strong>Convert:</strong> Click "Convert to PowerPoint &amp; Download". The tool draws or reads each page and builds a .pptx file with one slide per page.</li>
+        <li><strong>Open and Present:</strong> Open the file in PowerPoint, Google Slides or LibreOffice Impress. Check the first few slides, then edit or present as normal.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Real PowerPoint File:</strong> The result is a normal .pptx file that opens in PowerPoint, Google Slides and LibreOffice.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Exact Look or Editable Text:</strong> Choose sharp picture slides for the same look as the PDF, or editable slides with a title, text and tables.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Right Slide Shape:</strong> Picture slides use the shape of your PDF pages, so portrait pages do not get squashed.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Page Range:</strong> Convert only the pages you need instead of the whole document.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> No account and no upload. Everything happens in your browser and your file stays on your device.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">When You Need PDF to PowerPoint</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Teachers, students and office staff often need to present a PDF on a screen. A report, a set of notes or a chart is easier to show as slides than as a document you scroll through. Converting the PDF to PowerPoint gives you one slide for each page, ready to present, share in a meeting or tidy up further.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">With picture slides, every page is drawn at high quality and placed on its own slide, so fonts, colours, pictures and layout look exactly like the PDF. This is the safest choice for scanned papers, posters, charts and designed pages. The words are part of the picture, so you cannot edit them.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">With editable text slides, the tool reads the text on each page and rebuilds it as a slide with a title, body text, bullet points and tables. You can change the words in PowerPoint, but the design is plain and pictures are not carried over. Pages with a lot of text may need extra slides to stay readable.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">To pull only the pictures out of a PDF, use <a href="/tools/pdf-to-jpg" class="text-blue-600 hover:underline">PDF to JPG</a>. For an editable document, use <a href="/tools/pdf-to-word" class="text-blue-600 hover:underline">PDF to Word</a>, and to make the file smaller before you share it, try the <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">PDF Compressor</a>.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is the difference between picture slides and editable text slides?</h3>
+          <p>Picture slides put each PDF page on one slide as a sharp image, so the look is exactly the same as the PDF, but you cannot edit the words. Editable text slides rebuild each page as a slide with a title, text and tables that you can change in PowerPoint, but the design is simpler than the PDF.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which option should I choose?</h3>
+          <p>Choose picture slides when you only need to present or share the PDF pages in PowerPoint. Choose editable text slides when you want to change the words, reuse the text or build your own slides from it.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will every page fit on one slide in editable mode?</h3>
+          <p>Each PDF page becomes one slide, and long text is shrunk to fit. Pages with a lot of text can end up small. Split the text into more slides in PowerPoint if you need bigger writing.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Are pictures and logos kept in editable mode?</h3>
+          <p>No. Editable text slides keep text and tables but not pictures or logos. Use picture slides if you need the pictures exactly as they are in the PDF.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I convert only some pages?</h3>
+          <p>Yes. Type the pages you want, for example 1-3, 5, or leave the box empty for the whole file. Picture mode converts up to 120 pages at a time.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can it convert a scanned PDF?</h3>
+          <p>Picture slides work with scans, because each page is just an image. For editable text slides, scanned pages are read with OCR, which works best on clear English pages.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I convert a password-protected PDF?</h3>
+          <p>No. A PDF that needs a password to open cannot be read. Open it with the password in your PDF viewer, save an unprotected copy, then try again.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PDF uploaded anywhere?</h3>
+          <p>No. The conversion happens in your browser and the file never leaves your device. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/pdf-to-word" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-word text-blue-500"></i> PDF to Word</a>
+        <a href="/tools/pdf-to-excel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-excel text-blue-500"></i> PDF to Excel</a>
+        <a href="/tools/pdf-to-jpg" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-image text-blue-500"></i> PDF to JPG</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/office-core.js"></script>
+  <script src="/assets/js/tools/pdf-to-powerpoint.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

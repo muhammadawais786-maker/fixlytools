@@ -188,7 +188,7 @@ if (typeof document !== 'undefined') {
       }
       let doc = null;
       try {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
         // pdf.js takes ownership of the bytes it is given, so it gets its own copy.
         doc = await pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
         const page = await doc.getPage(1);

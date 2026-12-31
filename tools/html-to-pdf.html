@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>HTML to PDF and Image Converter - Free Online | Fixlytools</title>
+  <meta name="description" content="Convert HTML and CSS to PDF, PNG or JPG online for free. Paste code or load a file. Runs in your browser, your code is never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/html-to-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/html-to-pdf">
+  <meta property="og:title" content="HTML to PDF and Image Converter - Free Online | Fixlytools">
+  <meta property="og:description" content="Convert HTML and CSS to PDF, PNG or JPG online for free. Paste code or load a file. Runs in your browser, your code is never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML to PDF and Image Converter - Free Online | Fixlytools">
+  <meta name="twitter:description" content="Convert HTML and CSS to PDF, PNG or JPG online for free. Paste code or load a file. Runs in your browser, your code is never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "HTML to PDF & Image Converter",
+      "item": "https://fixlytools.com/tools/html-to-pdf"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HTML to PDF and Image Converter",
+  "url": "https://fixlytools.com/tools/html-to-pdf",
+  "description": "Convert HTML and CSS to PDF, PNG or JPG online for free. Paste code or load a file. Runs in your browser, your code is never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What can I convert with this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any HTML and CSS that you paste or load from a .html file: an invoice, an email template, a certificate, a resume, a report or a small web page. The result can be saved as a PDF, a PNG image or a JPG image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the text in the PDF selectable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page is drawn as a picture and placed into the PDF, so the text looks sharp but cannot be selected, searched or copied. If you need real text, print the page from your browser with the Save as PDF option."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do pictures from other websites not show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For safety, a browser does not let the picture drawing step load files from other sites. Pictures that are embedded in the code as data addresses (data:image/png;base64,...) work. You can also save the picture, convert it to a data address and paste that into the code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does JavaScript run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Scripts, frames, forms, videos and links to outside files are removed before drawing. This is what keeps the tool safe: your code is only drawn, never run. A page that builds its content with JavaScript will therefore come out empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which CSS is supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Normal CSS in style tags and in style attributes: colours, fonts, borders, tables, flexbox, grid, gradients and backgrounds. Fonts are limited to the fonts that your device has. Links to external style sheets and web fonts are not loaded, so put the CSS inside the code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the page width options do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They set the width of the page in pixels before it is drawn. Document is close to an A4 page. Desktop, Tablet and Phone show how a responsive page looks at those widths, which is useful for screenshots."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are long pages split into PDF pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The picture of the whole page is cut into A4 or US Letter pages from top to bottom. A line of text can fall on the page break. Choose One long page to keep everything on a single page without cuts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my code uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything is drawn inside your browser and your code never leaves your device. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">HTML to PDF &amp; Image Converter</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">HTML to PDF &amp; Image Converter</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Turn HTML code into a PDF, PNG or JPG image in one click.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept=".html,.htm,text/html" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select an HTML file to convert</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a .html file, or paste code below</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose HTML File
+        </button>
+      </div>
+
+      <p class="text-center mt-4"><button type="button" id="hp-paste" class="rmpg-secondary">Or paste HTML code instead</button></p>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to convert</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change file
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div>
+            <label for="hp-code" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">HTML code</label>
+            <textarea id="hp-code" class="rmpg-input" rows="10" spellcheck="false" placeholder="Paste your HTML here, for example: &lt;h1&gt;Hello&lt;/h1&gt;" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.8125rem"></textarea>
+            <button type="button" id="hp-sample" class="rmpg-secondary mt-2">Load an example</button>
+          </div>
+          <div>
+            <label for="hp-out" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Save as</label>
+            <select id="hp-out" class="rmpg-select">
+              <option value="pdf">PDF document</option>
+              <option value="png">PNG image</option>
+              <option value="jpg">JPG image</option>
+            </select>
+          </div>
+          <div>
+            <label for="hp-width" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Page width</label>
+            <select id="hp-width" class="rmpg-select">
+              <option value="794">Document (794 px)</option>
+              <option value="1024">Desktop (1024 px)</option>
+              <option value="768">Tablet (768 px)</option>
+              <option value="390">Phone (390 px)</option>
+            </select>
+          </div>
+          <div>
+            <label for="hp-page" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">PDF page size</label>
+            <select id="hp-page" class="rmpg-select">
+              <option value="a4">A4 pages</option>
+              <option value="letter">US Letter pages</option>
+              <option value="long">One long page</option>
+            </select>
+          </div>
+          <p id="hp-status" class="rmpg-summary" aria-live="polite"></p>
+          <img id="hp-prev" class="hidden" alt="Preview of the converted page" style="max-width:100%;border:1px solid #cbd5e1;border-radius:12px">
+        </div>
+        <button id="hp-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-export"></i> Convert &amp; Download
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Paste your HTML or load a file and save it as a PDF, PNG or JPG. Fixlytools draws the page in your browser, removes scripts for safety and never uploads your code.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Add Your HTML:</strong> Paste your code into the box or choose an .html file. Click "Load an example" to see how it works.</li>
+        <li><strong>Choose the Format:</strong> Pick PDF, PNG or JPG, then the page width. For a PDF, choose A4, US Letter or one long page.</li>
+        <li><strong>Convert:</strong> Click "Convert &amp; Download". The page is drawn in your browser and the file downloads straight away.</li>
+        <li><strong>Check the Result:</strong> Look at the preview that appears below the options and at the downloaded file. If a picture is missing, embed it in the code as a data address.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>PDF, PNG and JPG:</strong> One tool for documents and screenshots of your pages.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Safe by Design:</strong> Scripts, frames and forms are removed. Your code is drawn, never run.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Page Width Choices:</strong> Document, desktop, tablet and phone widths for responsive layouts.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Live Preview:</strong> See the result on the page before you open the file.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> Your code never leaves your device. No account and no upload.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Save HTML as a PDF or an Image</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Invoices, certificates, email templates, resumes and reports are often designed in HTML because it is easy to style and easy to change. But the people who receive them want a PDF or a picture that looks the same everywhere. This tool turns your HTML and CSS into a PDF, PNG or JPG without installing any software and without uploading your code.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Your browser draws the page, then the tool saves it as a picture or places it on PDF pages. Before drawing, scripts, frames, forms and outside links are removed, so the code is never run. That keeps the tool safe, and it also means the page must contain its own content and styles. Put your CSS inside style tags, and use data addresses for pictures, because a browser does not let this step load files from other websites.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">One thing to know: the PDF is made of pictures of the pages, so its text cannot be selected or searched. For most uses, such as sending an invoice or sharing a design, this is fine. If you need real, selectable text, use the Print option of your browser and choose Save as PDF. You can pick the page width to test how a responsive layout looks on a phone, a tablet or a desktop screen.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">Once you have a PDF, you can <a href="/tools/protect-pdf" class="text-blue-600 hover:underline">add a password</a>, <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">make the file smaller</a> or <a href="/tools/merge-pdf" class="text-blue-600 hover:underline">merge it</a> with other documents. If you started from a PNG or JPG, <a href="/tools/jpg-to-pdf" class="text-blue-600 hover:underline">JPG to PDF</a> does the reverse, and <a href="/tools/invoice-generator" class="text-blue-600 hover:underline">Invoice Generator</a> can make a ready invoice for you.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What can I convert with this tool?</h3>
+          <p>Any HTML and CSS that you paste or load from a .html file: an invoice, an email template, a certificate, a resume, a report or a small web page. The result can be saved as a PDF, a PNG image or a JPG image.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is the text in the PDF selectable?</h3>
+          <p>No. The page is drawn as a picture and placed into the PDF, so the text looks sharp but cannot be selected, searched or copied. If you need real text, print the page from your browser with the Save as PDF option.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why do pictures from other websites not show?</h3>
+          <p>For safety, a browser does not let the picture drawing step load files from other sites. Pictures that are embedded in the code as data addresses (data:image/png;base64,...) work. You can also save the picture, convert it to a data address and paste that into the code.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does JavaScript run?</h3>
+          <p>No. Scripts, frames, forms, videos and links to outside files are removed before drawing. This is what keeps the tool safe: your code is only drawn, never run. A page that builds its content with JavaScript will therefore come out empty.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which CSS is supported?</h3>
+          <p>Normal CSS in style tags and in style attributes: colours, fonts, borders, tables, flexbox, grid, gradients and backgrounds. Fonts are limited to the fonts that your device has. Links to external style sheets and web fonts are not loaded, so put the CSS inside the code.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What do the page width options do?</h3>
+          <p>They set the width of the page in pixels before it is drawn. Document is close to an A4 page. Desktop, Tablet and Phone show how a responsive page looks at those widths, which is useful for screenshots.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How are long pages split into PDF pages?</h3>
+          <p>The picture of the whole page is cut into A4 or US Letter pages from top to bottom. A line of text can fall on the page break. Choose One long page to keep everything on a single page without cuts.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my code uploaded anywhere?</h3>
+          <p>No. Everything is drawn inside your browser and your code never leaves your device. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/jpg-to-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-pdf text-blue-500"></i> JPG to PDF</a>
+        <a href="/tools/invoice-generator" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-invoice text-blue-500"></i> Invoice Generator</a>
+        <a href="/tools/protect-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-lock text-blue-500"></i> Protect PDF</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/html-to-pdf.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

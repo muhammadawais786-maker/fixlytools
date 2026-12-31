@@ -1,5 +1,5 @@
 /* Fixlytools service worker: offline support. Pages: network first (always fresh, cache as backup). Assets: cached copy first, refreshed in the background. */
-const CACHE_VERSION = 'fixlytools-v69';
+const CACHE_VERSION = 'fixlytools-v80';
 const MODEL_CACHE = 'ftmodels-v1'; // big AI files: kept across releases so users download them only once
 const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/manifest.json'];
 

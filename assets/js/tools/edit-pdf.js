@@ -2,7 +2,7 @@
    Everything runs in the browser. pdf.js draws the pages, pdf-lib writes the result. */
 (function () {
   'use strict';
-  var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var PDFJS_WORKER = '/assets/vendor/pdfjs/pdf.worker.min.js';
   var MAX_PAGES = 150, MAX_BYTES = 60 * 1024 * 1024;
   var $ = function (id) { return document.getElementById(id); };
   var toast = function (m, t) { if (typeof showToast === 'function') showToast(m, t || 'info'); };

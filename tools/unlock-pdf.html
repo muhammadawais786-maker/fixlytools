@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Unlock PDF - Remove a PDF Password Free | Fixlytools</title>
+  <meta name="description" content="Remove the password from a PDF you own, or lift its print and copy limits. Supports AES and RC4 protection. Runs in your browser, files are never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/unlock-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/unlock-pdf">
+  <meta property="og:title" content="Unlock PDF - Remove a PDF Password Free | Fixlytools">
+  <meta property="og:description" content="Remove the password from a PDF you own, or lift its print and copy limits. Supports AES and RC4 protection. Runs in your browser, files are never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unlock PDF - Remove a PDF Password Free | Fixlytools">
+  <meta name="twitter:description" content="Remove the password from a PDF you own, or lift its print and copy limits. Supports AES and RC4 protection. Runs in your browser, files are never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Unlock PDF - Remove Password",
+      "item": "https://fixlytools.com/tools/unlock-pdf"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unlock PDF",
+  "url": "https://fixlytools.com/tools/unlock-pdf",
+  "description": "Remove the password from a PDF you own, or lift its print and copy limits. Supports AES and RC4 protection. Runs in your browser, files are never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can this tool find a forgotten password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You must know the password. The tool does not guess or break passwords. It uses the password you type to open the file and saves a copy that no longer asks for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an open password and restrictions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An open password is needed to read the file at all. Restrictions only limit actions such as printing, copying or editing, and the file opens without a password. If your PDF opens freely but you cannot print or copy, leave the password box empty and run the tool to save a copy without those limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it allowed to remove the protection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only unlock files that you own or have permission to use. Removing protection from someone else's document without permission may break their rights or the law where you live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which kinds of protection are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard PDF passwords made by Adobe Acrobat, Word, Microsoft Print to PDF, LibreOffice and most other programs: RC4 40-bit and 128-bit, AES 128-bit and AES 256-bit. Files protected with certificates or special DRM systems cannot be opened."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it say the password is not correct?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check capital letters and the keyboard language, and tick \"Show the password\" to see what you typed. Some files have two passwords, one to open and one for permissions, and either of them will work here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the unlocked PDF look the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Only the protection is removed. Pages, text, pictures and fonts stay the same. The tool saves a new file and leaves your original untouched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a PDF that is not protected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It saves a clean copy and tells you that the file was not protected. Nothing in the pages changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is unlocked inside your browser and never leaves your device. The password is not sent anywhere either. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Unlock PDF - Remove Password</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Unlock PDF - Remove Password</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Remove the password from your PDF so it opens without one.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-lock-open"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a protected PDF to unlock</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF document</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to unlock</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change PDF
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <p id="up-hint" class="text-sm text-slate-600 dark:text-slate-300"></p>
+          <div id="up-pwbox">
+            <label for="up-pw" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">PDF password <span class="font-normal text-slate-500">(if it has one)</span></label>
+            <input type="password" id="up-pw" class="rmpg-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+          <label class="rmpg-check"><input type="checkbox" id="up-show"> <span>Show the password</span></label>
+          <p id="up-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="up-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-lock-open"></i> Unlock PDF &amp; Download
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Unlocking saves a copy of your PDF that opens without a password. Fixlytools does it in your browser: you type the password, the tool opens the file and saves a copy without protection. Nothing is uploaded.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload Your PDF:</strong> Click "Choose PDF File" or drag the protected PDF onto the box. The tool checks whether the file is protected.</li>
+        <li><strong>Type the Password:</strong> Enter the password you were given. If the file opens without a password and only blocks printing or copying, leave the box empty.</li>
+        <li><strong>Unlock:</strong> Click "Unlock PDF &amp; Download". The tool opens the file with your password and saves a copy without protection.</li>
+        <li><strong>Check the Copy:</strong> Open the new file. It should open without asking for a password. If you want to protect it again with a new password, use Protect PDF.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Remove the Open Password:</strong> Save a copy of your PDF that opens without asking for a password.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Remove Print and Copy Limits:</strong> If a PDF opens freely but blocks printing, copying or editing, you can save a copy without those limits.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Wide Support:</strong> Works with RC4 40-bit and 128-bit, AES 128-bit and AES 256-bit protection.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Nothing Else Changes:</strong> Pages, text, pictures and fonts stay exactly the same.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> The file and the password never leave your device. No account and no upload.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">When You Need to Unlock a PDF</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Banks, universities, offices and online shops often send documents as password-protected PDFs. That is a good idea for safety, but typing the password every time you open the file is tiring, and some tools cannot work with a locked file at all. You cannot merge, compress, edit or convert a PDF that is locked. Unlocking a copy that you are allowed to use lets you carry on with your work.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">This tool needs the password. You type it, the tool opens the file in your browser and saves a new copy that no longer asks for it. It works with the common kinds of PDF protection, including the 128-bit and 256-bit encryption used by Adobe Acrobat and Microsoft Word. If a PDF opens without a password but will not let you print or copy, run it with the box empty and you will get a copy without those limits.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Please use this tool only for files that belong to you or that you have permission to open. It cannot guess a lost password, and it does not try to. If you have forgotten the password, ask the person or company that created the file to send you a new copy.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">After unlocking, you can <a href="/tools/merge-pdf" class="text-blue-600 hover:underline">merge</a> the file with others, <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">compress</a> it, or protect it again with a new password using <a href="/tools/protect-pdf" class="text-blue-600 hover:underline">Protect PDF</a>.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can this tool find a forgotten password?</h3>
+          <p>No. You must know the password. The tool does not guess or break passwords. It uses the password you type to open the file and saves a copy that no longer asks for it.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is the difference between an open password and restrictions?</h3>
+          <p>An open password is needed to read the file at all. Restrictions only limit actions such as printing, copying or editing, and the file opens without a password. If your PDF opens freely but you cannot print or copy, leave the password box empty and run the tool to save a copy without those limits.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is it allowed to remove the protection?</h3>
+          <p>Only unlock files that you own or have permission to use. Removing protection from someone else&#x27;s document without permission may break their rights or the law where you live.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which kinds of protection are supported?</h3>
+          <p>Standard PDF passwords made by Adobe Acrobat, Word, Microsoft Print to PDF, LibreOffice and most other programs: RC4 40-bit and 128-bit, AES 128-bit and AES 256-bit. Files protected with certificates or special DRM systems cannot be opened.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why does it say the password is not correct?</h3>
+          <p>Check capital letters and the keyboard language, and tick &quot;Show the password&quot; to see what you typed. Some files have two passwords, one to open and one for permissions, and either of them will work here.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will the unlocked PDF look the same?</h3>
+          <p>Yes. Only the protection is removed. Pages, text, pictures and fonts stay the same. The tool saves a new file and leaves your original untouched.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it work on a PDF that is not protected?</h3>
+          <p>It saves a clean copy and tells you that the file was not protected. Nothing in the pages changes.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PDF uploaded anywhere?</h3>
+          <p>No. The file is unlocked inside your browser and never leaves your device. The password is not sent anywhere either. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/protect-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-lock text-blue-500"></i> Protect PDF</a>
+        <a href="/tools/merge-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-pdf text-blue-500"></i> Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        <a href="/tools/edit-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-pen-to-square text-blue-500"></i> Edit PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/pdf-crypto.js"></script>
+  <script src="/assets/js/tools/unlock-pdf.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

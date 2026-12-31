@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>PDF to Word Converter - Convert PDF to DOCX Free | Fixlytools</title>
+  <meta name="description" content="Convert a PDF to an editable Word (.docx) file for free. Keeps headings, lists and tables, reads scans with OCR. Runs in your browser, files are never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/pdf-to-word">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/pdf-to-word">
+  <meta property="og:title" content="PDF to Word Converter - Convert PDF to DOCX Free | Fixlytools">
+  <meta property="og:description" content="Convert a PDF to an editable Word (.docx) file for free. Keeps headings, lists and tables, reads scans with OCR. Runs in your browser, files are never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to Word Converter - Convert PDF to DOCX Free | Fixlytools">
+  <meta name="twitter:description" content="Convert a PDF to an editable Word (.docx) file for free. Keeps headings, lists and tables, reads scans with OCR. Runs in your browser, files are never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF to Word Converter",
+      "item": "https://fixlytools.com/tools/pdf-to-word"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to Word Converter",
+  "url": "https://fixlytools.com/tools/pdf-to-word",
+  "description": "Convert a PDF to an editable Word (.docx) file for free. Keeps headings, lists and tables, reads scans with OCR. Runs in your browser, files are never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the converted Word file exactly like my PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It keeps the text, headings, bold and italic words, bullet lists, tables and page breaks. Complex designs such as magazine columns, text boxes and artwork cannot be copied exactly, so those pages need a quick check and some tidying in Word."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will pictures and logos be copied into the Word file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in this version. The tool focuses on text, headings, lists and tables, so the result is easy to edit. If you need the pictures, use PDF to JPG and insert them into Word yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert a scanned PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When a page has no real text, the tool reads it with OCR (text recognition) on your device. OCR works best on clear, straight, English pages and can make small mistakes, so check the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with Urdu, Arabic or Hindi PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Text-based PDFs in other languages may convert, but right-to-left languages such as Urdu and Arabic can come out in the wrong order. OCR is English only. For these languages, check the result carefully."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert only a few pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type the pages you want, for example 1-3, 5, in the page box. Leave it empty to convert everything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the Word file layout slightly different?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A PDF stores each line at a fixed position, while a Word file flows text from page to page. The tool rebuilds paragraphs from the lines, so line breaks and spacing can differ a little from the PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a password-protected PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A PDF that needs a password to open cannot be read. Open it with the password in your PDF viewer, save an unprotected copy, then try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens in your browser and the file never leaves your device. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">PDF to Word Converter</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">PDF to Word Converter</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Turn a PDF into an editable Word document, right in your browser.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-file-word"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF to convert to Word</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF document</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to convert</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change PDF
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div>
+            <label for="ptw-range" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Pages to Convert <span class="font-normal text-slate-500">(optional)</span></label>
+            <input type="text" id="ptw-range" class="rmpg-input" placeholder="All pages" autocomplete="off" aria-describedby="ptw-help">
+            <p id="ptw-help" class="text-xs text-slate-500 mt-1.5">Leave this empty to convert the whole PDF, or type pages such as <code class="bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">1-3, 5</code>.</p>
+          </div>
+          <label class="rmpg-check"><input type="checkbox" id="ptw-ocr" checked> <span>Read scanned pages with OCR (slower, English text)</span></label>
+          <p id="ptw-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="ptw-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-word"></i> Convert to Word &amp; Download
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Converting a PDF to Word gives you a document you can edit. Fixlytools reads each page in your browser, rebuilds the headings, paragraphs, lists and tables, and saves a .docx file. Nothing is uploaded.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload Your PDF:</strong> Click "Choose PDF File" or drag a PDF onto the box. The tool shows the file name, size and number of pages.</li>
+        <li><strong>Choose the Pages:</strong> Leave the page box empty to convert the whole file, or type pages such as 1-3, 5. Keep the OCR option ticked if some pages are scans.</li>
+        <li><strong>Convert:</strong> Click "Convert to Word &amp; Download". The tool reads each page, rebuilds the headings, paragraphs, lists and tables, and builds a .docx file.</li>
+        <li><strong>Open and Check:</strong> Open the file in Microsoft Word, Google Docs or LibreOffice. Check the pages with tables or scanned text first, then edit as you like.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Real Word File:</strong> The result is a normal .docx file that opens in Word, Google Docs and LibreOffice, not a picture of the page.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Headings, Lists and Tables:</strong> Large text becomes headings, bullet points stay as lists, and rows that line up in columns become Word tables.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Bold and Italic Kept:</strong> Bold and italic words in the PDF stay bold and italic in the Word file.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Scanned Pages with OCR:</strong> Pages without real text are read with OCR, so scanned documents can be converted too.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> No account and no upload. Everything happens in your browser and your file stays on your device.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">When You Need PDF to Word</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">A PDF is made to be read and printed, not to be changed. When a form, a CV, an assignment or an old letter arrives as a PDF and you need to correct a line, add a paragraph or reuse a table, you need an editable copy. Converting the PDF to Word gives you a normal document that you can edit, spell-check, reformat and save again.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">This tool is built for text-heavy files such as reports, letters, notes, contracts, CVs and study material. It reads the text on each page, finds headings by their size, keeps bold and italic words, turns bullet points into lists and detects tables where words line up in columns. Pages are separated with page breaks so the Word file follows the same order as the PDF.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Be realistic about layouts. A PDF with several columns, text boxes, forms or heavy artwork cannot be copied perfectly into Word by any converter, so expect to tidy those pages. For a scanned document, the tool uses OCR, which reads the letters from the picture of the page and works best when the scan is clear and straight.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">If you only need the words, <a href="/tools/pdf-to-text" class="text-blue-600 hover:underline">PDF to Text</a> is lighter. To change a PDF directly without converting it, try <a href="/tools/edit-pdf" class="text-blue-600 hover:underline">Edit PDF</a>, and to shrink the file before sending it, use the <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">PDF Compressor</a>.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is the converted Word file exactly like my PDF?</h3>
+          <p>It keeps the text, headings, bold and italic words, bullet lists, tables and page breaks. Complex designs such as magazine columns, text boxes and artwork cannot be copied exactly, so those pages need a quick check and some tidying in Word.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will pictures and logos be copied into the Word file?</h3>
+          <p>Not in this version. The tool focuses on text, headings, lists and tables, so the result is easy to edit. If you need the pictures, use PDF to JPG and insert them into Word yourself.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can it convert a scanned PDF?</h3>
+          <p>Yes. When a page has no real text, the tool reads it with OCR (text recognition) on your device. OCR works best on clear, straight, English pages and can make small mistakes, so check the result.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it work with Urdu, Arabic or Hindi PDFs?</h3>
+          <p>Text-based PDFs in other languages may convert, but right-to-left languages such as Urdu and Arabic can come out in the wrong order. OCR is English only. For these languages, check the result carefully.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I convert only a few pages?</h3>
+          <p>Yes. Type the pages you want, for example 1-3, 5, in the page box. Leave it empty to convert everything.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why is the Word file layout slightly different?</h3>
+          <p>A PDF stores each line at a fixed position, while a Word file flows text from page to page. The tool rebuilds paragraphs from the lines, so line breaks and spacing can differ a little from the PDF.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I convert a password-protected PDF?</h3>
+          <p>No. A PDF that needs a password to open cannot be read. Open it with the password in your PDF viewer, save an unprotected copy, then try again.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PDF uploaded anywhere?</h3>
+          <p>No. The conversion happens in your browser and the file never leaves your device. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/pdf-to-text" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-font text-blue-500"></i> PDF to Text</a>
+        <a href="/tools/edit-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-pen-to-square text-blue-500"></i> Edit PDF</a>
+        <a href="/tools/pdf-to-jpg" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-image text-blue-500"></i> PDF to JPG</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/office-core.js"></script>
+  <script src="/assets/js/tools/pdf-to-word.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

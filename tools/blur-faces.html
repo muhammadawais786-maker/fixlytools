@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Blur Faces in Photos - Automatic Face Blur Free | Fixlytools</title>
+  <meta name="description" content="Automatically find and blur faces in a photo for free. Blur, pixelate or cover them with a black oval. Runs in your browser, pictures are never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/blur-faces">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/blur-faces">
+  <meta property="og:title" content="Blur Faces in Photos - Automatic Face Blur Free | Fixlytools">
+  <meta property="og:description" content="Automatically find and blur faces in a photo for free. Blur, pixelate or cover them with a black oval. Runs in your browser, pictures are never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blur Faces in Photos - Automatic Face Blur Free | Fixlytools">
+  <meta name="twitter:description" content="Automatically find and blur faces in a photo for free. Blur, pixelate or cover them with a black oval. Runs in your browser, pictures are never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Blur Faces in Photos",
+      "item": "https://fixlytools.com/tools/blur-faces"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Blur Faces",
+  "url": "https://fixlytools.com/tools/blur-faces",
+  "description": "Automatically find and blur faces in a photo for free. Blur, pixelate or cover them with a black oval. Runs in your browser, pictures are never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the tool find the faces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses a small face detection model (BlazeFace from Google MediaPipe) that runs inside your browser. It looks for faces in the whole picture and in enlarged parts of it, so that smaller faces in group photos are found too. Each face gets a numbered box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it find every face?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not always. No automatic detector is perfect. Faces that are turned away, covered, very small, in shadow or at an angle can be missed. That is why every box can be switched on or off with a tap, and you can drag on the picture to add an area by hand. Always check the result before you share the picture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the blur safe, or can it be undone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The picture you download has the blurred pixels written into it, and the original pixels in that area are gone, so the blur cannot be undone from the saved file. Use Strong settings or the black oval for sensitive pictures, because a very light blur or a large mosaic can sometimes still be recognised. Keep your original file private."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between blur, pixelate and black oval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blur softens the face. Pixelate turns it into large coloured squares. The black oval covers it completely and is the safest choice. The strength slider controls how strong the blur or the mosaic is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I do if a face is not found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drag with your finger or mouse on the picture to draw a box around it. The new area is hidden like the automatic ones. You can also tap a box to switch it off if it is not a face, for example a doll or a picture on the wall."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which picture types and sizes work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPG, PNG and WebP. Very large pictures are reduced to a longest side of 3000 pixels, which keeps your phone fast and is enough for sharing online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it also blur number plates or text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool only finds faces automatically. You can mark any other area by dragging on the picture, or use Blur Image to blur text, number plates or documents by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my picture uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The face detection and the blur run inside your browser and your picture never leaves your device. The first time, your browser downloads the detector files, about 11 MB, and keeps them for next time. There is no account and no sign-up."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Blur Faces in Photos</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Blur Faces in Photos</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Hide the faces in a photo with one tap. AI finds them, you stay in control.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-user-secret"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a photo to hide faces in</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a JPG, PNG or WebP picture</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose Image
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change image
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div style="text-align:center"><canvas id="bf-view" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #cbd5e1;touch-action:none;cursor:crosshair"></canvas></div>
+          <p id="bf-status" class="rmpg-summary" aria-live="polite"></p>
+          <div>
+            <label for="bf-style" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">How to hide the faces</label>
+            <select id="bf-style" class="rmpg-select"><option value="blur">Blur</option><option value="pixelate">Pixelate (mosaic)</option><option value="black">Black oval</option></select>
+          </div>
+          <div>
+            <label for="bf-strength" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Strength</label>
+            <input type="range" id="bf-strength" min="1" max="100" value="80" class="w-full">
+          </div>
+          <div>
+            <label for="bf-margin" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Extra area around each face</label>
+            <input type="range" id="bf-margin" min="0" max="60" value="20" class="w-full">
+          </div>
+          <div>
+            <label for="bf-fmt" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Save as</label>
+            <select id="bf-fmt" class="rmpg-select"><option value="png">PNG (best quality)</option><option value="jpg">JPG (smaller file)</option></select>
+          </div>
+        </div>
+        <button id="bf-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-user-secret"></i> Save Picture with Faces Hidden
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">An AI face finder runs inside your browser, marks every face and hides it. You can switch each one on or off and add areas by hand. Your picture is never uploaded.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Upload a Picture:</strong> Click "Choose Image" or drag a JPG, PNG or WebP picture onto the box. The tool loads the face finder the first time.</li>
+        <li><strong>Check the Boxes:</strong> Every face gets a numbered box. Tap a box to switch it on (green) or off (red). Drag on the picture to add an area the tool missed.</li>
+        <li><strong>Choose How to Hide:</strong> Pick blur, pixelate or black oval, and set the strength and the extra area around each face.</li>
+        <li><strong>Save the Picture:</strong> Click "Save Picture with Faces Hidden" and look at the saved picture before you share it.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Automatic Face Finding:</strong> AI finds the faces for you, including smaller faces in group photos.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Full Control:</strong> Switch each box on or off and add your own areas by dragging.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Three Ways to Hide:</strong> Blur, pixelate or a black oval, with a strength slider.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Permanent Result:</strong> The hidden pixels are written into the saved picture.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free and Private:</strong> The AI runs on your device. Your picture is never uploaded.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Hide Faces in a Photo Before You Share It</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Photos of classes, events, crowds, children and street scenes often show people who did not agree to be on the internet. Hiding their faces is a simple way to protect their privacy, and many schools, newsrooms and community groups ask for it. Doing it by hand on every face is slow, especially in a group photo.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">This tool finds the faces for you. A small AI face detector runs inside your browser, marks each face with a numbered box and hides it with a blur, a mosaic or a black oval. You stay in control: tap a box to keep that face visible, or drag on the picture to hide something the detector missed, such as a face seen from the side. Because the work is done by your own device, the picture is never uploaded, which matters when the photo itself is private.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">No detector is perfect, so please always look at the picture before you share it. For sensitive photos, choose the black oval or a strong setting. A light blur or a large mosaic can sometimes still be recognised. The saved file contains the hidden pixels permanently, so keep your original private if you still need it.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">If you need to hide text, a number plate or a document, use <a href="/tools/blur-image" class="text-blue-600 hover:underline">Blur Image</a>, where you mark the area by hand. You can also <a href="/tools/crop-image" class="text-blue-600 hover:underline">crop</a> the picture first, <a href="/tools/image-compressor" class="text-blue-600 hover:underline">compress</a> it for sharing, add a <a href="/tools/watermark-image" class="text-blue-600 hover:underline">watermark</a> or open it in the <a href="/tools/photo-editor" class="text-blue-600 hover:underline">Photo Editor</a>.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How does the tool find the faces?</h3>
+          <p>It uses a small face detection model (BlazeFace from Google MediaPipe) that runs inside your browser. It looks for faces in the whole picture and in enlarged parts of it, so that smaller faces in group photos are found too. Each face gets a numbered box.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it find every face?</h3>
+          <p>Not always. No automatic detector is perfect. Faces that are turned away, covered, very small, in shadow or at an angle can be missed. That is why every box can be switched on or off with a tap, and you can drag on the picture to add an area by hand. Always check the result before you share the picture.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is the blur safe, or can it be undone?</h3>
+          <p>The picture you download has the blurred pixels written into it, and the original pixels in that area are gone, so the blur cannot be undone from the saved file. Use Strong settings or the black oval for sensitive pictures, because a very light blur or a large mosaic can sometimes still be recognised. Keep your original file private.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is the difference between blur, pixelate and black oval?</h3>
+          <p>Blur softens the face. Pixelate turns it into large coloured squares. The black oval covers it completely and is the safest choice. The strength slider controls how strong the blur or the mosaic is.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What can I do if a face is not found?</h3>
+          <p>Drag with your finger or mouse on the picture to draw a box around it. The new area is hidden like the automatic ones. You can also tap a box to switch it off if it is not a face, for example a doll or a picture on the wall.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which picture types and sizes work?</h3>
+          <p>JPG, PNG and WebP. Very large pictures are reduced to a longest side of 3000 pixels, which keeps your phone fast and is enough for sharing online.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it also blur number plates or text?</h3>
+          <p>No. This tool only finds faces automatically. You can mark any other area by dragging on the picture, or use Blur Image to blur text, number plates or documents by hand.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my picture uploaded anywhere?</h3>
+          <p>No. The face detection and the blur run inside your browser and your picture never leaves your device. The first time, your browser downloads the detector files, about 11 MB, and keeps them for next time. There is no account and no sign-up.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/blur-image" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-droplet text-blue-500"></i> Blur Image</a>
+        <a href="/tools/crop-image" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-crop-simple text-blue-500"></i> Crop Image</a>
+        <a href="/tools/image-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> Image Compressor</a>
+        <a href="/tools/photo-editor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-sliders text-blue-500"></i> Photo Editor</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/blur-faces.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

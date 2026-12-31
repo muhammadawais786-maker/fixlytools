@@ -2,7 +2,7 @@
 
 const CMPDF_MAX_CELLS = 16000000;   // size limit of the exact comparison table (rows x rows)
 const CMPDF_MAX_ROWS = 4000;        // how many result rows are drawn on the page
-const CMPDF_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const CMPDF_WORKER_URL = '/assets/vendor/pdfjs/pdf.worker.min.js';
 
 // ---------- reading text ----------
 

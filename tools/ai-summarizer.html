@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>AI Summarizer - Summarize PDF and Text Free | Fixlytools</title>
+  <meta name="description" content="Summarize a PDF or pasted text with AI for free. Choose the length, bullet points or paragraphs, and the language. No sign-up.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/ai-summarizer">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/ai-summarizer">
+  <meta property="og:title" content="AI Summarizer - Summarize PDF and Text Free | Fixlytools">
+  <meta property="og:description" content="Summarize a PDF or pasted text with AI for free. Choose the length, bullet points or paragraphs, and the language. No sign-up.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Summarizer - Summarize PDF and Text Free | Fixlytools">
+  <meta name="twitter:description" content="Summarize a PDF or pasted text with AI for free. Choose the length, bullet points or paragraphs, and the language. No sign-up.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Summarizer",
+      "item": "https://fixlytools.com/tools/ai-summarizer"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Summarizer",
+  "url": "https://fixlytools.com/tools/ai-summarizer",
+  "description": "Summarize a PDF or pasted text with AI for free. Choose the length, bullet points or paragraphs, and the language. No sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the AI Summarizer do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It reads a PDF or a piece of text that you paste and writes a shorter version that keeps the main points. You choose how long the summary is, whether it is written as paragraphs or bullet points, and which language it is written in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the text is sent to our server and to Cloudflare Workers AI so that a language model can write the summary. This is different from our PDF tools, which work only inside your browser. The PDF file itself is never uploaded: it is read in your browser and only the text is sent. Fixlytools does not save your text and keeps no copy. Do not use this tool for secret or confidential documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the summary be wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AI language models can miss a point, mix up details or sometimes state something that is not in the text. The tool tells the model to use only facts from your text, but you should always check numbers, names and dates against the original before you rely on the summary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can my document be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single request handles about 6,000 characters (roughly 1,000 words). Longer text is cut into parts that are summarized one by one and then combined. The limit is about 30,000 characters in total, which is around 10 to 15 pages. For a longer document, summarize it chapter by chapter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my PDF say it has no text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The PDF is probably a scan, which means every page is a picture. Run it through PDF to Text (OCR) first, then paste the recognized text into this tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I see a message about a daily limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The AI runs on the free plan of Cloudflare Workers AI, which allows a fixed amount of work each day for the whole website. When that amount is used up the AI tools pause until it resets at 00:00 UTC, which is 05:00 in Pakistan and 00:00 in London. Please try again after that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it summarize in another language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a language in the \"Write summary in\" box. The model works best with English and well-known languages. For Urdu and Arabic the wording can be less polished than English, so read the result carefully."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is no account, no sign-up and no watermark. The only limit is the shared daily AI allowance described above."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">AI Summarizer</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">AI Summarizer</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Get the key points of a PDF or long text with AI.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF to summarize</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF with selectable text</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+        <p class="text-xs text-slate-500 mt-3">No PDF?</p>
+        <button type="button" id="as-paste" class="mt-1 px-4 py-2 rounded-xl border border-indigo-200 dark:border-slate-600 text-indigo-700 dark:text-indigo-300 text-sm font-semibold hover:bg-indigo-50 dark:hover:bg-slate-700 transition">Or paste text instead</button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to summarize</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change file
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div>
+            <label for="as-text" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Text to summarize</label>
+            <textarea id="as-text" class="rmpg-input" style="min-height:180px;width:100%;resize:vertical;font-family:inherit" placeholder="Paste your text here, or upload a PDF to fill this box automatically."></textarea>
+            <p id="as-count" class="text-xs text-slate-500 mt-1.5"></p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+            <div><label for="as-length" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Length</label><select id="as-length" class="rmpg-select"><option value="short">Short (3-4 sentences)</option><option value="medium" selected>Medium (1-2 paragraphs)</option><option value="long">Long (detailed)</option></select></div>
+            <div><label for="as-format" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Style</label><select id="as-format" class="rmpg-select"><option value="paragraph">Paragraphs</option><option value="bullets">Bullet points</option></select></div>
+            <div><label for="as-lang" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Write summary in</label><select id="as-lang" class="rmpg-select"><option value="same">Same language as the text</option><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option></select></div>
+          </div>
+          <p id="as-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="as-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Summarize
+        </button>
+        <div id="as-outwrap" class="hidden space-y-3">
+          <label for="as-out" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Summary</label>
+          <textarea id="as-out" class="rmpg-input" style="min-height:160px;width:100%;resize:vertical;font-family:inherit"></textarea>
+          <div class="flex flex-wrap gap-2"><button type="button" id="as-copy" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-600 transition"><i class="fa-solid fa-copy"></i> Copy</button><button type="button" id="as-dl" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-600 transition"><i class="fa-solid fa-download"></i> Download .txt</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Summarize a PDF or any text in a few clicks. The PDF is read in your browser and only its text is sent to the AI, which is explained in the questions below.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Add Your Text:</strong> Click "Choose PDF File" and pick a PDF, or press "Or paste text instead" and paste your own text. The text of a PDF appears in the box, where you can edit it or delete parts you do not need.</li>
+        <li><strong>Choose Length and Style:</strong> Pick a short, medium or long summary, paragraphs or bullet points, and the language you want to read the summary in.</li>
+        <li><strong>Press Summarize:</strong> Click "Summarize". Long text is read in parts, and the status line shows the progress.</li>
+        <li><strong>Check and Save:</strong> Read the summary, compare important facts with the original, then copy it or download it as a text file.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>PDF or Pasted Text:</strong> Upload a PDF with selectable text or paste text from anywhere.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>You Choose the Length:</strong> Short, medium or detailed summaries, as paragraphs or bullet points.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Many Languages:</strong> Write the summary in English, Urdu, Arabic, Hindi, French, German or Spanish.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Long Documents:</strong> Text longer than one request is summarized in parts and combined.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Honest About Privacy:</strong> Text is sent to the AI to write the summary and is not saved by Fixlytools.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Get the Main Points of a Long Document in Seconds</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Reading a long report, article or study just to find out whether it matters to you takes time. A summary gives you the main idea first, so you can decide what deserves a careful read. This tool uses a large language model from Cloudflare Workers AI to read your text and write a shorter version in the length and style you choose. It is useful for students who need a quick overview of a chapter, for office workers who receive long reports, and for anyone who wants the key points of an article before reading it in full.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Here is how it works behind the scenes. If you upload a PDF, your browser reads the text locally, and the file itself never leaves your device. The text is then sent in parts of about 5,000 characters to the AI. Each part gets its own short summary, and a second step combines these partial summaries into one clear summary of the whole document. This method is called map and reduce, and it lets the tool handle documents that are far longer than a language model can read in a single request.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Please be clear about the limits. This is not a private offline tool: your text travels to our server and to Cloudflare so that the model can process it, and it is not stored by Fixlytools. For that reason you should not paste passwords, medical records, contracts under confidentiality or any other sensitive material. The free AI allowance is shared by all visitors, so on a very busy day the tool can pause until the next day. An AI summary can also leave out something important or phrase a detail wrongly. Treat it as a quick guide and check the facts that matter, such as numbers, dates and names, in the original document.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Scanned PDFs need one extra step because they contain pictures of text instead of real text. Use <a href="/tools/pdf-to-text" class="text-blue-600 hover:underline">PDF to Text (OCR)</a> to recognize the text first. If you want to turn a long text into another language, try <a href="/tools/translate" class="text-blue-600 hover:underline">Translate</a> or <a href="/tools/translate-pdf" class="text-blue-600 hover:underline">Translate PDF</a>, and use <a href="/tools/word-counter" class="text-blue-600 hover:underline">Word Counter</a> to see how much shorter your summary is than the original.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What does the AI Summarizer do?</h3>
+          <p>It reads a PDF or a piece of text that you paste and writes a shorter version that keeps the main points. You choose how long the summary is, whether it is written as paragraphs or bullet points, and which language it is written in.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my text uploaded?</h3>
+          <p>Yes, the text is sent to our server and to Cloudflare Workers AI so that a language model can write the summary. This is different from our PDF tools, which work only inside your browser. The PDF file itself is never uploaded: it is read in your browser and only the text is sent. Fixlytools does not save your text and keeps no copy. Do not use this tool for secret or confidential documents.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can the summary be wrong?</h3>
+          <p>Yes. AI language models can miss a point, mix up details or sometimes state something that is not in the text. The tool tells the model to use only facts from your text, but you should always check numbers, names and dates against the original before you rely on the summary.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How long can my document be?</h3>
+          <p>A single request handles about 6,000 characters (roughly 1,000 words). Longer text is cut into parts that are summarized one by one and then combined. The limit is about 30,000 characters in total, which is around 10 to 15 pages. For a longer document, summarize it chapter by chapter.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why does my PDF say it has no text?</h3>
+          <p>The PDF is probably a scan, which means every page is a picture. Run it through PDF to Text (OCR) first, then paste the recognized text into this tool.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why do I see a message about a daily limit?</h3>
+          <p>The AI runs on the free plan of Cloudflare Workers AI, which allows a fixed amount of work each day for the whole website. When that amount is used up the AI tools pause until it resets at 00:00 UTC, which is 05:00 in Pakistan and 00:00 in London. Please try again after that.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can it summarize in another language?</h3>
+          <p>Yes. Pick a language in the &quot;Write summary in&quot; box. The model works best with English and well-known languages. For Urdu and Arabic the wording can be less polished than English, so read the result carefully.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is it free to use?</h3>
+          <p>Yes. There is no account, no sign-up and no watermark. The only limit is the shared daily AI allowance described above.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/translate-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-language text-blue-500"></i> Translate PDF</a>
+        <a href="/tools/ai-rewriter" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-pen-nib text-blue-500"></i> AI Rewriter</a>
+        <a href="/tools/pdf-to-text" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-lines text-blue-500"></i> PDF to Text (OCR)</a>
+        <a href="/tools/word-counter" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-hashtag text-blue-500"></i> Word Counter</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/ai-common.js"></script>
+  <script src="/assets/js/tools/ai-summarizer.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

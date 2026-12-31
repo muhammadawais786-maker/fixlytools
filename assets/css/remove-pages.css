@@ -22,3 +22,8 @@
 .rmpg-secondary:hover { background: #f1f5f9; }
 .dark .rmpg-secondary { background: #334155; border-color: #475569; color: #e2e8f0; }
 .dark .rmpg-secondary:hover { background: #475569; }
+.ff-list { max-height: 420px; overflow-y: auto; padding-right: 0.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.ff-row { display: flex; flex-direction: column; gap: 0.3rem; }
+.ff-row.rmpg-check { flex-direction: row; align-items: center; }
+.ff-label { font-size: 0.8125rem; font-weight: 700; color: #1e293b; word-break: break-word; }
+.dark .ff-label { color: #e2e8f0; }
