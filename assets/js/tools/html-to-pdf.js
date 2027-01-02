@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), btn = document.getElementById('hp-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('hp-status');
   var code = document.getElementById('hp-code'), outSel = document.getElementById('hp-out'), widthSel = document.getElementById('hp-width'), pageSel = document.getElementById('hp-page'), pasteBtn = document.getElementById('hp-paste'), sampleBtn = document.getElementById('hp-sample'), prev = document.getElementById('hp-prev');
-  var BTN = '<i class="fa-solid fa-file-export"></i> Convert &amp; Download';
+  var BTN = '<i class="fa-solid fa-file-export"></i> Convert';
   var NS = 'http://www.w3.org/1999/xhtml', fname = 'page', prevUrl = null;
   var SAMPLE = '<style>\n  h1 { color: #4f46e5; }\n  table { border-collapse: collapse; }\n  td, th { border: 1px solid #94a3b8; padding: 6px 12px; }\n</style>\n<h1>Invoice #1024</h1>\n<p>Thank you for your order. Details are below.</p>\n<table>\n  <tr><th>Item</th><th>Qty</th><th>Price</th></tr>\n  <tr><td>Notebook</td><td>2</td><td>$6.00</td></tr>\n  <tr><td>Pen set</td><td>1</td><td>$4.50</td></tr>\n</table>\n<p><strong>Total: $10.50</strong></p>';
 
@@ -93,8 +93,8 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       if (prevUrl) URL.revokeObjectURL(prevUrl);
       var pb = await toBlob(cv, 'image/png'); prevUrl = URL.createObjectURL(pb); prev.src = prevUrl; prev.classList.remove('hidden');
-      downloadBlob(blob, name);
-      setStatus('Done. Your ' + (out === 'pdf' ? 'PDF' : out.toUpperCase() + ' image') + ' has downloaded.' + (out === 'pdf' ? ' The pages are pictures, so the text cannot be selected.' : '') + (c.hasExternal ? ' Pictures that load from other websites cannot be included; use pictures embedded in the code (data: addresses).' : ''), 'ok');
+      offerDownload(blob, name);
+      setStatus('Done. Your ' + (out === 'pdf' ? 'PDF' : out.toUpperCase() + ' image') + ' is ready below.' + (out === 'pdf' ? ' The pages are pictures, so the text cannot be selected.' : '') + (c.hasExternal ? ' Pictures that load from other websites cannot be included; use pictures embedded in the code (data: addresses).' : ''), 'ok');
       showToast('File created. Nothing was uploaded.', 'success');
     } catch (err) {
       console.error(err);

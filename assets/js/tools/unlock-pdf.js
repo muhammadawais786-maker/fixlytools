@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), pw = document.getElementById('up-pw'), show = document.getElementById('up-show'), pwBox = document.getElementById('up-pwbox');
   var btn = document.getElementById('up-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('up-status'), hint = document.getElementById('up-hint');
-  var BTN = '<i class="fa-solid fa-lock-open"></i> Unlock PDF &amp; Download';
+  var BTN = '<i class="fa-solid fa-lock-open"></i> Unlock PDF';
   var file = null, bytes = null;
 
   function setStatus(msg, kind) { status.textContent = msg || ''; status.className = 'rmpg-summary' + (kind ? ' rmpg-' + kind : ''); }
@@ -37,8 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var res = await FXPdfCrypto.decryptDocument(doc, pw.value);
       if (!res.ok) { setStatus(pw.value ? 'That password is not correct. Please check it and try again.' : 'This PDF needs a password to open. Type it in the box and try again.', 'error'); pw.focus(); return; }
       var out = await doc.save({ useObjectStreams: false });
-      downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-unlocked-fixlytools.pdf');
-      setStatus(res.notEncrypted ? 'This PDF was not protected, so a clean copy was saved.' : 'Done. Your unlocked PDF has downloaded. It opens without a password.', 'ok');
+      offerDownload(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-unlocked-fixlytools.pdf');
+      setStatus(res.notEncrypted ? 'This PDF was not protected, so a clean copy was saved.' : 'Done. Your unlocked PDF is ready below. It opens without a password.', 'ok');
       showToast('PDF ready. Your original file was not changed.', 'success');
     } catch (err) {
       console.error(err);

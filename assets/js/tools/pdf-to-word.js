@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), rangeInput = document.getElementById('ptw-range'), ocrBox = document.getElementById('ptw-ocr');
   var btn = document.getElementById('ptw-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('ptw-status');
-  var BTN = '<i class="fa-solid fa-file-word"></i> Convert to Word &amp; Download';
+  var BTN = '<i class="fa-solid fa-file-word"></i> Convert to Word';
   var WORKER = '/assets/vendor/pdfjs/pdf.worker.min.js';
   var file = null, pdf = null, total = 0;
 
@@ -59,9 +59,9 @@ document.addEventListener('DOMContentLoaded', function () {
       setStatus('Building the Word file...');
       var lay = FXOffice.layout(ex.pages);
       var blob = FXOffice.buildDocx(lay, baseName(file.name));
-      downloadBlob(blob, baseName(file.name) + '-fixlytools.docx');
+      offerDownload(blob, baseName(file.name) + '-fixlytools.docx');
       var note = ex.ocrUsed ? ' ' + ex.ocrUsed + ' scanned page' + (ex.ocrUsed === 1 ? ' was' : 's were') + ' read with OCR, so please check the text.' : '';
-      setStatus('Done. Your Word file has downloaded.' + note, 'ok');
+      setStatus('Done. Your Word file is ready below.' + note, 'ok');
       showToast('Word file ready. Your original PDF was not changed.', 'success');
     } catch (err) {
       console.error(err);

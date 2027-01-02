@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>Searchable PDF (OCR PDF) - Make a Scanned PDF Searchable Free | Fixlytools</title>
+  <meta name="description" content="Make a scanned PDF searchable and copyable with free OCR. Runs in your browser, your file is never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/searchable-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/searchable-pdf">
+  <meta property="og:title" content="Searchable PDF (OCR PDF) - Make a Scanned PDF Searchable Free | Fixlytools">
+  <meta property="og:description" content="Make a scanned PDF searchable and copyable with free OCR. Runs in your browser, your file is never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Searchable PDF (OCR PDF) - Make a Scanned PDF Searchable Free | Fixlytools">
+  <meta name="twitter:description" content="Make a scanned PDF searchable and copyable with free OCR. Runs in your browser, your file is never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Searchable PDF (OCR)",
+      "item": "https://fixlytools.com/tools/searchable-pdf"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Searchable PDF (OCR)",
+  "url": "https://fixlytools.com/tools/searchable-pdf",
+  "description": "Make a scanned PDF searchable and copyable with free OCR. Runs in your browser, your file is never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a searchable PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A searchable PDF looks exactly like your scan, but the words on each page are also stored as hidden text behind the picture. Because of that text you can use Ctrl+F to find a word, select and copy a sentence, and let other programs read the document. An ordinary scanned PDF contains only pictures, so none of this works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the tool read the text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses OCR, which stands for optical character recognition. Your browser draws each page as a picture, the OCR engine Tesseract finds the letters and their positions, and the tool writes those words into the PDF as invisible text. The engine is stored on our own website, so no outside service is used and your PDF is never uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the PDF look different afterwards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The pictures of your pages are not changed, recompressed or moved. The hidden text is added on top of them. The file becomes a little bigger because of the extra text, usually by a few kilobytes per page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages does it read?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "English only at the moment. Printed English text in a clear scan is read well. Urdu, Arabic and other scripts are not recognized, and handwriting usually gives poor results, so please do not expect it to work on those."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some words missing or wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OCR is never perfect. Blurry photos, shadows, small print, skewed pages, stamps and pictures of text with decorations all cause mistakes. For a better result, scan at 200 to 300 dpi, keep the page straight and use the High quality option. You can also clean up a photo with Scan to PDF before you run this tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on a PDF that already has text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. By default pages that already contain selectable text are skipped, so they are left as they are and the tool saves time. Untick the box if you want every page to be read again, for example when the existing hidden text is poor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a page or size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The work happens on your device, so the limit is your memory and patience. A page takes a few seconds on a normal phone or laptop. Up to about 50 pages at a time works well. For a very long book, use the pages box to do it in parts, such as 1-40 and then 41-80."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on password-protected PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Remove the password first with the Unlock PDF tool, then make the result searchable. Unlocking needs the correct password, and the tool cannot open files that you are not allowed to open."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">Searchable PDF (OCR)</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Searchable PDF (OCR)</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Add hidden, searchable text to a scanned PDF. The pages look exactly the same.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a scanned PDF</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a PDF made of page pictures</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to read the pages</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change file
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <div><label for="sp-res" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Reading quality</label><select id="sp-res" class="rmpg-select"><option value="2000">Standard (faster)</option><option value="3000" selected>High (better for small print)</option></select></div>
+            <div><label for="sp-range" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Pages (optional)</label><input id="sp-range" type="text" class="rmpg-input" placeholder="All pages, or for example 1-5, 8"></div>
+          </div>
+          <label class="scn-check" style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" id="sp-skip" checked style="margin-top:3px"> <span>Skip pages that already have selectable text</span></label>
+          <p id="sp-status" class="rmpg-summary" aria-live="polite"></p>
+          <div id="sp-bar" class="hidden" style="height:8px;border-radius:9999px;background:#e2e8f0;overflow:hidden"><div id="sp-fill" style="height:100%;width:0;background:#4f46e5;transition:width .2s"></div></div>
+        </div>
+        <button id="sp-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-magnifying-glass"></i> Make Searchable
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Upload a scanned PDF and get a copy where you can search and copy the text. Everything runs in your browser.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Add Your Scanned PDF:</strong> Click "Choose PDF File" or drag the scanned PDF onto the box. The page count appears after it loads.</li>
+        <li><strong>Choose the Settings:</strong> Pick the reading quality and, if you like, type the pages you want, such as 1-5. Leave the box empty to read all pages.</li>
+        <li><strong>Press Make Searchable:</strong> Click "Make Searchable". The bar shows which page is being read. The first page takes longer because the OCR engine has to load.</li>
+        <li><strong>Download and Test:</strong> Press the Download button that appears, open the file and try Ctrl+F for a word from the page. Check important names and numbers against the picture.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Looks the Same:</strong> Your page pictures are not changed. Only hidden text is added behind them.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Works in Your Browser:</strong> The OCR engine is stored on our site and your PDF is never uploaded.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Search and Copy:</strong> Use Ctrl+F, select words and copy text from scanned pages.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Page Choice:</strong> Read all pages or only a range, and skip pages that already have text.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free:</strong> No account, no sign-up, no watermark.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Turn a Scanned PDF Into a PDF You Can Search</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Students, teachers and office workers often hold PDFs that are really just photographs of paper: a scanned book chapter, a signed letter, a photographed notice. You can read them, but you cannot search them. If you need the paragraph about one topic, you have to turn the pages yourself. A search engine or a document tool cannot read them either. This tool fixes that by adding a hidden layer of text to each page, which is what people mean by a searchable PDF or an OCR PDF.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">The process has three steps, all inside your browser. First, each page is drawn as a picture and its contrast is improved a little. Second, the Tesseract OCR engine finds every word and measures where it sits on the page. Third, the words are written into the PDF as invisible text in exactly those positions. When you select text or press Ctrl+F, your PDF viewer finds the hidden words and highlights the place on the picture where they are. Nothing is uploaded, and the page pictures stay untouched.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Please know the limits before you rely on it. The engine reads English text. Urdu and Arabic pages are not recognized, and handwriting is usually not read correctly. A page with shadows, blur or tiny print will have missing or wrong words, and the hidden text will then be wrong in the same places. For important work, always check names, numbers and dates against the picture. The tool only adds text to a PDF: it does not make the scan sharper, does not straighten pages and does not create an editable Word file.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">To get the best result, scan at 200 to 300 dpi, keep the paper flat and choose the High option for small print. If your pages come from a phone camera, use <a href="/tools/scan-to-pdf" class="text-blue-600 hover:underline">Scan to PDF</a> first to crop, straighten and clean them, and tick its searchable option to get the same result in one step. If you only need the words as plain text, use <a href="/tools/pdf-to-text" class="text-blue-600 hover:underline">PDF to Text (OCR)</a>. To make a big PDF lighter after this step, try <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">PDF Compressor</a>, and to read it aloud or get the key points, try <a href="/tools/ai-summarizer" class="text-blue-600 hover:underline">AI Summarizer</a>.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is a searchable PDF?</h3>
+          <p>A searchable PDF looks exactly like your scan, but the words on each page are also stored as hidden text behind the picture. Because of that text you can use Ctrl+F to find a word, select and copy a sentence, and let other programs read the document. An ordinary scanned PDF contains only pictures, so none of this works.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How does the tool read the text?</h3>
+          <p>It uses OCR, which stands for optical character recognition. Your browser draws each page as a picture, the OCR engine Tesseract finds the letters and their positions, and the tool writes those words into the PDF as invisible text. The engine is stored on our own website, so no outside service is used and your PDF is never uploaded.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does the PDF look different afterwards?</h3>
+          <p>No. The pictures of your pages are not changed, recompressed or moved. The hidden text is added on top of them. The file becomes a little bigger because of the extra text, usually by a few kilobytes per page.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which languages does it read?</h3>
+          <p>English only at the moment. Printed English text in a clear scan is read well. Urdu, Arabic and other scripts are not recognized, and handwriting usually gives poor results, so please do not expect it to work on those.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why are some words missing or wrong?</h3>
+          <p>OCR is never perfect. Blurry photos, shadows, small print, skewed pages, stamps and pictures of text with decorations all cause mistakes. For a better result, scan at 200 to 300 dpi, keep the page straight and use the High quality option. You can also clean up a photo with Scan to PDF before you run this tool.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I use it on a PDF that already has text?</h3>
+          <p>Yes. By default pages that already contain selectable text are skipped, so they are left as they are and the tool saves time. Untick the box if you want every page to be read again, for example when the existing hidden text is poor.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is there a page or size limit?</h3>
+          <p>The work happens on your device, so the limit is your memory and patience. A page takes a few seconds on a normal phone or laptop. Up to about 50 pages at a time works well. For a very long book, use the pages box to do it in parts, such as 1-40 and then 41-80.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it work on password-protected PDFs?</h3>
+          <p>No. Remove the password first with the Unlock PDF tool, then make the result searchable. Unlocking needs the correct password, and the tool cannot open files that you are not allowed to open.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/scan-to-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-camera text-blue-500"></i> Scan to PDF</a>
+        <a href="/tools/pdf-to-text" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-lines text-blue-500"></i> PDF to Text (OCR)</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        <a href="/tools/unlock-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-lock-open text-blue-500"></i> Unlock PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/vendor/pdfjs/pdf.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/ocr-layer.js"></script>
+  <script src="/assets/js/tools/searchable-pdf.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/fixly-bot.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

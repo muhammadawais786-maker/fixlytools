@@ -499,7 +499,7 @@
   function xlsxHasNonLatin(W, texts) { return /[^\u0000-\u00ff\u2018\u2019\u201c\u201d\u2013\u2014\u2022\u2026\u20ac\u2122]/.test(texts); }
 
   root.FXOfficePdf = {
-    makePdfDevice: makePdfDevice, makePictureDevice: makePictureDevice,
+    readZip: readZip, makePdfDevice: makePdfDevice, makePictureDevice: makePictureDevice,
     loadDocx: loadDocx, docxToPdf: docxToPdf, docHasNonLatin: docHasNonLatin,
     loadXlsx: loadXlsx, xlsxToPdf: xlsxToPdf, xlsxText: async function (W) { return W.ss.join(' '); }
   };

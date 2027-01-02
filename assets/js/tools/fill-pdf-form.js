@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), btn = document.getElementById('ff-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('ff-status');
   var list = document.getElementById('ff-fields'), flat = document.getElementById('ff-flatten');
-  var BTN = '<i class="fa-solid fa-file-pen"></i> Save Filled PDF &amp; Download';
+  var BTN = '<i class="fa-solid fa-file-pen"></i> Save Filled PDF';
   var file = null, bytes = null, items = [];
 
   function setStatus(msg, kind) { status.textContent = msg || ''; status.className = 'rmpg-summary' + (kind ? ' rmpg-' + kind : ''); }
@@ -87,8 +87,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       }
       var out = await doc2.save({ useObjectStreams: false });
-      downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-filled-fixlytools.pdf');
-      setStatus('Done. Your filled PDF has downloaded.' + (flat.checked ? ' The answers are now part of the page and can no longer be edited.' : ' You can still edit the answers in a PDF program.'), 'ok');
+      offerDownload(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-filled-fixlytools.pdf');
+      setStatus('Done. Your filled PDF is ready below.' + (flat.checked ? ' The answers are now part of the page and can no longer be edited.' : ' You can still edit the answers in a PDF program.'), 'ok');
       showToast('Form saved. Your original file was not changed.', 'success');
     } catch (err) {
       console.error(err);

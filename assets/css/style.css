@@ -161,10 +161,10 @@ html.dark { background-color: #0f172a; }
 .kb-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: -12px 0 18px; }
 .kb-chips-label { font-size: 13px; font-weight: 600; color: #64748b; }
 .dark .kb-chips-label { color: #94a3b8; }
-.kb-chips a { display: inline-flex; padding: 6px 14px; border-radius: 9999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 13px; font-weight: 700; text-decoration: none; }
-.kb-chips a:hover { background: #dbeafe; border-color: #60a5fa; }
-.dark .kb-chips a { background: #1e293b; border-color: #334155; color: #93c5fd; }
-.dark .kb-chips a:hover { background: #1e3a8a; }
+.kb-chips a, .kb-chips button.kb-chip { display: inline-flex; padding: 6px 14px; border-radius: 9999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 13px; font-weight: 700; text-decoration: none; }
+.kb-chips a:hover, .kb-chips button.kb-chip:hover { background: #dbeafe; border-color: #60a5fa; }
+.dark .kb-chips a, .dark .kb-chips button.kb-chip { background: #1e293b; border-color: #334155; color: #93c5fd; }
+.dark .kb-chips a:hover, .dark .kb-chips button.kb-chip:hover { background: #1e3a8a; }
 
 /* Home hero: light grid under the mouse + live tool demo cards at the sides */
 .hero-sec { --mx: 50%; --my: 40%; }
@@ -362,3 +362,27 @@ article p,article li{overflow-wrap:anywhere}
 .fx-static{display:inline-block;flex:none;height:40px;width:auto}
 
 .fx-logo img{max-width:none}.fx-static{max-width:none}
+
+/* result card with Download button (tools do not download by themselves) */
+.fx-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding: 14px 16px; border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 16px; }
+.dark .fx-result { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.4); }
+.fx-result-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 200px; }
+.fx-result-info > i { color: #16a34a; font-size: 1.5rem; flex: none; }
+.fx-result-info > div { display: flex; flex-direction: column; min-width: 0; }
+.fx-result-name { font-size: 0.9rem; color: #0f172a; overflow-wrap: anywhere; }
+.dark .fx-result-name { color: #f1f5f9; }
+.fx-result-size { font-size: 0.8rem; color: #64748b; }
+.fx-result-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700; font-size: 0.95rem; border: 0; cursor: pointer; flex: 1 1 160px; }
+.fx-result-btn:hover { background: #15803d; }
+@media (min-width: 640px) { .fx-result-btn { flex: none; } }
+
+.kb-chips button.kb-chip { cursor: pointer; font-family: inherit; line-height: 1.2; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: transform .1s; }
+.kb-chips button.kb-chip:active { transform: scale(.96); }
+.bf-faces { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 4px; }
+.bf-face { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:9999px; border:1px solid #86efac; background:#f0fdf4; color:#166534; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+.bf-face.off { border-color:#fda4af; background:#fff1f2; color:#9f1239; }
+.bf-face:active { transform:scale(.96); }
+.bf-all { border-color:#c7d2fe; background:#eef2ff; color:#3730a3; }
+.dark .bf-face { background:#052e16; border-color:#166534; color:#86efac; }
+.dark .bf-face.off { background:#4c0519; border-color:#9f1239; color:#fda4af; }
+.dark .bf-all { background:#1e1b4b; border-color:#4338ca; color:#c7b9ff; }

@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var src = document.getElementById('tp-source'), dst = document.getElementById('tp-target'), fmt = document.getElementById('tp-format');
   var btn = document.getElementById('tp-btn'), status = document.getElementById('tp-status'), bar = document.getElementById('tp-bar'), barWrap = document.getElementById('tp-barwrap');
   var prevWrap = document.getElementById('tp-prevwrap'), prev = document.getElementById('tp-prev');
-  var BTN = '<i class="fa-solid fa-language"></i> Translate &amp; Download';
+  var BTN = '<i class="fa-solid fa-language"></i> Translate';
   var LANGS = [['en', 'English'], ['ur', 'Urdu'], ['ar', 'Arabic'], ['hi', 'Hindi'], ['fa', 'Persian'], ['pa', 'Punjabi'], ['ps', 'Pashto'], ['sd', 'Sindhi'], ['bn', 'Bengali'], ['ta', 'Tamil'], ['te', 'Telugu'], ['mr', 'Marathi'], ['gu', 'Gujarati'], ['ne', 'Nepali'], ['tr', 'Turkish'], ['es', 'Spanish'], ['fr', 'French'], ['de', 'German'], ['it', 'Italian'], ['pt', 'Portuguese'], ['ru', 'Russian'], ['uk', 'Ukrainian'], ['pl', 'Polish'], ['nl', 'Dutch'], ['sv', 'Swedish'], ['el', 'Greek'], ['he', 'Hebrew'], ['zh', 'Chinese'], ['ja', 'Japanese'], ['ko', 'Korean'], ['id', 'Indonesian'], ['ms', 'Malay'], ['th', 'Thai'], ['vi', 'Vietnamese'], ['sw', 'Swahili'], ['ro', 'Romanian'], ['cs', 'Czech'], ['hu', 'Hungarian'], ['da', 'Danish'], ['fi', 'Finnish']];
   var NAME = {}; LANGS.forEach(function (l) { NAME[l[0]] = l[1]; });
   [src, dst].forEach(function (s) { s.innerHTML = LANGS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + '</option>'; }).join(''); });
@@ -85,10 +85,10 @@ document.addEventListener('DOMContentLoaded', function () {
       prev.value = paras.join('\n\n'); prev.dir = rtl ? 'rtl' : 'ltr'; prevWrap.classList.remove('hidden');
       var name = baseName(file.name) + '-' + dst.value + '-fixlytools';
       if (format === 'txt') {
-        downloadBlob(new Blob([paras.join('\n\n')], { type: 'text/plain;charset=utf-8' }), name + '.txt');
+        offerDownload(new Blob([paras.join('\n\n')], { type: 'text/plain;charset=utf-8' }), name + '.txt');
       } else {
         var docx = buildDocx(paras, rtl);
-        if (format === 'docx') downloadBlob(docx, name + '.docx');
+        if (format === 'docx') offerDownload(docx, name + '.docx');
         else {
           if (typeof PDFLib === 'undefined') throw { error: 'pdflib' };
           setStatus('Building the PDF...');
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
           var pic = FXOfficePdf.docHasNonLatin(d);
           var dev = pic ? await FXOfficePdf.makePictureDevice(PDFLib) : await FXOfficePdf.makePdfDevice(PDFLib);
           await FXOfficePdf.docxToPdf(d, dev, {});
-          downloadBlob(new Blob([await dev.finish()], { type: 'application/pdf' }), name + '.pdf');
+          offerDownload(new Blob([await dev.finish()], { type: 'application/pdf' }), name + '.pdf');
         }
       }
       setStatus('Done. ' + (failed ? failed + ' part' + (failed === 1 ? '' : 's') + ' could not be translated and ' + (failed === 1 ? 'is' : 'are') + ' marked in the file. ' : '') + 'Machine translation can contain mistakes, so please have important documents checked by a person. The layout, tables and pictures of the original PDF are not kept.', failed ? 'error' : 'ok');

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>PDF to PDF/A Converter - Make PDF/A Files Free Online | Fixlytools</title>
+  <meta name="description" content="Convert a PDF to PDF/A-1b, 2b or 3b for archiving. Runs in your browser, your file is never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/pdf-to-pdfa">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/pdf-to-pdfa">
+  <meta property="og:title" content="PDF to PDF/A Converter - Make PDF/A Files Free Online | Fixlytools">
+  <meta property="og:description" content="Convert a PDF to PDF/A-1b, 2b or 3b for archiving. Runs in your browser, your file is never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to PDF/A Converter - Make PDF/A Files Free Online | Fixlytools">
+  <meta name="twitter:description" content="Convert a PDF to PDF/A-1b, 2b or 3b for archiving. Runs in your browser, your file is never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF to PDF/A",
+      "item": "https://fixlytools.com/tools/pdf-to-pdfa"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to PDF/A",
+  "url": "https://fixlytools.com/tools/pdf-to-pdfa",
+  "description": "Convert a PDF to PDF/A-1b, 2b or 3b for archiving. Runs in your browser, your file is never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is PDF/A?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDF/A is a special kind of PDF made for long-term storage. The A stands for archive. Everything the file needs to look the same in ten or twenty years, such as fonts and colour information, is stored inside the file. Things that can break later, such as passwords, scripts, audio, video and links to outside fonts, are not allowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs a PDF/A file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some universities ask for a thesis in PDF/A, and courts, government offices, banks and libraries may ask for it for records. If nobody has asked you for PDF/A, an ordinary PDF is normally fine. Always read the instructions of the office you are sending the file to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the result an official, certified PDF/A?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool rewrites your PDF using Ghostscript with the settings that the PDF/A standard needs: embedded fonts, an sRGB colour profile and the PDF/A markers. We cannot certify it. If an office needs a fully validated file, check the result with the free veraPDF program, which is the reference checker for PDF/A."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which version should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose PDF/A-2b unless you were told otherwise. It works for almost every document, keeps transparency and gives smaller files. Choose PDF/A-1b only if an office specifically asks for the older version. Choose PDF/A-3b only if you need the version that allows other files to be attached."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my file uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The converter is a WebAssembly version of Ghostscript that is stored on our website and runs in your browser. Your PDF never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my PDF look different afterwards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually it looks the same, but the tool may change some things to meet the standard. Colours are converted to sRGB, missing fonts are replaced with embedded ones, and transparency is flattened in version 1b. Check important pages after the conversion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is removed from my PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anything the standard does not allow: JavaScript, sound and video, and some form actions. Form fields may stop working as interactive fields. Links and bookmarks normally stay. The tool does not ask you about each change, so keep your original file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did the conversion fail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common reason is a password-protected file, so use Unlock PDF first. A damaged PDF can also fail, so try Repair PDF. Very large files can run out of memory in the browser. Try a smaller file or split it first."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">PDF to PDF/A</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">PDF to PDF/A</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Rewrite a PDF to the PDF/A archive standard. Fonts are embedded and colours set to sRGB.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-box-archive"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PDF file</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop your PDF</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PDF File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to convert</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change file
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div><label for="pa-level" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">PDF/A version</label><select id="pa-level" class="rmpg-select"><option value="2" selected>PDF/A-2b (recommended)</option><option value="1">PDF/A-1b (oldest, strictest)</option><option value="3">PDF/A-3b (allows attached files)</option></select></div>
+          <p id="pa-status" class="rmpg-summary" aria-live="polite"></p>
+        </div>
+        <button id="pa-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-box-archive"></i> Convert to PDF/A
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Upload a PDF and download a PDF/A version for archiving. Everything runs in your browser.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Add Your PDF:</strong> Click "Choose PDF File" or drag the PDF onto the box.</li>
+        <li><strong>Choose the Version:</strong> Pick PDF/A-2b unless the office that asked for the file named another version.</li>
+        <li><strong>Press Convert to PDF/A:</strong> Click "Convert to PDF/A". The first run needs a moment because the converter has to load, about 15 MB.</li>
+        <li><strong>Download and Check:</strong> Press the Download button that appears. Open the file and look through the pages. If the file must pass an official check, test it with veraPDF.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Runs in Your Browser:</strong> Ghostscript runs on your device, and the file is never uploaded.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Three Versions:</strong> PDF/A-1b, 2b and 3b.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Fonts and Colour:</strong> Embeds fonts and adds an sRGB colour profile.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Original Kept:</strong> A new file is made and your original is not changed.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Free:</strong> No account, no sign-up, no watermark.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Convert a PDF to PDF/A for Archiving</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">A normal PDF can depend on things outside the file, for example a font that is only installed on your own computer, or a colour setting that another program reads differently. Years later the same file may open with the wrong letters or colours. PDF/A solves this by being self-contained. It is an international standard, ISO 19005, made for documents that must stay readable for a very long time, such as theses, contracts, court papers and official records.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">This tool takes your PDF and rewrites it to that standard. It uses Ghostscript, a well-known open-source PDF engine, compiled to WebAssembly so that it runs inside your browser. The converter embeds all fonts, converts colours to the sRGB colour space, adds an output intent with a colour profile, writes the PDF/A identification into the file information and removes features such as JavaScript and media that the standard forbids. You can choose between the three common levels: 1b, 2b and 3b. The letter b means basic conformance, which guarantees that the pages look the same when they are shown again.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Please read the limits. We use this tool's result as a good-faith conversion, not as a legal certificate. Some documents cannot be converted perfectly, for example files that use features which the standard does not allow, and the look of a page can change a little. Form fields may become flat. The safest way to prove that a file is valid is to run it through the free veraPDF validator, and we recommend this when a university, court or government office requires PDF/A. The tool cannot open password-protected files, and very large PDFs may run out of memory on a phone.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Before you convert, you can reduce the size of a big file with <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">PDF Compressor</a>, remove unwanted pages with <a href="/tools/remove-pages" class="text-blue-600 hover:underline">Remove Pages</a> or fix a broken file with <a href="/tools/repair-pdf" class="text-blue-600 hover:underline">Repair PDF</a>. After the conversion, <a href="/tools/add-page-numbers" class="text-blue-600 hover:underline">Add Page Numbers</a> can add page numbers, and <a href="/tools/searchable-pdf" class="text-blue-600 hover:underline">Searchable PDF</a> can make a scanned file searchable, which is often requested together with PDF/A.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is PDF/A?</h3>
+          <p>PDF/A is a special kind of PDF made for long-term storage. The A stands for archive. Everything the file needs to look the same in ten or twenty years, such as fonts and colour information, is stored inside the file. Things that can break later, such as passwords, scripts, audio, video and links to outside fonts, are not allowed.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Who needs a PDF/A file?</h3>
+          <p>Some universities ask for a thesis in PDF/A, and courts, government offices, banks and libraries may ask for it for records. If nobody has asked you for PDF/A, an ordinary PDF is normally fine. Always read the instructions of the office you are sending the file to.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is the result an official, certified PDF/A?</h3>
+          <p>The tool rewrites your PDF using Ghostscript with the settings that the PDF/A standard needs: embedded fonts, an sRGB colour profile and the PDF/A markers. We cannot certify it. If an office needs a fully validated file, check the result with the free veraPDF program, which is the reference checker for PDF/A.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Which version should I choose?</h3>
+          <p>Choose PDF/A-2b unless you were told otherwise. It works for almost every document, keeps transparency and gives smaller files. Choose PDF/A-1b only if an office specifically asks for the older version. Choose PDF/A-3b only if you need the version that allows other files to be attached.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my file uploaded?</h3>
+          <p>No. The converter is a WebAssembly version of Ghostscript that is stored on our website and runs in your browser. Your PDF never leaves your device.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Will my PDF look different afterwards?</h3>
+          <p>Usually it looks the same, but the tool may change some things to meet the standard. Colours are converted to sRGB, missing fonts are replaced with embedded ones, and transparency is flattened in version 1b. Check important pages after the conversion.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is removed from my PDF?</h3>
+          <p>Anything the standard does not allow: JavaScript, sound and video, and some form actions. Form fields may stop working as interactive fields. Links and bookmarks normally stay. The tool does not ask you about each change, so keep your original file.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why did the conversion fail?</h3>
+          <p>The most common reason is a password-protected file, so use Unlock PDF first. A damaged PDF can also fail, so try Repair PDF. Very large files can run out of memory in the browser. Try a smaller file or split it first.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/searchable-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-magnifying-glass text-blue-500"></i> Searchable PDF</a>
+        <a href="/tools/repair-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-screwdriver-wrench text-blue-500"></i> Repair PDF</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        <a href="/tools/unlock-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-lock-open text-blue-500"></i> Unlock PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/pdf-to-pdfa.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/fixly-bot.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

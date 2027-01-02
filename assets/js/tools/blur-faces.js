@@ -3,7 +3,7 @@
   'use strict';
   var BASE = '/assets/vendor/mediapipe/', MAXSIDE = 3000;
   var dropzone, fileInput, workspace, info, view, vctx, statusEl, styleSel, strength, margin, fmtSel, dlBtn, resetBtn, addNote;
-  var img = null, work = null, name = 'image', boxes = [], detector = null, detectorP = null, dragging = null, busy = false;
+  var facesBox, img = null, work = null, name = 'image', boxes = [], detector = null, detectorP = null, dragging = null, busy = false;
 
   function setStatus(msg, kind) { statusEl.textContent = msg || ''; statusEl.className = 'rmpg-summary' + (kind ? ' rmpg-' + kind : ''); }
   function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -73,7 +73,22 @@
   }
   function pos(e) { var r = view.getBoundingClientRect(); return { x: (e.clientX - r.left) * view.width / r.width, y: (e.clientY - r.top) * view.height / r.height }; }
   function hit(p) { for (var i = boxes.length - 1; i >= 0; i--) { var b = boxes[i]; if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) return i; } return -1; }
-  function summary() { var n = boxes.filter(function (b) { return b.on; }).length; setStatus(boxes.length ? boxes.length + ' area' + (boxes.length === 1 ? '' : 's') + ' found, ' + n + ' will be hidden. Tap a box to switch it off or on. Drag on the picture to add an area the tool missed.' : 'No faces were found. Drag on the picture to mark an area by hand, or use Blur Image.', boxes.length ? 'ok' : 'error'); }
+  function panel() {
+    if (!facesBox) return; facesBox.innerHTML = '';
+    if (!boxes.length) return;
+    boxes.forEach(function (b, i) {
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'bf-face' + (b.on ? '' : ' off');
+      t.textContent = (b.auto ? 'Face ' : 'Area ') + (i + 1) + ': ' + (b.on ? 'hidden \u2022 tap to show' : 'shown \u2022 tap to hide');
+      t.addEventListener('click', function () { b.on = !b.on; render(false); summary(); });
+      facesBox.appendChild(t);
+    });
+    [['Hide all', true], ['Show all', false]].forEach(function (a) {
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'bf-face bf-all'; t.textContent = a[0];
+      t.addEventListener('click', function () { boxes.forEach(function (b) { b.on = a[1]; }); render(false); summary(); });
+      facesBox.appendChild(t);
+    });
+  }
+  function summary() { panel(); var n = boxes.filter(function (b) { return b.on; }).length; setStatus(boxes.length ? boxes.length + ' area' + (boxes.length === 1 ? '' : 's') + ' found, ' + n + ' will be hidden. Use the buttons below the picture (or tap a box) to hide or show each face. Drag on the picture to add an area the tool missed.' : 'No faces were found. Drag on the picture to mark an area by hand, or use Blur Image.', boxes.length ? 'ok' : 'error'); }
 
   async function handleFiles(files) {
     var f = files.find(function (x) { return /^image\/(jpeg|png|webp)$/.test(x.type); });
@@ -93,7 +108,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     dropzone = document.getElementById('dropzone'); fileInput = document.getElementById('file-input'); workspace = document.getElementById('workspace'); info = document.getElementById('pdf-info');
-    view = document.getElementById('bf-view'); statusEl = document.getElementById('bf-status'); styleSel = document.getElementById('bf-style'); strength = document.getElementById('bf-strength'); margin = document.getElementById('bf-margin'); fmtSel = document.getElementById('bf-fmt'); dlBtn = document.getElementById('bf-btn'); resetBtn = document.getElementById('reset-btn');
+    view = document.getElementById('bf-view'); facesBox = document.getElementById('bf-faces'); statusEl = document.getElementById('bf-status'); styleSel = document.getElementById('bf-style'); strength = document.getElementById('bf-strength'); margin = document.getElementById('bf-margin'); fmtSel = document.getElementById('bf-fmt'); dlBtn = document.getElementById('bf-btn'); resetBtn = document.getElementById('reset-btn');
     setupDropzone(dropzone, fileInput, handleFiles);
     [styleSel, strength, margin].forEach(function (e) { e.addEventListener('input', function () { if (work) render(false); }); });
     view.addEventListener('pointerdown', function (e) { if (!work) return; var p = pos(e), i = hit(p); dragging = { start: p, cur: p, hit: i, moved: false }; view.setPointerCapture(e.pointerId); });
@@ -112,6 +127,6 @@
       downloadBlob(blob, name + '-faces-hidden-fixlytools.' + (type === 'image/jpeg' ? 'jpg' : 'png'));
       showToast('Picture saved. Nothing was uploaded.', 'success');
     });
-    resetBtn.addEventListener('click', function () { work = null; boxes = []; setStatus(''); workspace.classList.add('hidden'); dropzone.classList.remove('hidden'); });
+    resetBtn.addEventListener('click', function () { work = null; boxes = []; panel(); setStatus(''); workspace.classList.add('hidden'); dropzone.classList.remove('hidden'); });
   });
 })();

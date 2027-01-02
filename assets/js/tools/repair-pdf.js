@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), btn = document.getElementById('rp-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('rp-status');
   var modeSel = document.getElementById('rp-mode');
-  var BTN = '<i class="fa-solid fa-screwdriver-wrench"></i> Repair PDF &amp; Download';
+  var BTN = '<i class="fa-solid fa-screwdriver-wrench"></i> Repair PDF';
   var file = null, bytes = null;
   var PDFJS_WORKER = '/assets/vendor/pdfjs/pdf.worker.min.js';
 
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
         res = await rebuildPictures(bytes, function (p, n) { setStatus('Rebuilding page ' + p + ' of ' + n + '...'); });
         how = 'pictures';
       }
-      downloadBlob(new Blob([res.data], { type: 'application/pdf' }), baseName(file.name) + '-repaired-fixlytools.pdf');
+      offerDownload(new Blob([res.data], { type: 'application/pdf' }), baseName(file.name) + '-repaired-fixlytools.pdf');
       var msg = 'Done. Recovered ' + pagesText(res) + '.';
       if (how === 'pictures') msg += ' The pages were rebuilt as pictures, so the text can no longer be selected or searched.';
       else msg += ' Text, pictures and links were kept.';

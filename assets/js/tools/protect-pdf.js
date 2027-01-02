@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var pdfInfo = document.getElementById('pdf-info'), pw1 = document.getElementById('pp-pw'), pw2 = document.getElementById('pp-pw2'), owner = document.getElementById('pp-owner');
   var allowPrint = document.getElementById('pp-print'), allowCopy = document.getElementById('pp-copy'), allowEdit = document.getElementById('pp-edit');
   var show = document.getElementById('pp-show'), btn = document.getElementById('pp-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('pp-status');
-  var BTN = '<i class="fa-solid fa-lock"></i> Protect PDF &amp; Download';
+  var BTN = '<i class="fa-solid fa-lock"></i> Protect PDF';
   var file = null, bytes = null;
 
   function setStatus(msg, kind) { status.textContent = msg || ''; status.className = 'rmpg-summary' + (kind ? ' rmpg-' + kind : ''); }
@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var doc = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
       await FXPdfCrypto.encryptDocument(doc, { userPassword: pw1.value, ownerPassword: owner.value, allowPrint: allowPrint.checked, allowCopy: allowCopy.checked, allowEdit: allowEdit.checked });
       var out = await doc.save({ useObjectStreams: false });
-      downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-protected-fixlytools.pdf');
-      setStatus('Done. Your protected PDF has downloaded. Keep the password safe: we cannot recover it for you.', 'ok');
+      offerDownload(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-protected-fixlytools.pdf');
+      setStatus('Done. Your protected PDF is ready below. Keep the password safe: we cannot recover it for you.', 'ok');
       showToast('PDF protected. Your original file was not changed.', 'success');
     } catch (err) {
       console.error(err);

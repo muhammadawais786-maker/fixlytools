@@ -89,7 +89,9 @@
       var runs = [], cells = [], text = '', prevEnd = null, cell = null, bySize = {};
       g.items.forEach(function (it) {
         var gap = prevEnd === null ? 0 : it.x - prevEnd;
-        var newCell = prevEnd !== null && gap > it.size * 1.9;
+        // an index column ("1", "10", "25") sits closer to its text than normal columns do, so use a lower limit right after it
+        var afterIndex = cells.length === 1 && /^\d{1,3}$/.test(cells[0].text.trim());
+        var newCell = prevEnd !== null && gap > it.size * (afterIndex ? 0.9 : 1.9);
         var sp = prevEnd !== null && !newCell && gap > it.size * 0.15 && !/\s$/.test(text) && !/^\s/.test(it.str);
         if (newCell || !cell) { cell = { text: '', x: it.x, x2: it.x + it.w }; cells.push(cell); }
         var add = (sp ? ' ' : '') + it.str;
@@ -180,12 +182,22 @@
         if (isTabular(l) && i + 1 < L.length && isTabular(L[i + 1])) {
           var j = i, run = [];
           while (j < L.length && isTabular(L[j]) && (j === i || (L[j - 1].y - L[j].y) < info.gap * 3.2)) { run.push(L[j]); j++; }
+          // a footer line far below the last row is not part of the table
+          if (run.length >= 3) {
+            var sp = []; for (var k = 1; k < run.length; k++) sp.push(run[k - 1].y - run[k].y);
+            var m = median(sp);
+            var mx = median(run.map(function (r) { return r.x; })), ms = median(run.map(function (r) { return r.size; }));
+            while (run.length > 2 && ((run[run.length - 2].y - run[run.length - 1].y) > m * 1.25 + 1 || Math.abs(run[run.length - 1].x - mx) > 25 || Math.abs(run[run.length - 1].size - ms) > ms * 0.12)) { run.pop(); j--; }
+          }
           if (run.length >= 2) { blocks.push({ type: 'table', rows: buildTable(run) }); cur = null; prev = L[j - 1]; i = j; continue; }
         }
         var gap = prev ? prev.y - l.y : 0, level = info.levels[l.size];
         var heading = !!level && l.text.length <= 160 && !/[,;]$/.test(l.text);
         var bullet = !heading && BULLET.test(l.text) && (/^\s*[\uE000-\uF8FF\u2022\u25CF\u25AA\u25E6\u2023\u2219\u00B7\u25AB\u25A0\u25A1\u2756\u27A2\u25BA\u25B6]/.test(l.text) || /^\s*[\u2013\u2014*\-]\s+\S/.test(l.text)), numbered = !heading && !bullet && NUMBERED.test(l.text);
         var tight = prev && gap <= info.gap * 1.55;
+        var capsBold = l.runs.length && l.runs.every(function (r) { return r.bold || !/[A-Za-z]/.test(r.text); }) && /[A-Z]{3}/.test(l.text) && l.text === l.text.toUpperCase() && l.text.length <= 70;
+        var capsLine = !capsBold && /[A-Z]{3}/.test(l.text) && l.text === l.text.toUpperCase() && l.text.length <= 60 && prev && !(prev.text === prev.text.toUpperCase() && /[A-Z]{3}/.test(prev.text));
+        if ((capsBold || capsLine) && !heading) tight = false;
         var width = (l.x2 || l.x) - l.x, mid = (l.x + (l.x2 || l.x)) / 2;
         var centered = Math.abs(mid - p.w / 2) < p.w * 0.04 && (l.x - minX) > p.w * 0.06 && (maxX - (l.x2 || l.x)) > p.w * 0.06 && width < p.w * 0.8;
         var righted = !centered && l.x > p.w * 0.55 && Math.abs((l.x2 || l.x) - maxX) < 6 && width < p.w * 0.4;
@@ -231,11 +243,14 @@
   }
   function tableXml(rows) {
     var nc = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
-    var grid = ''; for (var i = 0; i < nc; i++) grid += '<w:gridCol w:w="' + Math.floor(9000 / nc) + '"/>';
+    // column widths follow the text length of each column (a narrow "No." column stays narrow)
+    var lens = []; for (var c0 = 0; c0 < nc; c0++) lens.push(Math.max(4, Math.min(60, rows.reduce(function (m, r) { return Math.max(m, (r[c0] || '').length); }, 0))));
+    var tot = lens.reduce(function (a, b) { return a + b; }, 0), pct = lens.map(function (n) { return Math.max(5, Math.round(n / tot * 100)); });
+    var grid = pct.map(function (p) { return '<w:gridCol w:w="' + Math.round(9000 * p / 100) + '"/>'; }).join('');
     var bd = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (s) { return '<w:' + s + ' w:val="single" w:sz="4" w:space="0" w:color="999999"/>'; }).join('') + '</w:tblBorders>';
-    return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>' + bd + '<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' +
+    return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>' + bd + '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' +
       rows.map(function (r) {
-        var cells = ''; for (var c = 0; c < nc; c++) cells += '<w:tc><w:tcPr><w:tcW w:w="' + Math.floor(5000 / nc) + '" w:type="pct"/></w:tcPr><w:p><w:r><w:t xml:space="preserve">' + xesc(r[c] || '') + '</w:t></w:r></w:p></w:tc>';
+        var cells = ''; for (var c = 0; c < nc; c++) cells += '<w:tc><w:tcPr><w:tcW w:w="' + Math.round(9000 * pct[c] / 100) + '" w:type="dxa"/></w:tcPr><w:p><w:r><w:t xml:space="preserve">' + xesc(r[c] || '') + '</w:t></w:r></w:p></w:tc>';
         return '<w:tr>' + cells + '</w:tr>';
       }).join('') + '</w:tbl><w:p/>';
   }

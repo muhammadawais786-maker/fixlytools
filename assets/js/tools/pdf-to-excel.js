@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), rangeInput = document.getElementById('pte-range'), ocrBox = document.getElementById('pte-ocr'), modeSel = document.getElementById('pte-mode');
   var btn = document.getElementById('pte-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('pte-status');
-  var BTN = '<i class="fa-solid fa-file-excel"></i> Convert to Excel &amp; Download';
+  var BTN = '<i class="fa-solid fa-file-excel"></i> Convert to Excel';
   var WORKER = '/assets/vendor/pdfjs/pdf.worker.min.js';
   var file = null, pdf = null, total = 0;
 
@@ -61,9 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var sheets = FXOffice.layoutToSheets(lay, modeSel.value);
       if (!sheets.length) { setStatus(modeSel.value === 'tables' ? 'No tables were found in this PDF. Choose "Tables and text" to get all the text instead.' : 'Nothing could be read from this PDF.', 'error'); return; }
       var rowsTotal = sheets.reduce(function (n, s) { return n + s.rows.length; }, 0);
-      downloadBlob(FXOffice.buildXlsx(sheets), baseName(file.name) + '-fixlytools.xlsx');
+      offerDownload(FXOffice.buildXlsx(sheets), baseName(file.name) + '-fixlytools.xlsx');
       var note = ex.ocrUsed ? ' ' + ex.ocrUsed + ' scanned page' + (ex.ocrUsed === 1 ? ' was' : 's were') + ' read with OCR, so please check the text.' : '';
-      setStatus('Done. Your Excel file has downloaded (' + sheets.length + ' sheet' + (sheets.length === 1 ? '' : 's') + ', ' + rowsTotal + ' rows).' + note, 'ok');
+      setStatus('Done. Your Excel file is ready below (' + sheets.length + ' sheet' + (sheets.length === 1 ? '' : 's') + ', ' + rowsTotal + ' rows).' + note, 'ok');
       showToast('Excel file ready. Your original PDF was not changed.', 'success');
     } catch (err) {
       console.error(err);

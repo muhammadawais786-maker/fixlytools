@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  <title>PowerPoint to PDF - Convert PPTX to PDF Free | Fixlytools</title>
+  <meta name="description" content="Convert a PowerPoint (.pptx) presentation to PDF for free. Runs in your browser, your file is never uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fixlytools">
+  <link rel="canonical" href="https://fixlytools.com/tools/powerpoint-to-pdf">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fixlytools">
+  <meta property="og:url" content="https://fixlytools.com/tools/powerpoint-to-pdf">
+  <meta property="og:title" content="PowerPoint to PDF - Convert PPTX to PDF Free | Fixlytools">
+  <meta property="og:description" content="Convert a PowerPoint (.pptx) presentation to PDF for free. Runs in your browser, your file is never uploaded.">
+  <meta property="og:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fixlytools - free online tools">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PowerPoint to PDF - Convert PPTX to PDF Free | Fixlytools">
+  <meta name="twitter:description" content="Convert a PowerPoint (.pptx) presentation to PDF for free. Runs in your browser, your file is never uploaded.">
+  <meta name="twitter:image" content="https://fixlytools.com/assets/images/og-image.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/remove-pages.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <script src="/assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fixlytools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF",
+      "item": "https://fixlytools.com/pdf-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PowerPoint to PDF",
+      "item": "https://fixlytools.com/tools/powerpoint-to-pdf"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PowerPoint to PDF",
+  "url": "https://fixlytools.com/tools/powerpoint-to-pdf",
+  "description": "Convert a PowerPoint (.pptx) presentation to PDF for free. Runs in your browser, your file is never uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my PowerPoint file uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The .pptx file is opened and drawn inside your browser. Nothing is sent to a server, and the file is not changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How good is the result compared with PowerPoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a basic converter. Titles, text, bullet lists, pictures, simple shapes, tables and the slide background and theme colours are drawn. Complicated designs can look different: fonts may be replaced by similar ones, spacing can shift by a little, and gradients are simplified. Always look through the PDF before you send it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is not supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Charts, SmartArt diagrams, videos, audio, animations, slide transitions, embedded Excel objects and 3D models are not drawn. After the conversion the tool tells you how many of these it found on your slides. For slides that depend on charts, export to PDF from PowerPoint itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I select and copy text in the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each slide is saved as a picture, so the look is fixed. The tool also adds hidden English text behind it, so you can search and copy most Latin-letter text. Text in Urdu, Arabic and other scripts looks right on the page but cannot be selected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with Urdu, Arabic and other languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for the look. Right-to-left text is drawn from right to left using the fonts of your device. If the original font is not installed on your device, a similar font is used, so the shape of the letters can differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the PDF file big?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every slide is a picture. The Standard quality option makes the file smaller, and High makes text sharper on large screens. A deck of 30 slides is usually between 2 and 8 MB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert old .ppt files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only the newer .pptx format is supported. Open the old file in PowerPoint, LibreOffice or Google Slides and save it as .pptx first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to hidden slides and speaker notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hidden slides are left out unless you tick the box. Speaker notes are not included in the PDF."
+      }
+    }
+  ]
+}
+  </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
+</head>
+<body class="wide-page bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+  <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <span class="fx-logo" aria-hidden="true"><img class="fx-base" src="/assets/images/fixly/fixly-base.webp" width="145" height="169" alt="" decoding="async"><span class="fx-arm"><img src="/assets/images/fixly/fixly-arm.webp" alt="" decoding="async"></span><span class="fx-eyes"><img src="/assets/images/fixly/fixly-eyes.webp" alt="" decoding="async"></span></span>
+        <span>Fixlytools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="/" class="hover:text-blue-600">All Tools</a>
+        <a href="/tools/merge-pdf" class="hover:text-blue-600">Merge PDF</a>
+        <a href="/tools/pdf-compressor" class="hover:text-blue-600">PDF Compressor</a>
+        <a href="/about" class="hover:text-blue-600">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="theme-toggle p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="ft-backbar"><a class="ft-back" href="/pdf-tools" data-ft-back><i class="fa-solid fa-arrow-left"></i> <span>PDF</span></a></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 w-full text-xs text-slate-500">
+    <a href="/" class="hover:underline">Home</a> &gt; 
+    <a href="/pdf-tools" class="hover:underline">PDF</a> &gt; 
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">PowerPoint to PDF</span>
+  </div>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full ad-rail-host">
+    <aside class="ad-rail ad-rail-l" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <aside class="ad-rail ad-rail-r" aria-hidden="true"><div class="ad-rail-sticky"><div class="ad-slot ad-rail-box"></div></div></aside>
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">PowerPoint to PDF</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+          Turn a .pptx presentation into a PDF with one page per slide.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" class="hidden">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-file-powerpoint"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Select a PowerPoint file</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag & drop a .pptx presentation</p>
+        <button type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+          Choose PowerPoint File
+        </button>
+      </div>
+
+      <div id="workspace" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-indigo-600 text-2xl"></i>
+            <div>
+              <p id="pdf-info" class="text-sm font-bold text-slate-800 dark:text-slate-200"></p>
+              <p class="text-xs text-slate-500">Ready to convert</p>
+            </div>
+          </div>
+          <button id="reset-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+            Change file
+          </button>
+        </div>
+
+        <div>
+          <div class="space-y-4">
+          <div><label for="pp-quality" class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">Picture quality</label><select id="pp-quality" class="rmpg-select"><option value="1280">Standard (smaller file)</option><option value="1600" selected>Good</option><option value="2200">High (sharper, larger file)</option></select></div>
+          <label class="scn-check" style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" id="pp-hidden" style="margin-top:3px"> <span>Include hidden slides</span></label>
+          <p id="pp-status" class="rmpg-summary" aria-live="polite"></p>
+          <div id="pp-bar" class="hidden" style="height:8px;border-radius:9999px;background:#e2e8f0;overflow:hidden"><div id="pp-fill" style="height:100%;width:0;background:#4f46e5;transition:width .2s"></div></div>
+        </div>
+        <button id="pp-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-pdf"></i> Convert to PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8">
+      <span class="ad-label">Advertisement</span>
+    </div>
+
+
+    <!-- SEO Content & FAQ -->
+    <div class="mt-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 space-y-8">
+
+      <!-- How To Section -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How to Use This Tool</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">Upload a .pptx file and download a PDF with one page for every slide. Everything runs in your browser.</p>
+        <ol class="text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside">
+        <li><strong>Add Your Presentation:</strong> Click "Choose PowerPoint File" or drag a .pptx file onto the box. The number of slides is shown after it loads.</li>
+        <li><strong>Pick the Quality:</strong> Standard makes a smaller file, Good suits most slides and High is sharper for small text. Tick the box if you want hidden slides too.</li>
+        <li><strong>Press Convert to PDF:</strong> Click "Convert to PDF". The progress bar shows which slide is being drawn.</li>
+        <li><strong>Check and Download:</strong> Press the Download button, then look through the PDF. Compare slides with charts or special fonts with the original.</li>
+        </ol>
+      </div>
+      <!-- Key Features -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Key Features</h2>
+        <ul class="space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Runs in Your Browser:</strong> The file is never uploaded and is not changed.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Themes and Layouts:</strong> Uses your slide master, layout, colours and background.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Text, Pictures, Tables:</strong> Bullets, numbering, pictures with cropping, shapes and simple tables.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Searchable Text:</strong> Latin text is added behind each slide so that you can search and copy it.</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i><span><strong>Honest Report:</strong> Tells you how many charts or SmartArt graphics could not be drawn.</span></li>
+        </ul>
+      </div>
+<div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Convert a PowerPoint Presentation to PDF</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">A PDF is the safest way to share slides: it opens the same way on every phone and computer, nobody changes your text by accident, and the fonts do not go missing. Many people want this conversion but do not have PowerPoint on the device they are using, for example a borrowed computer or a phone. This tool reads the .pptx file directly in your browser and produces a PDF with one page for every slide.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">Here is what happens behind the scenes. The file is a zip package of XML. The tool reads the theme colours and fonts, the slide master and the layout, then draws the background, shapes, pictures, tables and text of each slide on a canvas. Text is wrapped and placed using the same bullet levels, sizes and alignment stored in your file. The slide picture becomes a PDF page of the same size as your slide, and hidden text is added behind it so that English words can be searched and copied. Nothing leaves your device.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">It is important to understand the limits. This is not a full copy of PowerPoint. Charts, SmartArt, videos, animations and embedded objects are not drawn, and the tool counts and reports them after the conversion. Fonts that are not installed on your device are replaced, so line breaks can move. Gradients, shadows and special effects are simplified. Because each slide is a picture, the file is larger than a text-based PDF, and you cannot edit the text inside it. For a board presentation, a legal document or anything where the exact design matters, use the export function of PowerPoint itself and use this tool for quick, everyday sharing.</p>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-3">After the conversion you can reduce the size with <a href="/tools/pdf-compressor" class="text-blue-600 hover:underline">PDF Compressor</a>, put pages in a new order with <a href="/tools/organize-pdf" class="text-blue-600 hover:underline">Organize PDF</a>, or add page numbers with <a href="/tools/add-page-numbers" class="text-blue-600 hover:underline">Add Page Numbers</a>. If you need the opposite direction, <a href="/tools/pdf-to-powerpoint" class="text-blue-600 hover:underline">PDF to PowerPoint</a> turns a PDF back into slides, and <a href="/tools/word-to-pdf" class="text-blue-600 hover:underline">Word to PDF</a> does the same job for Word documents.</p>
+      </div>
+      <!-- FAQ Section -->
+      <div class="ad-slot ad-mid"></div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Is my PowerPoint file uploaded?</h3>
+          <p>No. The .pptx file is opened and drawn inside your browser. Nothing is sent to a server, and the file is not changed.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How good is the result compared with PowerPoint?</h3>
+          <p>It is a basic converter. Titles, text, bullet lists, pictures, simple shapes, tables and the slide background and theme colours are drawn. Complicated designs can look different: fonts may be replaced by similar ones, spacing can shift by a little, and gradients are simplified. Always look through the PDF before you send it.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What is not supported?</h3>
+          <p>Charts, SmartArt diagrams, videos, audio, animations, slide transitions, embedded Excel objects and 3D models are not drawn. After the conversion the tool tells you how many of these it found on your slides. For slides that depend on charts, export to PDF from PowerPoint itself.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can I select and copy text in the PDF?</h3>
+          <p>Each slide is saved as a picture, so the look is fixed. The tool also adds hidden English text behind it, so you can search and copy most Latin-letter text. Text in Urdu, Arabic and other scripts looks right on the page but cannot be selected.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does it work with Urdu, Arabic and other languages?</h3>
+          <p>Yes, for the look. Right-to-left text is drawn from right to left using the fonts of your device. If the original font is not installed on your device, a similar font is used, so the shape of the letters can differ.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Why is the PDF file big?</h3>
+          <p>Every slide is a picture. The Standard quality option makes the file smaller, and High makes text sharper on large screens. A deck of 30 slides is usually between 2 and 8 MB.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Can it convert old .ppt files?</h3>
+          <p>No. Only the newer .pptx format is supported. Open the old file in PowerPoint, LibreOffice or Google Slides and save it as .pptx first.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">What happens to hidden slides and speaker notes?</h3>
+          <p>Hidden slides are left out unless you tick the box. Speaker notes are not included in the PDF.</p>
+        </div>
+        </div>
+      </div>
+      <!-- Related Tools -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Related Tools You Might Like</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="/tools/pdf-to-powerpoint" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-powerpoint text-blue-500"></i> PDF to PowerPoint</a>
+        <a href="/tools/word-to-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-file-word text-blue-500"></i> Word to PDF</a>
+        <a href="/tools/pdf-compressor" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-compress text-blue-500"></i> PDF Compressor</a>
+        <a href="/tools/organize-pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-700 transition"><i class="fa-solid fa-table-cells-large text-blue-500"></i> Organize PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Fixlytools &copy; 2026. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/image-tools" class="hover:text-blue-600">Images</a>
+        <a href="/pdf-tools" class="hover:text-blue-600">PDF</a>
+        <a href="/text-tools" class="hover:text-blue-600">Text &amp; Audio</a>
+        <a href="/math-calculators" class="hover:text-blue-600">Math &amp; Calculators</a>
+        <a href="/generator-tools" class="hover:text-blue-600">Generators &amp; Dev</a>
+        <a href="/privacy-policy" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600">Terms of Service</a>
+        <a href="/guides" class="hover:text-blue-600">Guides</a>
+        <a href="/contact" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/tools/ocr-layer.js"></script>
+  <script src="/assets/js/tools/office-pdf.js"></script>
+  <script src="/assets/js/tools/pptx-render.js"></script>
+  <script src="/assets/js/tools/powerpoint-to-pdf.js"></script>
+  <script src="/assets/js/tool-video.js" defer></script>
+  <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/fixly-bot.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), rangeInput = document.getElementById('ptp-range'), ocrBox = document.getElementById('ptp-ocr'), modeSel = document.getElementById('ptp-mode');
   var btn = document.getElementById('ptp-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('ptp-status');
-  var BTN = '<i class="fa-solid fa-file-powerpoint"></i> Convert to PowerPoint &amp; Download';
+  var BTN = '<i class="fa-solid fa-file-powerpoint"></i> Convert to PowerPoint';
   var WORKER = '/assets/vendor/pdfjs/pdf.worker.min.js';
   var file = null, pdf = null, total = 0;
 
@@ -71,8 +71,8 @@ document.addEventListener('DOMContentLoaded', function () {
         setStatus('Building the PowerPoint file...');
         blob = FXOffice.buildPptxText(FXOffice.layout(ex.pages)); count = ex.pages.length;
       }
-      downloadBlob(blob, baseName(file.name) + '-fixlytools.pptx');
-      setStatus('Done. Your PowerPoint file has downloaded (' + count + ' slide' + (count === 1 ? '' : 's') + ').', 'ok');
+      offerDownload(blob, baseName(file.name) + '-fixlytools.pptx');
+      setStatus('Done. Your PowerPoint file is ready below (' + count + ' slide' + (count === 1 ? '' : 's') + ').', 'ok');
       showToast('PowerPoint file ready. Your original PDF was not changed.', 'success');
     } catch (err) {
       console.error(err);

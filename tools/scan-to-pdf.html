@@ -122,7 +122,7 @@
       "name": "Does this tool recognise text (OCR)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Every page in the PDF is a picture, so the text cannot be selected or searched. This tool is for making a clean, shareable copy of a paper page, not for converting it to editable text."
+        "text": "Yes, as an option. Tick \"Make the PDF searchable\" and the tool reads the English text on each page and hides it behind the picture, so you can search and copy it. It works best on clear, printed English text. Handwriting and other languages such as Urdu are not read well. Without the option every page is only a picture."
       }
     },
     {
@@ -285,6 +285,9 @@
           <div class="scn-check-row">
             <label class="scn-check"><input type="checkbox" id="opt-autocrop" checked> <span><strong>Auto-crop</strong> the page and straighten it when I add a photo</span></label>
           </div>
+          <div class="scn-check-row">
+            <label class="scn-check"><input type="checkbox" id="opt-ocr"> <span><strong>Make the PDF searchable</strong> (reads the text so you can search and copy it; takes longer)</span></label>
+          </div>
           <div>
             <label for="opt-size" class="scn-label">Page size</label>
             <select id="opt-size" class="scn-select">
@@ -391,7 +394,7 @@
         </div>
         <div>
           <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">Does this tool recognise text (OCR)?</h3>
-          <p>No. Every page in the PDF is a picture, so the text cannot be selected or searched. This tool is for making a clean, shareable copy of a paper page, not for converting it to editable text.</p>
+          <p>Yes, as an option. Tick &quot;Make the PDF searchable&quot; and the tool reads the English text on each page and hides it behind the picture, so you can search and copy it. It works best on clear, printed English text. Handwriting and other languages such as Urdu are not read well. Without the option every page is only a picture.</p>
         </div>
         <div>
           <h3 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">How do I get a sharp scan?</h3>
@@ -490,9 +493,11 @@
 
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/tools/scan-engine.js"></script>
+  <script src="/assets/js/tools/ocr-layer.js"></script>
   <script src="/assets/js/tools/scan-to-pdf.js"></script>
   <script src="/assets/js/tool-video.js" defer></script>
   <script src="/assets/js/mega-menu.js" defer></script>
+  <script src="/assets/js/fixly-bot.js" defer></script>
   <script src="/assets/js/consent.js" defer></script>
 </body>
 </html>

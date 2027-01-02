@@ -973,6 +973,7 @@ if (typeof document !== 'undefined') {
     });
 
     // ----- build the PDF, one page at a time -----
+    let ocrBox = $('opt-ocr'), ocrStats = { on: false, words: 0, failed: false };
     async function buildPdf(format, list) {
       list = list || pages;
       const maxSide = parseInt(qualitySelect.value, 10) || 2000;
@@ -980,6 +981,9 @@ if (typeof document !== 'undefined') {
       const margin = parseInt(marginSelect.value, 10) || 0;
       const asImage = format === 'jpg' || format === 'png';
       const images = [];
+      const wantOcr = !asImage && !!(ocrBox && ocrBox.checked) && typeof FXOcr !== 'undefined';
+      let ocrFont = null, ocrFailed = false, ocrCount = 0;
+      ocrStats = { on: wantOcr, words: 0, failed: false };
       const pdfDoc = asImage ? null : await PDFLib.PDFDocument.create();
       for (let i = 0; i < list.length; i++) {
         const p = list[i];
@@ -1017,6 +1021,16 @@ if (typeof document !== 'undefined') {
           ? await canvasToBlob(canvas, format === 'png' ? 'image/png' : 'image/jpeg', 0.93)
           : await canvasToBlob(canvas, 'image/jpeg', jpegQuality);
         const outW = canvas.width, outH = canvas.height;
+        let ocrWords = null, ocrW = 1, ocrH = 1;
+        if (wantOcr && !asImage) {
+          progress.textContent = `Reading the text on page ${i + 1} of ${list.length}...`;
+          try {
+            const prep = FXOcr.prepare(canvas, 2400);
+            ocrW = prep.width; ocrH = prep.height;
+            ocrWords = await FXOcr.readWords(prep);
+            prep.width = prep.height = 0;
+          } catch (e) { console.error(e); ocrFailed = true; }
+        }
         canvas.width = canvas.height = 0;
         if (!blob) throw new Error(`Could not process ${p.name}.`);
         if (asImage) { images.push({ blob, name: p.name }); await new Promise(r => setTimeout(r, 0)); continue; }
@@ -1024,8 +1038,13 @@ if (typeof document !== 'undefined') {
         const L = scpdfLayout(outW, outH, sizeSelect.value, margin);
         const page = pdfDoc.addPage([L.pageW, L.pageH]);
         page.drawImage(jpg, { x: L.x, y: L.y, width: L.w, height: L.h });
+        if (ocrWords && ocrWords.length) {
+          if (!ocrFont) ocrFont = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+          ocrCount += FXOcr.addTextLayer(PDFLib, pdfDoc, page, ocrFont, ocrWords, ocrW, ocrH, FXOcr.areaFromPdfRect(L.pageH, L.x, L.y, L.w, L.h));
+        }
         await new Promise(r => setTimeout(r, 0));
       }
+      ocrStats.words = ocrCount; ocrStats.failed = ocrFailed;
       return asImage ? images : pdfDoc.save();
     }
 
@@ -1042,7 +1061,7 @@ if (typeof document !== 'undefined') {
         const result = await buildPdf(format, list);
         if (format === 'pdf') {
           downloadBlob(new Blob([result], { type: 'application/pdf' }), scpdfOutputName(list[0].name));
-          showToast(list.length === 1 ? 'Your PDF of this page is ready.' : 'Your scan PDF is ready.', 'success');
+          showToast(ocrStats.on ? (ocrStats.words ? 'Your searchable scan PDF is ready.' : 'Your PDF is ready, but no readable text was found on the pages.') : (list.length === 1 ? 'Your PDF of this page is ready.' : 'Your scan PDF is ready.'), ocrStats.on && !ocrStats.words ? 'warning' : 'success');
         } else {
           const ext = format === 'png' ? 'png' : 'jpg';
           if (result.length === 1) {

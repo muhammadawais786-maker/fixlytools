@@ -102,7 +102,7 @@
         var type = fmtSel.value === 'jpg' && !r.hasAlpha ? 'image/jpeg' : 'image/png', ext = type === 'image/jpeg' ? 'jpg' : 'png';
         var blob = await new Promise(function (res) { cv.toBlob(res, type, 0.95); });
         var u = URL.createObjectURL(blob); urls.push(u); afterImg.src = u; prevWrap.classList.remove('hidden'); setBar(100);
-        downloadBlob(blob, baseName(file.name) + '-upscaled-' + factor + 'x-fixlytools.' + ext);
+        offerDownload(blob, baseName(file.name) + '-upscaled-' + factor + 'x-fixlytools.' + ext);
         setStatus('Done in ' + Math.round((Date.now() - t0) / 1000) + ' s. New size: ' + cv.width + ' x ' + cv.height + ' px (' + formatBytes(blob.size) + ').' + (fmtSel.value === 'jpg' && r.hasAlpha ? ' PNG was used to keep the transparent areas.' : ''), 'ok');
         showToast('Image upscaled. Nothing was uploaded.', 'success');
       } catch (err) {

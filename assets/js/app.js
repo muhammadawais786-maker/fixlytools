@@ -279,6 +279,40 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
+// Shows a result card with a Download button below the main button, so nothing downloads by itself
+function offerDownload(blob, filename) {
+  const ws = document.getElementById('workspace') || document.body;
+  const old = document.getElementById('fx-result');
+  if (old) old.remove();
+  const card = document.createElement('div');
+  card.id = 'fx-result';
+  card.className = 'fx-result';
+  card.setAttribute('role', 'status');
+  const info = document.createElement('div');
+  info.className = 'fx-result-info';
+  const ic = document.createElement('i');
+  ic.className = 'fa-solid fa-circle-check';
+  const box = document.createElement('div');
+  const nm = document.createElement('strong');
+  nm.className = 'fx-result-name';
+  nm.textContent = filename;
+  const sz = document.createElement('span');
+  sz.className = 'fx-result-size';
+  sz.textContent = 'Ready - ' + formatBytes(blob.size);
+  box.appendChild(nm); box.appendChild(sz); info.appendChild(ic); info.appendChild(box);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'fx-result-btn';
+  btn.innerHTML = '<i class="fa-solid fa-download"></i> Download';
+  btn.addEventListener('click', function () { downloadBlob(blob, filename); btn.innerHTML = '<i class="fa-solid fa-download"></i> Download again'; });
+  card.appendChild(info); card.appendChild(btn);
+  const main = ws.querySelector('button[id$="-btn"]:not(#reset-btn)');
+  if (main && main.parentNode) main.insertAdjacentElement('afterend', card); else ws.appendChild(card);
+  const reset = document.getElementById('reset-btn');
+  if (reset && !reset._fxBound) { reset._fxBound = true; reset.addEventListener('click', function () { const c = document.getElementById('fx-result'); if (c) c.remove(); }); }
+  try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+}
+
 // 8. Utility: file helpers
 function isPdfFile(file) {
   return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);

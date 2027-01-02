@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   var dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('file-input'), workspace = document.getElementById('workspace');
   var pdfInfo = document.getElementById('pdf-info'), btn = document.getElementById('xp-btn'), resetBtn = document.getElementById('reset-btn'), status = document.getElementById('xp-status'), fit = document.getElementById('xp-fit'), modeSel = document.getElementById('xp-mode');
-  var BTN = '<i class="fa-solid fa-file-pdf"></i> Convert to PDF &amp; Download';
+  var BTN = '<i class="fa-solid fa-file-pdf"></i> Convert to PDF';
   var file = null, buf = null;
   function setStatus(msg, kind) { status.textContent = msg || ''; status.className = 'rmpg-summary' + (kind ? ' rmpg-' + kind : ''); }
 
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var pages = await FXOfficePdf.xlsxToPdf(W, dev, { fit: fit.checked, onProgress: function (i, n, name) { setStatus('Building your PDF... sheet ' + (i + 1) + ' of ' + n); } });
       if (!pages) throw new Error('empty');
       var out = await dev.finish();
-      downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-fixlytools.pdf');
+      offerDownload(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-fixlytools.pdf');
       setStatus('Done. Your PDF has ' + pages + ' page' + (pages === 1 ? '' : 's') + (pic ? '. It was made in picture mode, so the text cannot be selected.' : ' and the text can be selected and searched.') + ' Please look through it before you share it.', 'ok');
       showToast('PDF created. Your Excel file was not changed.', 'success');
     } catch (err) {
