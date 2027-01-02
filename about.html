@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{var t=localStorage.getItem("fixlytools_theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}</script>
   <title>About Us - Fixlytools</title>
-  <meta name="description" content="About Fixlytools - Discover our mission to provide lightning-fast, private and free client-side online tools.">
+  <meta name="description" content="About Fixlytools - 50+ free online tools that run in your browser, so your files stay on your device. Meet the team behind them.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -46,6 +46,7 @@
 }
   </script>  <link rel="stylesheet" href="/assets/css/mega-menu.css">
   <link rel="stylesheet" href="/assets/css/consent.css">
+  <link rel="stylesheet" href="/assets/css/about-team.css">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <noscript><div style="padding:12px;text-align:center;background:#fef3c7;color:#92400e;font-family:sans-serif">JavaScript is required to use Fixlytools. Please enable JavaScript in your browser.</div></noscript>
@@ -72,34 +73,46 @@
     </div>
   </header>
 
-  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-12 w-full">
+  <main class="flex-grow w-full">
+  <section class="fx-ab-hero"><div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <h1 class="fx-ab-h1">About Fixlytools</h1>
+    <p class="fx-ab-lead">50+ free tools that run in your browser. Your files stay on your device.</p>
+    <p class="fx-ab-sub">Only a few optional AI tools (AI Summarizer, AI Rewriter, Translate, Translate PDF and Fixly AI) send the text you type to our server, and each one tells you before it does.</p>
+  </div></section>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 w-full">
     <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700">
-      <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">About Fixlytools</h1>
-      <p class="text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
-        <strong>Fixlytools</strong> is a collection of free online tools for everyday jobs with images, PDF files, text, numbers and code. Most of the tools work directly inside your browser, so you can use them without creating an account and, for almost every tool, without uploading your files to a server.
-      </p>
-
+      <p class="text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed"><strong>Fixlytools</strong> is a collection of free online tools for everyday jobs with images, PDF files, text, numbers and code. Most of the tools work directly inside your browser, so you can use them without creating an account and, for almost every tool, without uploading your files to a server. No sign-up, no watermark, no paid plan.</p>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Why we built it</h2>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Many popular file tools ask you to upload your documents to someone else’s server, wait in a queue, sign up, or pay to remove a watermark. For simple jobs such as shrinking a photo for a form, merging two PDFs or checking an EMI, that is more than the job needs. Fixlytools started as a small set of tools that do the job quickly on your own device, and has grown to more than 50 tools in five categories.</p>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">What you can do here</h2>
 <ul class="space-y-3 text-slate-600 dark:text-slate-300 mb-8 list-disc list-inside"><li><strong>Image tools:</strong> compress images to a target size such as 50, 100 or 200 KB, resize and crop, convert between JPG, PNG, WebP and HEIC, remove a background, add a watermark, blur or edit a photo, create memes and QR codes, and read text from an image with OCR.</li><li><strong>PDF tools:</strong> merge, split, rotate, crop, organise and compress PDFs, edit and sign them, add page numbers or watermarks, redact confidential text, compare two versions, scan paper into a PDF, and turn PDFs into images or text.</li><li><strong>Text and audio tools:</strong> count words, change text case, compare two texts, translate, convert text to speech and speech to text.</li><li><strong>Math and calculators:</strong> a scientific calculator, percentage, age, BMI and EMI calculators, a unit converter, and step-by-step solvers for maths, physics and chemistry questions.</li><li><strong>Generators and developer tools:</strong> strong passwords, barcodes and QR codes, invoices, colour pickers, Base64 and JSON utilities, lorem ipsum and a stopwatch.</li></ul>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">How the tools handle your files</h2>
-<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Fixlytools tools use open web technologies that run in your browser: the Canvas API for images, the pdf-lib and pdf.js libraries for PDF files, and WebAssembly for heavier jobs such as optical character recognition and background removal. Because the work happens on your device, your photos and documents are not sent to us. Some tools download a model or library the first time you use them. For example, the background remover downloads an AI model of about 55 MB once, and your browser keeps it for later visits.</p>
-<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">There is one honest exception. The online modes of the Translate tool send the text you type to a translation service so that it can be translated, and the Contact form sends your message to our support inbox. Both are explained in our <a href="/privacy-policy" class="text-blue-600 underline hover:text-blue-700">Privacy Policy</a>. Please do not paste passwords or confidential text into the online translation mode.</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Fixlytools tools use open web technologies that run in your browser: the Canvas API for images, the pdf-lib and pdf.js libraries for PDF files, and WebAssembly for heavier jobs such as optical character recognition, PDF/A conversion and background removal. Because the work happens on your device, your photos and documents are not sent to us, so there is nothing for anyone to lose or steal on a server. Some tools download a model or library the first time you use them. For example, the background remover downloads an AI model of about 55 MB once, and your browser keeps it for later visits.</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">There is one honest exception. A few optional AI tools (AI Summarizer, AI Rewriter, Translate, Translate PDF and the Fixly AI helper) send the text you type, never your original file, to an AI service so that it can answer. Each of them says so on its page. The online modes of Translate may also use a translation service, and the Contact form sends your message to our support inbox. All of this is explained in our <a href="/privacy-policy" class="text-blue-600 underline hover:text-blue-700">Privacy Policy</a>. Please do not paste passwords or confidential text into these AI tools.</p>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Guides and accuracy</h2>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Alongside the tools we publish step-by-step <a href="/guides" class="text-blue-600 underline hover:text-blue-700">guides</a> that explain the ideas behind them: why a PDF is large, how an EMI is calculated, how OCR works, which image format to choose. We test the tools on phones and laptops, and we correct mistakes when we find them or when readers report them. The calculators and solvers are meant as aids, so for decisions involving money, health or legal matters, please check results with a qualified professional.</p>
+    </div>
+    <section class="fx-tm" aria-labelledby="team-h">
+      <h2 id="team-h" class="fx-tm-h">The Team</h2>
+      <p class="fx-tm-lead">We are a small team of people who enjoy building simple, free and private tools for students, office staff and everyone with a file to sort out.</p>
+      <div class="fx-tm-grid">
+<div class="fx-tm-card"><div class="fx-tm-photo"><img src="/assets/images/team/awais.webp" width="480" height="480" alt="Muhammad Awais, Founder and CEO at Fixlytools" loading="lazy" decoding="async"><span class="fx-tm-badge" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span></div><div class="fx-tm-name">Muhammad Awais</div><div class="fx-tm-role">Founder &amp; CEO</div><div class="fx-tm-role2">Software Engineer</div></div>
+<div class="fx-tm-card"><div class="fx-tm-photo"><img src="/assets/images/team/moon.webp" width="480" height="480" alt="Moon, Graphic Designer at Fixlytools" loading="lazy" decoding="async"><span class="fx-tm-badge" aria-hidden="true"><i class="fa-solid fa-palette"></i></span></div><div class="fx-tm-name">Moon</div><div class="fx-tm-role">Graphic Designer</div></div>
+<div class="fx-tm-card"><div class="fx-tm-photo"><img src="/assets/images/team/jary.webp" width="480" height="480" alt="Jary, Customer Support and Marketing at Fixlytools" loading="lazy" decoding="async"><span class="fx-tm-badge" aria-hidden="true"><i class="fa-solid fa-headset"></i></span></div><div class="fx-tm-name">Jary</div><div class="fx-tm-role">Customer Support &amp; Marketing</div></div>
+      </div>
+    </section>
+    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-700 mt-10">
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Who we are</h2>
-<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Fixlytools is run by a small team of three in Islamabad, Pakistan. We share the work: one of us designs how the site looks and feels and reviews each design before it goes live, one tests the tools to make sure they still work after every change, and together we decide what to build next. Muhammad Awais leads the project and takes final responsibility for what is published here.</p>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Fixlytools is run from Islamabad, Pakistan. Muhammad Awais founded the project, builds the tools and takes final responsibility for what is published here. Moon designs how the site looks and feels, and Jary looks after our visitors, answers their messages and spreads the word. Together we decide what to build next.</p>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Why we started</h2>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Most of us use the same kinds of tools every week: shrinking a photo for an application form, merging a few PDFs for the office, signing a document, working out a percentage or a loan instalment. Too often that meant uploading private files to a website we knew nothing about, waiting, or hitting a sign-up wall. We wanted one place where students, office workers and anyone with a document or a picture to sort out could get the job done quickly, for free.</p>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Our promise</h2>
-<ul class="space-y-3 text-slate-600 dark:text-slate-300 mb-6 list-disc list-inside"><li><strong>Be useful.</strong> We want you to finish what you came for and get on with your day.</li><li><strong>Keep your data yours.</strong> Wherever we can, tools run inside your own browser, so your files stay on your device and never travel to a server. Where something does need to go online, such as the online mode of Translate, we say so clearly.</li><li><strong>Stay honest.</strong> If a tool has limits, we tell you. If you find a mistake, we fix it.</li></ul>
-<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Meet the team</h2>
-<ul class="space-y-3 text-slate-600 dark:text-slate-300 mb-6 list-disc list-inside"><li><strong>Muhammad Awais</strong> &ndash; Founder and project lead. Plans the tools, looks after the site and publishes what you read here.</li><li><strong>Moon</strong> &ndash; Design. Shapes how the pages look and feel, and reviews each new design before release.</li><li><strong>Jary</strong> &ndash; Quality and testing. Tries the tools on different devices and checks that they keep working after every update.</li></ul>
+<ul class="space-y-3 text-slate-600 dark:text-slate-300 mb-6 list-disc list-inside"><li><strong>Be useful.</strong> We want you to finish what you came for and get on with your day.</li><li><strong>Keep your data yours.</strong> Wherever we can, tools run inside your own browser, so your files stay on your device and never travel to a server. Where something does need to go online, such as the AI tools, we say so clearly.</li><li><strong>Stay honest.</strong> If a tool has limits, we tell you. If you find a mistake, we fix it.</li></ul>
 <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Get in touch</h2>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Have a suggestion for a new tool, found a bug, or want to report a problem with a result? Please use our <a href="/contact" class="text-blue-600 underline hover:text-blue-700">Contact page</a> or write to <a href="mailto:support@fixlytools.com" class="text-blue-600 underline hover:text-blue-700">support@fixlytools.com</a>. We read every message.</p>
     </div>
-  </main>
+  </div>
+</main>
 
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">

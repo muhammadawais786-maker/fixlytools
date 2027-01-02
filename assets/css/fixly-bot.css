@@ -40,3 +40,7 @@
 .dark .fx-hero-hi{background:#1e293b;color:#e2e8f0;border-color:#334155}
 .fx-hero-fixly:focus-visible{outline:3px solid #6366f1;outline-offset:3px;border-radius:10px}
 .fxb-ask{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:0;background:#4f46e5;color:#fff;font-weight:700;border-radius:12px;padding:10px 16px;cursor:pointer}
+
+.fxb-home .fxb-btn,.fxb-home .fxb-bubble{display:none!important}
+.fx-hero-go{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:12px;background:#4f46e5;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fx-hero-go:hover{background:#4338ca}
